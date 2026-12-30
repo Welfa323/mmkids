@@ -19,10 +19,12 @@ export async function generateMetadata(props: PageProps<"/c/[slug]">): Promise<M
   if (!cat) return {};
   const sub = typeof sp.sous === "string" ? subcategoryName(slug, sp.sous) : undefined;
   const title = sub ? `${sub} — ${cat.name}` : `${cat.name} : achat en ligne en Côte d'Ivoire`;
+  // chaque page de la liste est indexable, les filtres ne le sont pas
+  const canonicalQuery = [typeof sp.sous === "string" && `sous=${sp.sous}`, Number(sp.page) > 1 && `page=${Number(sp.page)}`].filter(Boolean).join("&");
   return {
     title,
     description: `${cat.description} Livraison rapide à Abidjan et partout en Côte d'Ivoire. Paiement Mobile Money ou à la livraison.`,
-    alternates: { canonical: `/c/${slug}${typeof sp.sous === "string" ? `?sous=${sp.sous}` : ""}` },
+    alternates: { canonical: `/c/${slug}${canonicalQuery ? `?${canonicalQuery}` : ""}` },
     openGraph: { title: `${title} | ${SITE.name}`, url: `/c/${slug}` },
   };
 }

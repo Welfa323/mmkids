@@ -14,6 +14,7 @@ import { toast } from "@/shared/ui/toast";
 import { SITE } from "@/shared/lib/site";
 import { formatPercent, formatPrice } from "@/shared/lib/format";
 import { slugify } from "@/shared/lib/utils";
+import { Table } from "@/shared/ui/table";
 
 const BLANK: Product = {
   id: "new",
@@ -123,7 +124,7 @@ export default function ProductEditor() {
               <div className="sm:col-span-2">
                 <div className="mb-1.5 flex items-center justify-between">
                   <label className="label mb-0">Description</label>
-                  <button type="button" onClick={() => p.name && (set("description", generateDescription(p, "pro")), toast.success("Description générée par l'IA"))} className="flex items-center gap-1 text-xs font-semibold text-brand-700">
+                  <button type="button" onClick={() => p.name && (set("description", generateDescription(p, "pro")), toast.success("Description générée par l'IA"))} className="flex items-center gap-1 py-2 text-xs font-semibold text-brand-700">
                     <Sparkles className="size-3.5" /> Générer avec l&apos;IA
                   </button>
                 </div>
@@ -161,11 +162,11 @@ export default function ProductEditor() {
                 <div key={oi} className="rounded-xl border border-ink-100 p-3">
                   <div className="mb-2 flex items-center gap-2">
                     <input className="input h-9 w-48 font-semibold" value={o.name} onChange={(e) => setOptions(options.map((x, j) => (j === oi ? { ...x, name: e.target.value } : x)))} />
-                    <button type="button" onClick={() => setOptions(options.filter((_, j) => j !== oi))} className="ml-auto text-ink-400 hover:text-red-600" aria-label="Supprimer l'option">
+                    <button type="button" onClick={() => setOptions(options.filter((_, j) => j !== oi))} className="ml-auto grid size-9 place-items-center text-ink-400 hover:text-red-600" aria-label="Supprimer l'option">
                       <Trash2 className="size-4" />
                     </button>
                   </div>
-                  <table className="w-full text-sm">
+                  <Table>
                     <thead className="text-left text-xs text-ink-400">
                       <tr>
                         <th className="pb-1">Valeur</th>
@@ -191,8 +192,8 @@ export default function ProductEditor() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
-                  <button type="button" onClick={() => setOptions(options.map((x, j) => (j === oi ? { ...x, values: [...x.values, { label: `Valeur ${x.values.length + 1}` }] } : x)))} className="mt-2 text-xs font-semibold text-brand-700">
+                  </Table>
+                  <button type="button" onClick={() => setOptions(options.map((x, j) => (j === oi ? { ...x, values: [...x.values, { label: `Valeur ${x.values.length + 1}` }] } : x)))} className="mt-1 py-2 text-xs font-semibold text-brand-700">
                     + Ajouter une valeur
                   </button>
                 </div>
@@ -216,7 +217,7 @@ export default function ProductEditor() {
                 </div>
                 <input className="input" value={seoTitle} onChange={(e) => setSeoTitle(e.target.value)} />
                 {p.name && (
-                  <button type="button" onClick={() => setSeoTitle(generateSeoTitle(p)[0])} className="mt-1 flex items-center gap-1 text-xs font-semibold text-brand-700">
+                  <button type="button" onClick={() => setSeoTitle(generateSeoTitle(p)[0])} className="mt-1 flex items-center gap-1 py-2 text-xs font-semibold text-brand-700">
                     <Sparkles className="size-3.5" /> Suggestion IA
                   </button>
                 )}

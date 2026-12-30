@@ -9,6 +9,8 @@ import { Modal } from "@/shared/ui/sheet";
 import { Avatar, RatingStars } from "@/shared/ui/misc";
 import { toast } from "@/shared/ui/toast";
 import { formatDate, formatNumber } from "@/shared/lib/format";
+import { Pagination } from "@/shared/ui/pagination";
+import { usePagination } from "@/shared/hooks/use-pagination";
 import { cn } from "@/shared/lib/utils";
 
 export function ProductReviews({ reviews, rating, reviewCount, distribution, productName }: { reviews: Review[]; rating: number; reviewCount: number; distribution: { stars: number; count: number }[]; productName: string }) {
@@ -18,6 +20,8 @@ export function ProductReviews({ reviews, rating, reviewCount, distribution, pro
   const [helpful, setHelpful] = useState<string[]>([]);
   const max = Math.max(1, ...distribution.map((d) => d.count));
   const shown = reviews.filter((r) => (filter === "photos" ? r.photos.length > 0 : filter ? r.rating === filter : true));
+
+  const paged = usePagination(shown, { size: 5, resetKey: String(filter) });
 
   return (
     <div className="grid gap-8 lg:grid-cols-[300px_1fr]">
@@ -31,7 +35,7 @@ export function ProductReviews({ reviews, rating, reviewCount, distribution, pro
         </div>
         <div className="mt-4 space-y-1.5">
           {distribution.map((d) => (
-            <button key={d.stars} onClick={() => setFilter(filter === d.stars ? null : d.stars)} className={cn("flex w-full items-center gap-2 rounded-lg px-1 py-0.5 text-xs transition", filter === d.stars ? "bg-brand-50" : "hover:bg-ink-50")}>
+            <button key={d.stars} onClick={() => setFilter(filter === d.stars ? null : d.stars)} className={cn("flex w-full items-center gap-2 rounded-lg px-1 py-1.5 text-xs transition", filter === d.stars ? "bg-brand-50" : "hover:bg-ink-50")}>
               <span className="flex w-7 items-center gap-0.5 font-semibold text-ink-700">
                 {d.stars} <Star className="size-3 text-gold-400" fill="currentColor" strokeWidth={0} />
               </span>
@@ -69,7 +73,7 @@ export function ProductReviews({ reviews, rating, reviewCount, distribution, pro
           <p className="rounded-2xl bg-ink-50 p-6 text-center text-sm text-ink-500">Aucun avis pour ce filtre.</p>
         ) : (
           <ul className="space-y-4">
-            {shown.map((r) => (
+            {paged.pageItems.map((r) => (
               <li key={r.id} className="rounded-2xl border border-ink-100 bg-white p-4">
                 <div className="flex items-start gap-3">
                   <Avatar name={r.author} size="sm" />
@@ -114,7 +118,7 @@ export function ProductReviews({ reviews, rating, reviewCount, distribution, pro
                     )}
                     <button
                       onClick={() => setHelpful((h) => (h.includes(r.id) ? h.filter((x) => x !== r.id) : [...h, r.id]))}
-                      className={cn("mt-3 flex items-center gap-1.5 text-xs font-medium", helpful.includes(r.id) ? "text-brand-700" : "text-ink-500 hover:text-ink-800")}
+                      className={cn("mt-1 flex items-center gap-1.5 py-2 text-xs font-medium", helpful.includes(r.id) ? "text-brand-700" : "text-ink-500 hover:text-ink-800")}
                     >
                       <ThumbsUp className="size-3.5" /> Utile ({r.helpful + (helpful.includes(r.id) ? 1 : 0)})
                     </button>
@@ -122,6 +126,9 @@ export function ProductReviews({ reviews, rating, reviewCount, distribution, pro
                 </div>
               </li>
             ))}
+            <li className="scroll-mt-36 empty:hidden">
+              <Pagination {...paged.pager} onSize={undefined} label="avis" className="px-0" />
+            </li>
           </ul>
         )}
       </div>

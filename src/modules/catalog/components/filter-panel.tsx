@@ -171,11 +171,11 @@ function Filters({ facets, hideBrands }: { facets: Facets; hideBrands?: boolean 
 
       {facets.sizes.length > 0 && (
         <Section title="Taille / pointure">
-          <div className="grid grid-cols-4 gap-1.5">
+          <div className="grid grid-cols-3 gap-1.5">
             {facets.sizes.map((s) => {
               const active = sel("taille").includes(s.value);
               return (
-                <button key={s.value} onClick={() => toggleList("taille", s.value)} className={cn("h-9 rounded-lg border text-xs font-semibold transition", active ? "border-brand-600 bg-brand-600 text-white" : "border-ink-200 text-ink-700 hover:border-ink-400")}>
+                <button key={s.value} onClick={() => toggleList("taille", s.value)} className={cn("h-9 truncate rounded-lg border px-0.5 text-[11px] font-semibold tracking-tight transition", active ? "border-brand-600 bg-brand-600 text-white" : "border-ink-200 text-ink-700 hover:border-ink-400")}>
                   {s.value}
                 </button>
               );

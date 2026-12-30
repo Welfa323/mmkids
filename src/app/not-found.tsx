@@ -21,7 +21,7 @@ export default function NotFound() {
         <p className="mt-6 text-sm font-bold uppercase tracking-wider text-accent-600">Erreur 404</p>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight">Cette page n&apos;existe plus</h1>
         <p className="mx-auto mt-2 max-w-md text-ink-500">Le produit a peut-être été retiré ou l&apos;adresse a changé. Pas de panique, il y a plein d&apos;autres trésors à découvrir.</p>
-        <div className="mt-6 flex justify-center gap-2">
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
           <ButtonLink href="/">Retour à l&apos;accueil</ButtonLink>
           <ButtonLink href="/collection/promotions" variant="outline">
             Voir les promotions

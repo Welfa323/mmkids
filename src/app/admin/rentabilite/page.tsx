@@ -11,6 +11,9 @@ import { ExportButton, KpiCard, PageHeader, Panel, Tabs } from "@/modules/admin/
 import { BarList, ColumnChart } from "@/shared/ui/charts";
 import { formatCompact, formatNumber, formatPercent, formatPrice } from "@/shared/lib/format";
 import { cn } from "@/shared/lib/utils";
+import { Table } from "@/shared/ui/table";
+import { Pagination } from "@/shared/ui/pagination";
+import { usePagination } from "@/shared/hooks/use-pagination";
 
 const WINDOWS = [
   { days: 30, label: "30 jours" },
@@ -41,7 +44,6 @@ export default function ProfitabilityPage() {
   const orderMargins = useMemo(
     () =>
       ORDERS.filter((o) => !["annulee", "echec_paiement"].includes(o.status))
-        .slice(0, 25)
         .map((o) => {
           const cost = o.items.reduce((s, i) => s + i.unitCost * i.qty, 0);
           const commission = Math.round(o.total * 0.022);
@@ -52,6 +54,10 @@ export default function ProfitabilityPage() {
         }),
     [],
   );
+
+  const byRevenue = useMemo(() => [...rows].sort((a, b) => b.revenue - a.revenue), [rows]);
+  const pagedProducts = usePagination(byRevenue, { resetKey: `${days}|${storeId}` });
+  const pagedOrders = usePagination(orderMargins);
 
   return (
     <div className="space-y-6">
@@ -142,9 +148,9 @@ export default function ProfitabilityPage() {
             { id: "mois", label: "Par mois" },
           ]}
         />
-        <div className="card overflow-x-auto">
+        <div className="card overflow-hidden">
           {tab === "produit" && (
-            <table className="w-full min-w-[900px] text-sm">
+            <Table>
               <thead className="bg-ink-50 text-left text-xs uppercase tracking-wider text-ink-500">
                 <tr>
                   {["Produit", "Unités", "Prix de vente", "Coût d'achat", "Commission", "Livraison", "Remise", "Autres", "Marge", "%"].map((h, i) => (
@@ -153,7 +159,7 @@ export default function ProfitabilityPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink-100">
-                {[...rows].sort((a, b) => b.revenue - a.revenue).slice(0, 30).map((r) => (
+                {pagedProducts.pageItems.map((r) => (
                   <tr key={r.product.id} className="hover:bg-ink-50/60">
                     <td className="px-4 py-2.5 font-medium">{r.product.name}</td>
                     <td className="px-4 py-2.5 text-right tabular-nums">{formatNumber(r.units)}</td>
@@ -168,10 +174,10 @@ export default function ProfitabilityPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </Table>
           )}
           {tab === "categorie" && (
-            <table className="w-full min-w-[560px] text-sm">
+            <Table>
               <thead className="bg-ink-50 text-left text-xs uppercase tracking-wider text-ink-500">
                 <tr>
                   <th className="px-4 py-2.5">Catégorie</th>
@@ -197,10 +203,10 @@ export default function ProfitabilityPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </Table>
           )}
           {tab === "commande" && (
-            <table className="w-full min-w-[760px] text-sm">
+            <Table>
               <thead className="bg-ink-50 text-left text-xs uppercase tracking-wider text-ink-500">
                 <tr>
                   {["Commande", "Paiement", "Total", "Coût produits", "Commission", "Livraison", "Marge", "%"].map((h, i) => (
@@ -209,7 +215,7 @@ export default function ProfitabilityPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink-100">
-                {orderMargins.map(({ o, cost, commission, delivery, margin, pct }) => (
+                {pagedOrders.pageItems.map(({ o, cost, commission, delivery, margin, pct }) => (
                   <tr key={o.id}>
                     <td className="px-4 py-2.5 font-mono text-xs font-semibold">{o.number}</td>
                     <td className="px-4 py-2.5 text-ink-600">{PAYMENT_LABEL[o.paymentMethod]}</td>
@@ -222,10 +228,10 @@ export default function ProfitabilityPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </Table>
           )}
           {tab === "mois" && (
-            <table className="w-full min-w-[560px] text-sm">
+            <Table>
               <thead className="bg-ink-50 text-left text-xs uppercase tracking-wider text-ink-500">
                 <tr>
                   <th className="px-4 py-2.5">Mois</th>
@@ -247,8 +253,10 @@ export default function ProfitabilityPage() {
                     </tr>
                   ))}
               </tbody>
-            </table>
+            </Table>
           )}
+          {tab === "produit" && <Pagination {...pagedProducts.pager} label="produits" className="border-t border-ink-100" />}
+          {tab === "commande" && <Pagination {...pagedOrders.pager} label="commandes" className="border-t border-ink-100" />}
         </div>
         <p className="mt-3 flex items-center gap-1.5 text-xs text-ink-400">
           <Info className="size-3.5" /> Marge = prix de vente − coût d&apos;achat − commission paiement − coût livraison − remise − autres frais.

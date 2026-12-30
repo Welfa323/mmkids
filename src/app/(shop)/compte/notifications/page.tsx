@@ -55,16 +55,16 @@ export default function NotificationsPage() {
         })}
       </div>
 
-      <div className="card overflow-x-auto p-5">
+      <div className="card p-4 sm:p-5">
         <h2 className="mb-4 flex items-center gap-2 font-bold">
           <Bell className="size-5 text-brand-600" /> Préférences par canal
         </h2>
-        <table className="w-full min-w-[520px] text-sm">
+        <table className="w-full text-xs sm:text-sm">
           <thead>
-            <tr className="text-left text-xs uppercase tracking-wider text-ink-400">
+            <tr className="text-left text-[11px] text-ink-500 sm:text-xs">
               <th className="pb-2">Événement</th>
               {["Email", "SMS", "WhatsApp", "Push"].map((c) => (
-                <th key={c} className="pb-2 text-center">
+                <th key={c} className="px-1 pb-2 text-center">
                   {c}
                 </th>
               ))}
@@ -76,7 +76,7 @@ export default function NotificationsPage() {
                 <td className="py-2.5 text-ink-700">{p.event}</td>
                 {(["email", "sms", "whatsapp", "push"] as const).map((k) => (
                   <td key={k} className="py-2.5 text-center">
-                    <input type="checkbox" checked={p[k]} onChange={(e) => setPrefs(prefs.map((x, j) => (j === i ? { ...x, [k]: e.target.checked } : x)))} className="size-4 accent-brand-600" />
+                    <input type="checkbox" checked={p[k]} onChange={(e) => setPrefs(prefs.map((x, j) => (j === i ? { ...x, [k]: e.target.checked } : x)))} aria-label={`${p.event} : ${k}`} className="size-5 accent-brand-600" />
                   </td>
                 ))}
               </tr>

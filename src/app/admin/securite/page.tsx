@@ -9,6 +9,8 @@ import { Button } from "@/shared/ui/button";
 import { toast } from "@/shared/ui/toast";
 import { DEMO_NOW } from "@/shared/lib/clock";
 import { formatDateTime, timeAgo } from "@/shared/lib/format";
+import { Pagination } from "@/shared/ui/pagination";
+import { usePagination } from "@/shared/hooks/use-pagination";
 import { cn } from "@/shared/lib/utils";
 
 const LEVEL = { info: { icon: Info, tone: "text-sky-600 bg-sky-50" }, warning: { icon: AlertTriangle, tone: "text-amber-600 bg-amber-50" }, critical: { icon: AlertOctagon, tone: "text-red-600 bg-red-50" } };
@@ -18,6 +20,7 @@ export default function SecurityAdminPage() {
   const [policies, setPolicies] = useState(SECURITY_POLICIES);
   const [sessions, setSessions] = useState(ADMIN_SESSIONS);
   const [level, setLevel] = useState<"" | "info" | "warning" | "critical">("");
+  const log = usePagination(ACTIVITY_LOG.filter((a) => !level || a.level === level), { size: 10, resetKey: level });
 
   return (
     <div>
@@ -32,7 +35,7 @@ export default function SecurityAdminPage() {
 
       {tab === "journal" && (
         <>
-          <div className="mb-3 flex gap-1.5">
+          <div className="mb-3 flex flex-wrap gap-1.5">
             {(["", "info", "warning", "critical"] as const).map((l) => (
               <button key={l} onClick={() => setLevel(l)} className={cn("chip h-9", level === l && "chip-active")}>
                 {l === "" ? "Tout" : l === "info" ? "Info" : l === "warning" ? "Attention" : "Critique"}
@@ -40,7 +43,7 @@ export default function SecurityAdminPage() {
             ))}
           </div>
           <div className="card divide-y divide-ink-100">
-            {ACTIVITY_LOG.filter((a) => !level || a.level === level).map((a) => {
+            {log.pageItems.map((a) => {
               const L = LEVEL[a.level];
               return (
                 <div key={a.id} className="flex items-start gap-3 p-4">
@@ -58,6 +61,7 @@ export default function SecurityAdminPage() {
                 </div>
               );
             })}
+            <Pagination {...log.pager} label="événements" />
           </div>
         </>
       )}

@@ -12,6 +12,7 @@ import { toast } from "@/shared/ui/toast";
 import { DEMO_NOW } from "@/shared/lib/clock";
 import { timeAgo } from "@/shared/lib/format";
 import { cn } from "@/shared/lib/utils";
+import { Table } from "@/shared/ui/table";
 
 const ACTIONS: { id: Action; label: string }[] = [
   { id: "voir", label: "Voir" },
@@ -55,8 +56,8 @@ export default function StaffPage() {
       <Tabs value={tab} onChange={setTab} tabs={[{ id: "equipe", label: `Équipe (${EMPLOYEES.length})` }, { id: "roles", label: "Rôles & permissions" }]} />
 
       {tab === "equipe" ? (
-        <div className="card overflow-x-auto">
-          <table className="w-full min-w-[860px] text-sm">
+        <div className="card overflow-hidden">
+          <Table>
             <thead className="bg-ink-50 text-left text-xs uppercase tracking-wider text-ink-500">
               <tr>
                 <th className="px-4 py-3">Employé</th>
@@ -91,7 +92,7 @@ export default function StaffPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </Table>
         </div>
       ) : (
         <div className="grid gap-4 xl:grid-cols-[280px_1fr]">
@@ -104,8 +105,8 @@ export default function StaffPage() {
               </button>
             ))}
           </div>
-          <div className="card overflow-x-auto">
-            <table className="w-full min-w-[620px] text-sm">
+          <div className="card overflow-hidden">
+            <Table>
               <thead className="bg-ink-50 text-xs uppercase tracking-wider text-ink-500">
                 <tr>
                   <th className="px-4 py-3 text-left">Module — {role.label}</th>
@@ -136,7 +137,7 @@ export default function StaffPage() {
                   );
                 })}
               </tbody>
-            </table>
+            </Table>
             <p className="border-t border-ink-100 px-4 py-3 text-xs text-ink-500">Astuce : changez de rôle depuis le menu utilisateur (en haut à droite) pour voir le back-office tel que le voit chaque employé.</p>
           </div>
         </div>

@@ -11,6 +11,9 @@ import { Switch } from "@/shared/ui/misc";
 import { toast } from "@/shared/ui/toast";
 import { formatDateTime, formatPrice } from "@/shared/lib/format";
 import { cn } from "@/shared/lib/utils";
+import { Table } from "@/shared/ui/table";
+import { Pagination } from "@/shared/ui/pagination";
+import { usePagination } from "@/shared/hooks/use-pagination";
 
 type TxStatus = "confirme" | "en_attente" | "echoue" | "rembourse" | "partiel";
 const TX_META: Record<TxStatus, { label: string; tone: string; icon: typeof CheckCircle2 }> = {
@@ -32,7 +35,7 @@ export default function PaymentsPage() {
 
   const txs = useMemo(
     () =>
-      orders.slice(0, 160).map((o) => {
+      orders.map((o) => {
         const status: TxStatus = refunded.includes(o.id) || o.status === "remboursee" ? "rembourse" : o.status === "echec_paiement" ? "echoue" : o.paidAmount === 0 ? "en_attente" : o.paidAmount < o.total ? "partiel" : "confirme";
         const provider = PROVIDERS.find((p) => p.id === ROUTING[o.paymentMethod][0])!;
         return { o, status, provider, fee: Math.round((o.paidAmount || o.total) * (provider.feePct / 100)) };
@@ -41,13 +44,15 @@ export default function PaymentsPage() {
   );
   const shown = txs.filter((t) => !filter || t.status === filter);
   const sum = (s: TxStatus) => txs.filter((t) => t.status === s).reduce((a, t) => a + (t.o.paidAmount || t.o.total), 0);
+  const paged = usePagination(shown, { resetKey: filter });
   const failed = txs.filter((t) => t.status === "echoue");
+  const pagedFailed = usePagination(failed, { size: 10 });
   const refundTx = txs.find((t) => t.o.id === refund);
 
   return (
     <div>
       <PageHeader title="Paiements" description="Transactions Mobile Money, carte, à la livraison et virement · confirmation automatique" actions={<ExportButton rows={shown.map((t) => ({ reference: t.o.paymentRef ?? "", commande: t.o.number, moyen: PAYMENT_LABEL[t.o.paymentMethod], montant: t.o.paidAmount || t.o.total, statut: TX_META[t.status].label }))} filename="transactions" />} />
-      <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-5">
+      <div className="mb-6 kpis grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
         <KpiCard label="Encaissé" value={formatPrice(sum("confirme") + sum("partiel"))} icon={<CheckCircle2 className="size-4" />} />
         <KpiCard label="En attente" value={formatPrice(sum("en_attente"))} icon={<Clock className="size-4" />} tone="gold" hint="COD & virements" />
         <KpiCard label="Échecs" value={String(failed.length)} icon={<XCircle className="size-4" />} tone="accent" hint={formatPrice(sum("echoue"))} />
@@ -77,8 +82,8 @@ export default function PaymentsPage() {
               </button>
             ))}
           </div>
-          <div className="card overflow-x-auto">
-            <table className="w-full min-w-[900px] text-sm">
+          <div className="card overflow-hidden">
+            <Table>
               <thead className="bg-ink-50 text-left text-xs uppercase tracking-wider text-ink-500">
                 <tr>
                   <th className="px-4 py-3">Référence</th>
@@ -93,11 +98,11 @@ export default function PaymentsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink-100">
-                {shown.slice(0, 60).map(({ o, status, provider, fee }) => {
+                {paged.pageItems.map(({ o, status, provider, fee }) => {
                   const M = TX_META[status];
                   return (
                     <tr key={o.id} className="hover:bg-ink-50/60">
-                      <td className="px-4 py-2.5 font-mono text-xs">{o.paymentRef ?? "—"}</td>
+                      <td className="px-4 py-2.5 font-mono text-xs">{o.paymentRef ?? "Sans référence"}</td>
                       <td className="px-4 py-2.5 text-xs text-ink-500">{formatDateTime(o.createdAt)}</td>
                       <td className="px-4 py-2.5">
                         <p className="font-mono text-xs font-semibold">{o.number}</p>
@@ -123,14 +128,16 @@ export default function PaymentsPage() {
                   );
                 })}
               </tbody>
-            </table>
+            </Table>
+            {shown.length === 0 && <p className="p-10 text-center text-sm text-ink-500">Aucune transaction pour ce statut.</p>}
+            <Pagination {...paged.pager} label="transactions" className="border-t border-ink-100" />
           </div>
         </>
       )}
 
       {tab === "echecs" && (
         <div className="space-y-3">
-          {failed.map(({ o }) => (
+          {pagedFailed.pageItems.map(({ o }) => (
             <div key={o.id} className="card flex flex-wrap items-center gap-4 p-4">
               <span className="grid size-10 place-items-center rounded-xl bg-red-50 text-red-600">
                 <AlertTriangle className="size-5" />
@@ -154,6 +161,7 @@ export default function PaymentsPage() {
             </div>
           ))}
           {failed.length === 0 && <p className="card p-8 text-center text-sm text-ink-500">Aucun paiement échoué 🎉</p>}
+          <Pagination {...pagedFailed.pager} label="paiements échoués" className="card" />
         </div>
       )}
 
@@ -179,7 +187,7 @@ export default function PaymentsPage() {
             </button>
           </Panel>
           <Panel title={<span className="flex items-center gap-2"><ArrowDownUp className="size-4 text-brand-600" /> Routage par moyen de paiement</span>} subtitle="Ordre de priorité avec bascule automatique en cas de panne">
-            <table className="w-full text-sm">
+            <Table>
               <tbody className="divide-y divide-ink-100">
                 {PAYMENT_METHODS.map((m) => (
                   <tr key={m.id}>
@@ -201,7 +209,7 @@ export default function PaymentsPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </Table>
           </Panel>
         </div>
       )}

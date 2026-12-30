@@ -14,6 +14,9 @@ import { ToneBadge } from "@/shared/ui/badge";
 import { toast } from "@/shared/ui/toast";
 import { formatDateTime, formatPrice } from "@/shared/lib/format";
 import { cn, normalize } from "@/shared/lib/utils";
+import { Table } from "@/shared/ui/table";
+import { Pagination } from "@/shared/ui/pagination";
+import { usePagination } from "@/shared/hooks/use-pagination";
 
 const GROUPS: { id: string; label: string; statuses: OrderStatus[] }[] = [
   { id: "toutes", label: "Toutes", statuses: [] },
@@ -34,7 +37,6 @@ export default function AdminOrdersPage() {
   const [q, setQ] = useState("");
   const [channel, setChannel] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
-  const [limit, setLimit] = useState(30);
 
   const scoped = useMemo(() => all.filter((o) => storeId === "all" || o.storeId === storeId), [all, storeId]);
   const list = useMemo(() => {
@@ -48,6 +50,10 @@ export default function AdminOrdersPage() {
         (!nq || normalize(`${o.number} ${o.customerName} ${o.phone} ${o.city}`).includes(nq)),
     );
   }, [scoped, group, status, channel, q]);
+
+  const paged = usePagination(list, { resetKey: [storeId, group, status, channel, q].join("|") });
+  const pageIds = paged.pageItems.map((o) => o.id);
+  const allChecked = pageIds.length > 0 && pageIds.every((id) => selected.includes(id));
 
   const bulk = (s: OrderStatus) => {
     list.filter((o) => selected.includes(o.id)).forEach((o) => setStatus(o, s, "Melaine", "Action groupée"));
@@ -75,9 +81,9 @@ export default function AdminOrdersPage() {
       </div>
 
       <div className="mb-4 flex flex-wrap gap-2">
-        <label className="relative">
+        <label className="relative w-full sm:w-auto">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-400" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="N°, client, téléphone, ville…" className="input h-10 w-72 pl-9" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="N°, client, téléphone, ville…" className="input h-10 w-full pl-9 sm:w-72" />
         </label>
         <select value={status} onChange={(e) => setStatusFilter(e.target.value as OrderStatus)} className="input h-10 w-48">
           <option value="">Tous les statuts</option>
@@ -110,12 +116,12 @@ export default function AdminOrdersPage() {
         </div>
       )}
 
-      <div className="card overflow-x-auto">
-        <table className="w-full min-w-[1000px] text-sm">
+      <div className="card overflow-hidden">
+        <Table>
           <thead className="bg-ink-50 text-left text-xs uppercase tracking-wider text-ink-500">
             <tr>
               <th className="w-10 px-4 py-3">
-                <input type="checkbox" className="size-4 accent-brand-600" checked={selected.length > 0 && selected.length === Math.min(limit, list.length)} onChange={(e) => setSelected(e.target.checked ? list.slice(0, limit).map((o) => o.id) : [])} aria-label="Tout sélectionner" />
+                <input type="checkbox" className="size-4 accent-brand-600" checked={allChecked} onChange={(e) => setSelected((x) => (e.target.checked ? [...new Set([...x, ...pageIds])] : x.filter((id) => !pageIds.includes(id))))} aria-label="Sélectionner toute la page" />
               </th>
               <th className="px-3 py-3">Commande</th>
               <th className="px-3 py-3">Client</th>
@@ -127,7 +133,7 @@ export default function AdminOrdersPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-ink-100">
-            {list.slice(0, limit).map((o) => (
+            {paged.pageItems.map((o) => (
               <tr key={o.id} className={cn("cursor-pointer transition hover:bg-brand-50/40", selected.includes(o.id) && "bg-brand-50/60", o.id.startsWith("demo-") && "bg-gold-50/60")} onClick={() => router.push(`/admin/commandes/${o.id}`)}>
                 <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
                   <input type="checkbox" className="size-4 accent-brand-600" checked={selected.includes(o.id)} onChange={(e) => setSelected((x) => (e.target.checked ? [...x, o.id] : x.filter((y) => y !== o.id)))} aria-label={`Sélectionner ${o.number}`} />
@@ -167,16 +173,10 @@ export default function AdminOrdersPage() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </Table>
         {list.length === 0 && <p className="p-10 text-center text-sm text-ink-500">Aucune commande pour ces filtres.</p>}
+        <Pagination {...paged.pager} label="commandes" className="border-t border-ink-100" />
       </div>
-      {list.length > limit && (
-        <div className="mt-4 text-center">
-          <button onClick={() => setLimit((l) => l + 30)} className="chip">
-            Afficher 30 de plus ({list.length - limit} restantes)
-          </button>
-        </div>
-      )}
     </div>
   );
 }

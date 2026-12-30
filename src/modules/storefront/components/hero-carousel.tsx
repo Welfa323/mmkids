@@ -82,9 +82,11 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
           </div>
         </Link>
       ))}
-      <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 gap-1.5">
+      <div className="absolute bottom-1 left-1/2 z-20 flex -translate-x-1/2">
         {slides.map((s, idx) => (
-          <button key={s.id} onClick={() => setI(idx)} className={cn("h-1.5 rounded-full transition-all", idx === i ? "w-6 bg-white" : "w-1.5 bg-white/50")} aria-label={`Diapositive ${idx + 1}`} />
+          <button key={s.id} onClick={() => setI(idx)} className="grid h-6 min-w-6 place-items-center" aria-label={`Diapositive ${idx + 1}`} aria-current={idx === i}>
+            <span className={cn("h-1.5 rounded-full transition-all", idx === i ? "w-6 bg-white" : "w-1.5 bg-white/50")} />
+          </button>
         ))}
       </div>
       <button onClick={() => go(-1)} className="absolute left-3 top-1/2 z-20 hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-white/20 text-white backdrop-blur hover:bg-white/30 @xl:grid" aria-label="Précédent">

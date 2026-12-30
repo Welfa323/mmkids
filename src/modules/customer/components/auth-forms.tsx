@@ -72,7 +72,7 @@ function PasswordInput({ value, onChange, placeholder = "•••••••�
   return (
     <div className="relative">
       <input type={show ? "text" : "password"} value={value} onChange={(e) => onChange(e.target.value)} className="input pr-11" placeholder={placeholder} required minLength={6} />
-      <button type="button" onClick={() => setShow((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400" aria-label={show ? "Masquer" : "Afficher"}>
+      <button type="button" onClick={() => setShow((v) => !v)} className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center text-ink-400" aria-label={show ? "Masquer" : "Afficher"}>
         {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
       </button>
     </div>
@@ -146,7 +146,7 @@ export function LoginForm() {
             </div>
           )}
           <label className="flex items-center gap-2 text-sm text-ink-600">
-            <input type="checkbox" defaultChecked className="size-4 accent-brand-600" /> Rester connecté sur cet appareil
+            <input type="checkbox" defaultChecked className="size-5 shrink-0 accent-brand-600" /> Rester connecté sur cet appareil
           </label>
           <Button size="lg" className="w-full" loading={loading}>
             {mode === "email" ? "Se connecter" : "Recevoir le code"}
@@ -236,10 +236,10 @@ export function RegisterForm() {
           </div>
         </div>
         <label className="flex items-start gap-2 text-sm text-ink-600">
-          <input type="checkbox" defaultChecked className="mt-0.5 size-4 accent-brand-600" /> Je souhaite recevoir les bons plans par WhatsApp et SMS
+          <input type="checkbox" defaultChecked className="mt-0.5 size-5 shrink-0 accent-brand-600" /> Je souhaite recevoir les bons plans par WhatsApp et SMS
         </label>
         <label className="flex items-start gap-2 text-sm text-ink-600">
-          <input type="checkbox" required className="mt-0.5 size-4 accent-brand-600" /> <span>
+          <input type="checkbox" required className="mt-0.5 size-5 shrink-0 accent-brand-600" /> <span>
             J&apos;accepte les{" "}
             <Link href="/legal/cgv" target="_blank" className="link">
               conditions générales

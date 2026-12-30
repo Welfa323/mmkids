@@ -9,6 +9,9 @@ import { ExportButton, PageHeader } from "@/modules/admin/components/ui";
 import { ButtonLink } from "@/shared/ui/button";
 import { formatNumber, formatPrice } from "@/shared/lib/format";
 import { cn, normalize } from "@/shared/lib/utils";
+import { Table } from "@/shared/ui/table";
+import { Pagination } from "@/shared/ui/pagination";
+import { usePagination } from "@/shared/hooks/use-pagination";
 
 const AV: Record<Availability, { label: string; tone: string }> = {
   in_stock: { label: "En stock", tone: "bg-brand-50 text-brand-700" },
@@ -25,6 +28,7 @@ export default function AdminProductsPage() {
     () => getAllProducts().filter((p) => (!cat || p.category === cat) && (!av || p.availability === av) && (!q || normalize(`${p.name} ${p.sku} ${p.brandName}`).includes(normalize(q)))),
     [q, cat, av],
   );
+  const paged = usePagination(products, { resetKey: [q, cat, av].join("|") });
 
   return (
     <div>
@@ -41,9 +45,9 @@ export default function AdminProductsPage() {
         }
       />
       <div className="mb-4 flex flex-wrap gap-2">
-        <label className="relative">
+        <label className="relative w-full sm:w-auto">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-400" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nom, référence, marque…" className="input h-10 w-72 pl-9" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nom, référence, marque…" className="input h-10 w-full pl-9 sm:w-72" />
         </label>
         <select value={cat} onChange={(e) => setCat(e.target.value)} className="input h-10 w-56">
           <option value="">Toutes les catégories</option>
@@ -64,8 +68,8 @@ export default function AdminProductsPage() {
           ))}
         </div>
       </div>
-      <div className="card overflow-x-auto">
-        <table className="w-full min-w-[960px] text-sm">
+      <div className="card overflow-hidden">
+        <Table>
           <thead className="bg-ink-50 text-left text-xs uppercase tracking-wider text-ink-500">
             <tr>
               <th className="px-4 py-3">Produit</th>
@@ -79,7 +83,7 @@ export default function AdminProductsPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-ink-100">
-            {products.map((p) => (
+            {paged.pageItems.map((p) => (
               <tr key={p.id} className="hover:bg-ink-50/60">
                 <td className="px-4 py-2.5">
                   <Link href={`/admin/produits/${p.id}`} className="flex items-center gap-3">
@@ -109,7 +113,9 @@ export default function AdminProductsPage() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </Table>
+        {products.length === 0 && <p className="p-10 text-center text-sm text-ink-500">Aucun produit pour ces filtres.</p>}
+        <Pagination {...paged.pager} label="produits" className="border-t border-ink-100" />
       </div>
     </div>
   );

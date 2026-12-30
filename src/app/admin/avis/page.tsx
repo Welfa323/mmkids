@@ -13,6 +13,8 @@ import { RatingStars } from "@/shared/ui/misc";
 import { toast } from "@/shared/ui/toast";
 import { formatDate, formatNumber, formatPercent } from "@/shared/lib/format";
 import { cn } from "@/shared/lib/utils";
+import { Pagination } from "@/shared/ui/pagination";
+import { usePagination } from "@/shared/hooks/use-pagination";
 
 const STATUS = { publie: { label: "Publié", tone: "bg-brand-50 text-brand-700" }, en_attente: { label: "En attente", tone: "bg-amber-50 text-amber-700" }, masque: { label: "Masqué", tone: "bg-ink-100 text-ink-600" } };
 
@@ -23,7 +25,8 @@ export default function ReviewsAdminPage() {
   const [reply, setReply] = useState("");
   const update = (id: string, p: Partial<Review>) => setReviews((rs) => rs.map((r) => (r.id === id ? { ...r, ...p } : r)));
 
-  const shown = reviews.filter((r) => (filter === "tous" ? true : filter === "negatifs" ? r.rating <= 2 : r.status === filter)).slice(0, 40);
+  const shown = reviews.filter((r) => (filter === "tous" ? true : filter === "negatifs" ? r.rating <= 2 : r.status === filter));
+  const paged = usePagination(shown, { size: 10, resetKey: filter });
   const avg = reviews.reduce((s, r) => s + r.rating, 0) / reviews.length;
   const dist = [5, 4, 3, 2, 1].map((s) => ({ label: `${s} ★`, value: reviews.filter((r) => r.rating === s).length }));
   const byCat = useMemo(() => {
@@ -68,7 +71,7 @@ export default function ReviewsAdminPage() {
           ))}
         </div>
         <div className="space-y-3">
-          {shown.map((r) => (
+          {paged.pageItems.map((r) => (
             <div key={r.id} className="card p-4">
               <div className="flex flex-wrap items-start gap-3">
                 <span className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-ink-50">
@@ -119,6 +122,7 @@ export default function ReviewsAdminPage() {
             </div>
           ))}
           {shown.length === 0 && <p className="card p-8 text-center text-sm text-ink-500">Rien à afficher.</p>}
+          <Pagination {...paged.pager} label="avis" className="card" />
         </div>
       </div>
 

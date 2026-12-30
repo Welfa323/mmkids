@@ -6,6 +6,7 @@ import { PageHeader, Tabs } from "@/modules/admin/components/ui";
 import { Modal } from "@/shared/ui/sheet";
 import { Button } from "@/shared/ui/button";
 import { toast } from "@/shared/ui/toast";
+import { Table } from "@/shared/ui/table";
 
 const CHANNELS = ["email", "sms", "whatsapp", "push"] as const;
 const LABEL = { email: "Email", sms: "SMS", whatsapp: "WhatsApp", push: "Push" };
@@ -19,8 +20,8 @@ export default function NotificationsAdminPage() {
     <div>
       <PageHeader title="Notifications" description="Système centralisé : chaque événement déclenche les bons messages, sur les bons canaux, vers les bonnes personnes" />
       <Tabs value={tab} onChange={setTab} tabs={[{ id: "client", label: "Notifications clients" }, { id: "commercant", label: "Alertes commerçant" }]} />
-      <div className="card overflow-x-auto">
-        <table className="w-full min-w-[760px] text-sm">
+      <div className="card overflow-hidden">
+        <Table>
           <thead className="bg-ink-50 text-xs uppercase tracking-wider text-ink-500">
             <tr>
               <th className="px-4 py-3 text-left">Événement</th>
@@ -55,7 +56,7 @@ export default function NotificationsAdminPage() {
                 </tr>
               ))}
           </tbody>
-        </table>
+        </Table>
       </div>
       <p className="mt-3 text-xs text-ink-500">Fournisseurs : email transactionnel, passerelle SMS opérateurs CI, WhatsApp Business API, notifications push PWA.</p>
 

@@ -41,22 +41,22 @@ export function KpiCard({ label, value, delta, hint, icon, tone = "brand", inver
   const up = (delta ?? 0) >= 0;
   const good = invert ? !up : up;
   return (
-    <div className="card flex min-w-0 flex-col gap-2 p-4">
+    <div className="card @container flex min-w-0 flex-col gap-2 p-4">
       <div className="flex items-center justify-between gap-2">
-        <p className="truncate text-[11px] font-bold uppercase tracking-wider text-ink-500">{label}</p>
+        <p className="line-clamp-2 min-w-0 text-[10px] font-bold uppercase leading-4 text-ink-500 @[7.5rem]:text-[11px] @[7.5rem]:tracking-wide">{label}</p>
         {icon && (
-          <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg", tone === "brand" ? "bg-brand-50 text-brand-700" : tone === "accent" ? "bg-accent-50 text-accent-600" : tone === "gold" ? "bg-gold-50 text-gold-600" : "bg-ink-100 text-ink-600")}>{icon}</span>
+          <span className={cn("hidden size-8 shrink-0 place-items-center rounded-lg @[9rem]:grid", tone === "brand" ? "bg-brand-50 text-brand-700" : tone === "accent" ? "bg-accent-50 text-accent-600" : tone === "gold" ? "bg-gold-50 text-gold-600" : "bg-ink-100 text-ink-600")}>{icon}</span>
         )}
       </div>
-      <p className="text-xl font-extrabold leading-tight tracking-tight text-ink-900 [overflow-wrap:anywhere] 2xl:text-2xl">{value}</p>
+      <p className="text-base font-extrabold leading-tight tracking-tight text-ink-900 [overflow-wrap:anywhere] @[8.5rem]:text-lg @[10rem]:text-xl @[14rem]:text-2xl">{value}</p>
       {delta != null && Number.isFinite(delta) ? (
-        <p className="flex min-w-0 items-center gap-1.5 text-xs">
+        <p className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 text-xs">
           <span className={cn("inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-md px-1.5 py-0.5 font-bold", good ? "bg-brand-50 text-brand-700" : "bg-red-50 text-red-700")}>
             {up ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}
             {up ? "+" : ""}
             {formatPercent(delta)}
           </span>
-          <span className="truncate text-ink-400">{hint ?? "vs période préc."}</span>
+          <span className="text-ink-400">{hint ?? "vs période préc."}</span>
         </p>
       ) : (
         hint && <p className="text-xs text-ink-400">{hint}</p>

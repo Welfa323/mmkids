@@ -23,6 +23,7 @@ import { TrendChart } from "@/shared/ui/charts";
 import { toast } from "@/shared/ui/toast";
 import { formatNumber, formatPrice } from "@/shared/lib/format";
 import { cn } from "@/shared/lib/utils";
+import { Table } from "@/shared/ui/table";
 
 interface Msg extends Partial<MerchantAnswer> {
   from: "me" | "ai";
@@ -115,7 +116,7 @@ export default function AiAssistantPage() {
                 <div className={cn("max-w-[90%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed", m.from === "me" ? "rounded-br-md bg-ink-900 text-white" : "rounded-bl-md bg-white text-ink-800 shadow-soft")}>{m.text}</div>
                 {m.table && (
                   <div className="w-full max-w-[95%] overflow-x-auto rounded-2xl bg-white shadow-soft">
-                    <table className="w-full text-xs">
+                    <Table className="text-xs">
                       <thead className="bg-ink-50 text-left text-ink-500">
                         <tr>
                           {m.table.headers.map((h) => (
@@ -136,7 +137,7 @@ export default function AiAssistantPage() {
                           </tr>
                         ))}
                       </tbody>
-                    </table>
+                    </Table>
                   </div>
                 )}
                 {m.followUps && i === msgs.length - 1 && (

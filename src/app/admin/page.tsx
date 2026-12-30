@@ -12,6 +12,7 @@ import { ABANDONED_CARTS } from "@/modules/marketing";
 import { BarList, ColumnChart, TrendChart } from "@/shared/ui/charts";
 import { formatCompact, formatNumber, formatPercent, formatPrice } from "@/shared/lib/format";
 import { STORES } from "@/modules/stores";
+import { Table } from "@/shared/ui/table";
 
 export default function AdminDashboard() {
   const storeId = useAdminSession((s) => s.storeId);
@@ -70,9 +71,10 @@ export default function AdminDashboard() {
             data={trendData as unknown as Record<string, unknown>[]}
             series={k.days.length <= 1 || !prevDays || k.days.length > 62 ? [{ key: "revenue", label: "Chiffre d'affaires" }] : [{ key: "revenue", label: "Période actuelle" }, { key: "previous", label: "Période précédente", reference: true }]}
             format={formatPrice}
+            height={340}
           />
         </Panel>
-        <div className="grid gap-4">
+        <div className="grid content-start gap-4">
           <Panel title="À traiter maintenant" bodyClassName="space-y-2 pt-3">
             {[
               { href: "/admin/commandes", icon: ShoppingBag, label: "Commandes en attente", value: formatNumber(c.pendingOrders), tone: "text-sky-700 bg-sky-50" },
@@ -158,7 +160,7 @@ export default function AdminDashboard() {
       {storeId === "all" && (
         <Panel title="Performance par boutique" subtitle="Chaque point de vente a son stock, ses vendeurs et ses statistiques — la direction garde la vue globale">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] text-sm">
+            <Table>
               <thead className="text-left text-xs uppercase tracking-wider text-ink-400">
                 <tr>
                   <th className="pb-2">Point de vente</th>
@@ -191,7 +193,7 @@ export default function AdminDashboard() {
                   );
                 })}
               </tbody>
-            </table>
+            </Table>
           </div>
         </Panel>
       )}

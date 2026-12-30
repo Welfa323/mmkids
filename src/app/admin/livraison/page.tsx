@@ -11,6 +11,9 @@ import { Button } from "@/shared/ui/button";
 import { Switch } from "@/shared/ui/misc";
 import { toast } from "@/shared/ui/toast";
 import { formatPrice } from "@/shared/lib/format";
+import { Table } from "@/shared/ui/table";
+import { Pagination } from "@/shared/ui/pagination";
+import { usePagination } from "@/shared/hooks/use-pagination";
 
 export default function DeliveryAdminPage() {
   const orders = useAllOrders();
@@ -19,6 +22,7 @@ export default function DeliveryAdminPage() {
   const [free, setFree] = useState({ abidjan: 30000, interieur: 50000 });
   const inTransit = orders.filter((o) => o.status === "expediee" || o.status === "en_livraison");
   const toShip = orders.filter((o) => o.status === "prete" || o.status === "en_preparation");
+  const paged = usePagination([...inTransit, ...toShip]);
 
   return (
     <div>
@@ -32,8 +36,8 @@ export default function DeliveryAdminPage() {
       <Tabs value={tab} onChange={setTab} tabs={[{ id: "suivi", label: "Suivi des livraisons" }, { id: "zones", label: "Zones & tarifs" }, { id: "modes", label: "Modes, points de retrait & transporteurs" }]} />
 
       {tab === "suivi" && (
-        <div className="card overflow-x-auto">
-          <table className="w-full min-w-[840px] text-sm">
+        <div className="card overflow-hidden">
+          <Table>
             <thead className="bg-ink-50 text-left text-xs uppercase tracking-wider text-ink-500">
               <tr>
                 <th className="px-4 py-3">Commande</th>
@@ -45,7 +49,7 @@ export default function DeliveryAdminPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-ink-100">
-              {[...inTransit, ...toShip].slice(0, 40).map((o) => (
+              {paged.pageItems.map((o) => (
                 <tr key={o.id}>
                   <td className="px-4 py-2.5">
                     <p className="font-mono text-xs font-semibold">{o.number}</p>
@@ -63,7 +67,8 @@ export default function DeliveryAdminPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </Table>
+          <Pagination {...paged.pager} label="livraisons" className="border-t border-ink-100" />
         </div>
       )}
 
@@ -88,7 +93,7 @@ export default function DeliveryAdminPage() {
           </Panel>
           {(["abidjan", "interieur", "international"] as ZoneGroup[]).map((g) => (
             <Panel key={g} title={<span className="flex items-center gap-2"><MapPin className="size-4 text-brand-600" /> {ZONE_GROUP_LABEL[g]}</span>} bodyClassName="overflow-x-auto">
-              <table className="w-full min-w-[560px] text-sm">
+              <Table>
                 <thead className="text-left text-xs uppercase tracking-wider text-ink-400">
                   <tr>
                     <th className="pb-2">Zone</th>
@@ -117,7 +122,7 @@ export default function DeliveryAdminPage() {
                       </tr>
                     ))}
                 </tbody>
-              </table>
+              </Table>
             </Panel>
           ))}
           <button data-perm="creer" onClick={() => toast.info("Nouvelle zone", { description: "Ajoutez une commune, une ville ou un pays." })} className="w-full rounded-2xl border-2 border-dashed border-ink-200 py-3 text-sm font-semibold text-ink-500 hover:border-brand-400 hover:text-brand-700">

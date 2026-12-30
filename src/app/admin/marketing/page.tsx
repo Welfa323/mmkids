@@ -9,6 +9,7 @@ import { Sheet } from "@/shared/ui/sheet";
 import { toast } from "@/shared/ui/toast";
 import { formatDate, formatNumber, formatPercent, formatPrice } from "@/shared/lib/format";
 import { cn } from "@/shared/lib/utils";
+import { Table } from "@/shared/ui/table";
 
 const ICON: Record<Channel, typeof Mail> = { email: Mail, sms: Smartphone, whatsapp: MessageCircle, push: Bell };
 const STATUS = { envoyee: "bg-brand-50 text-brand-700", planifiee: "bg-sky-50 text-sky-700", brouillon: "bg-amber-50 text-amber-700", en_cours: "bg-gold-50 text-gold-600" };
@@ -45,8 +46,8 @@ export default function MarketingPage() {
       <Tabs value={tab} onChange={setTab} tabs={[{ id: "campagnes", label: "Campagnes" }, { id: "segments", label: "Segments" }]} />
 
       {tab === "campagnes" ? (
-        <div className="card overflow-x-auto">
-          <table className="w-full min-w-[960px] text-sm">
+        <div className="card overflow-hidden">
+          <Table>
             <thead className="bg-ink-50 text-left text-xs uppercase tracking-wider text-ink-500">
               <tr>
                 <th className="px-4 py-3">Campagne</th>
@@ -87,7 +88,7 @@ export default function MarketingPage() {
                 );
               })}
             </tbody>
-          </table>
+          </Table>
         </div>
       ) : (
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">

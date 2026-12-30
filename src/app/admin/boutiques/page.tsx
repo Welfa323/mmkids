@@ -18,7 +18,7 @@ export default function StoresPage() {
       <PageHeader title="Boutiques & entrepôts" description="Entreprise → boutiques → entrepôts : chaque point a son stock, ses vendeurs, ses commandes et ses statistiques. La direction garde une vue globale." />
       <div className="mb-6 rounded-3xl bg-gradient-to-br from-ink-900 to-brand-950 p-6 text-white">
         <p className="text-xs font-bold uppercase tracking-wider text-brand-300">Vue direction · octobre 2026</p>
-        <div className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="mt-3 grid grid-cols-1 gap-4 min-[400px]:grid-cols-2 sm:grid-cols-4">
           <div>
             <p className="text-sm text-ink-300">CA consolidé</p>
             <p className="text-2xl font-extrabold">{formatPrice(month.revenue)}</p>
@@ -60,7 +60,7 @@ export default function StoresPage() {
                 </div>
                 <span className="rounded-full bg-ink-100 px-2 py-0.5 text-[11px] font-semibold capitalize text-ink-600">{s.kind}</span>
               </div>
-              <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-ink-50 p-3 text-center">
+              <div className="mt-4 grid grid-cols-3 gap-1 rounded-2xl bg-ink-50 p-2 text-center sm:gap-2 sm:p-3">
                 <div>
                   <p className="text-[11px] text-ink-500">CA du mois</p>
                   <p className="text-sm font-bold">{formatPrice(month.revenue * f).replace(" FCFA", "")}</p>
@@ -88,7 +88,7 @@ export default function StoresPage() {
                 </div>
               </div>
               <p className="mt-3 text-xs text-ink-400">Ouvert le {formatDate(s.openedAt)} · {stock.filter((r) => r.status === "rupture" || r.status === "faible").length} alertes stock</p>
-              <Button size="sm" variant="outline" className="mt-4" onClick={() => setStore(s.id)}>
+              <Button size="sm" variant="outline" className="mt-4 h-auto! min-h-9 max-w-full whitespace-normal! py-1.5" onClick={() => setStore(s.id)}>
                 Basculer le back-office sur ce point
               </Button>
             </div>

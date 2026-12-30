@@ -224,7 +224,7 @@ export function SiteHeader() {
         <nav className="hidden border-t border-ink-100 lg:block">
           <div className="container-page relative flex h-12 items-center gap-1">
             <div className="relative" onMouseEnter={() => setMega(true)}>
-              <button onClick={() => setMega((v) => !v)} className={cn("flex h-9 items-center gap-2 rounded-xl px-3.5 text-sm font-semibold transition", mega ? "bg-brand-600 text-white" : "bg-brand-50 text-brand-800 hover:bg-brand-100")}>
+              <button onClick={() => setMega((v) => !v)} className={cn("flex h-9 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 text-sm font-semibold transition", mega ? "bg-brand-600 text-white" : "bg-brand-50 text-brand-800 hover:bg-brand-100")}>
                 <LayoutGrid className="size-4" /> Toutes les catégories <ChevronDown className={cn("size-4 transition", mega && "rotate-180")} />
               </button>
               {mega && <MegaMenu onClose={() => setMega(false)} />}

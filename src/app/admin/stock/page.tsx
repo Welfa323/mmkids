@@ -14,6 +14,9 @@ import { toast } from "@/shared/ui/toast";
 import { DEMO_NOW } from "@/shared/lib/clock";
 import { formatCompact, formatDateTime, formatNumber, formatPrice } from "@/shared/lib/format";
 import { cn, normalize } from "@/shared/lib/utils";
+import { Table } from "@/shared/ui/table";
+import { Pagination } from "@/shared/ui/pagination";
+import { usePagination } from "@/shared/hooks/use-pagination";
 
 const STATUS: Record<StockRow["status"], { label: string; tone: string }> = {
   ok: { label: "OK", tone: "bg-brand-50 text-brand-700" },
@@ -37,6 +40,12 @@ export default function StockPage() {
   const filtered = rows.filter((r) => !q || normalize(`${r.product.name} ${r.product.sku}`).includes(normalize(q)));
   const value = rows.reduce((s, r) => s + r.available * r.product.costPrice, 0);
   const alerts = rows.filter((r) => r.status === "rupture" || r.status === "faible");
+  const shownMoves = moves.filter((m) => storeId === "all" || m.storeId === storeId);
+  const multi = useMemo(() => stockForStore("all"), []);
+  const pagedStock = usePagination(filtered, { resetKey: `${q}|${storeId}|${tab}` });
+  const pagedAlerts = usePagination(alerts, { resetKey: storeId });
+  const pagedMoves = usePagination(shownMoves, { resetKey: `${storeId}|${moves.length}` });
+  const pagedMulti = usePagination(multi);
 
   return (
     <div>
@@ -52,7 +61,7 @@ export default function StockPage() {
           </>
         }
       />
-      <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-5">
+      <div className="mb-6 kpis grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
         <KpiCard label="Valeur du stock (coût)" value={formatPrice(value)} icon={<Boxes className="size-4" />} />
         <KpiCard label="Unités disponibles" value={formatNumber(rows.reduce((s, r) => s + r.available, 0))} tone="ink" hint={`${formatNumber(rows.reduce((s, r) => s + r.reserved, 0))} réservées`} />
         <KpiCard label="Ruptures" value={String(rows.filter((r) => r.status === "rupture").length)} tone="accent" icon={<AlertTriangle className="size-4" />} />
@@ -73,15 +82,15 @@ export default function StockPage() {
       />
 
       {(tab === "etat" || tab === "inventaire") && (
-        <label className="relative mb-3 block w-fit">
+        <label className="relative mb-3 block w-full sm:w-fit">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-400" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Produit ou référence…" className="input h-10 w-72 pl-9" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Produit ou référence…" className="input h-10 w-full pl-9 sm:w-72" />
         </label>
       )}
 
       {tab === "etat" && (
-        <div className="card overflow-x-auto">
-          <table className="w-full min-w-[980px] text-sm">
+        <div className="card overflow-hidden">
+          <Table>
             <thead className="bg-ink-50 text-left text-xs uppercase tracking-wider text-ink-500">
               <tr>
                 <th className="px-4 py-3">Produit</th>
@@ -96,7 +105,7 @@ export default function StockPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-ink-100">
-              {filtered.map((r) => (
+              {pagedStock.pageItems.map((r) => (
                 <Fragment key={r.product.id}>
                   <tr className="hover:bg-ink-50/60">
                     <td className="px-4 py-2.5">
@@ -149,13 +158,15 @@ export default function StockPage() {
                 </Fragment>
               ))}
             </tbody>
-          </table>
+          </Table>
+          {filtered.length === 0 && <p className="p-10 text-center text-sm text-ink-500">Aucun produit ne correspond.</p>}
+          <Pagination {...pagedStock.pager} label="produits" className="border-t border-ink-100" />
         </div>
       )}
 
       {tab === "alertes" && (
         <div className="grid gap-3 md:grid-cols-2">
-          {alerts.map((r) => (
+          {pagedAlerts.pageItems.map((r) => (
             <div key={r.product.id} className="card flex items-center gap-3 p-4">
               <span className={cn("grid size-10 place-items-center rounded-xl", r.status === "rupture" ? "bg-red-50 text-red-600" : "bg-amber-50 text-amber-600")}>
                 <AlertTriangle className="size-5" />
@@ -171,12 +182,13 @@ export default function StockPage() {
               </Button>
             </div>
           ))}
+          <Pagination {...pagedAlerts.pager} label="alertes" className="card md:col-span-2" />
         </div>
       )}
 
       {tab === "mouvements" && (
-        <div className="card overflow-x-auto">
-          <table className="w-full min-w-[860px] text-sm">
+        <div className="card overflow-hidden">
+          <Table>
             <thead className="bg-ink-50 text-left text-xs uppercase tracking-wider text-ink-500">
               <tr>
                 <th className="px-4 py-3">Date</th>
@@ -189,9 +201,7 @@ export default function StockPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-ink-100">
-              {moves
-                .filter((m) => storeId === "all" || m.storeId === storeId)
-                .map((m) => {
+              {pagedMoves.pageItems.map((m) => {
                   const I = MV_ICON[m.type];
                   return (
                     <tr key={m.id}>
@@ -213,7 +223,8 @@ export default function StockPage() {
                   );
                 })}
             </tbody>
-          </table>
+          </Table>
+          <Pagination {...pagedMoves.pager} label="mouvements" className="border-t border-ink-100" />
         </div>
       )}
 
@@ -233,8 +244,8 @@ export default function StockPage() {
               Valider l&apos;inventaire
             </Button>
           </div>
-          <div className="card overflow-x-auto">
-            <table className="w-full min-w-[640px] text-sm">
+          <div className="card overflow-hidden">
+            <Table>
               <thead className="bg-ink-50 text-left text-xs uppercase tracking-wider text-ink-500">
                 <tr>
                   <th className="px-4 py-3">Produit</th>
@@ -245,7 +256,7 @@ export default function StockPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink-100">
-                {filtered.slice(0, 40).map((r) => {
+                {pagedStock.pageItems.map((r) => {
                   const c = counts[r.product.id];
                   const diff = c === undefined || c === "" ? null : Number(c) - r.available;
                   return (
@@ -261,14 +272,15 @@ export default function StockPage() {
                   );
                 })}
               </tbody>
-            </table>
+            </Table>
+            <Pagination {...pagedStock.pager} label="produits" className="border-t border-ink-100" />
           </div>
         </div>
       )}
 
       {tab === "multi" && (
-        <div className="card overflow-x-auto">
-          <table className="w-full min-w-[900px] text-sm">
+        <div className="card overflow-hidden">
+          <Table>
             <thead className="bg-ink-50 text-left text-xs uppercase tracking-wider text-ink-500">
               <tr>
                 <th className="px-4 py-3">Produit</th>
@@ -281,9 +293,7 @@ export default function StockPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-ink-100">
-              {stockForStore("all")
-                .slice(0, 40)
-                .map((r) => (
+              {pagedMulti.pageItems.map((r) => (
                   <tr key={r.product.id}>
                     <td className="px-4 py-2">{r.product.name}</td>
                     {r.levels.map((l) => (
@@ -295,7 +305,8 @@ export default function StockPage() {
                   </tr>
                 ))}
             </tbody>
-          </table>
+          </Table>
+          <Pagination {...pagedMulti.pager} label="produits" className="border-t border-ink-100" />
           <p className="border-t border-ink-100 px-4 py-3 text-xs text-ink-500">Valeur totale : {formatCompact(value)} FCFA · chaque emplacement est géré séparément (stock, réservations, transferts).</p>
         </div>
       )}

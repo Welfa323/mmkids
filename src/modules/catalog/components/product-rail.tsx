@@ -12,10 +12,10 @@ export function ProductRail({ products, variant, className }: { products: Produc
   const scroll = (dir: number) => ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.85, behavior: "smooth" });
   if (!products.length) return null;
   return (
-    <div className={cn("group/rail relative", className)}>
+    <div className={cn("group/rail @container relative", className)}>
       <div ref={ref} className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0">
         {products.map((p) => (
-          <div key={p.id} className="w-[46%] shrink-0 snap-start sm:w-[31%] md:w-[24%] lg:w-[calc((100%-5*0.75rem)/6)]">
+          <div key={p.id} className="w-[46%] shrink-0 snap-start sm:w-[31%] md:w-[24%] lg:w-[calc((100%-3*0.75rem)/4)] lg:@[52rem]:w-[calc((100%-4*0.75rem)/5)] lg:@[66rem]:w-[calc((100%-5*0.75rem)/6)]">
             <ProductCard product={p} variant={variant} className="h-full" />
           </div>
         ))}

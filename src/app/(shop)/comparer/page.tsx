@@ -93,7 +93,7 @@ export default function ComparePage() {
           </thead>
           <tbody className="divide-y divide-ink-100">
             {rows.map((r) => (
-              <tr key={r.label} className="even:bg-ink-50/50">
+              <tr key={r.label} className="bg-white even:bg-ink-50">
                 <th className="sticky left-0 bg-inherit p-4 text-left text-xs font-semibold uppercase tracking-wide text-ink-500">{r.label}</th>
                 {products.map((p) => (
                   <td key={p.id} className="p-4 text-ink-800">

@@ -60,8 +60,8 @@ export function AccountShell({ children }: { children: React.ReactNode }) {
   const isActive = (href: string) => (href === "/compte" ? pathname === href : pathname.startsWith(href));
 
   return (
-    <div className="container-page grid gap-6 py-6 lg:grid-cols-[260px_1fr]">
-      <aside className="lg:sticky lg:top-36 lg:self-start">
+    <div className="container-page grid grid-cols-[minmax(0,1fr)] gap-6 py-6 lg:grid-cols-[260px_minmax(0,1fr)]">
+      <aside className="min-w-0 lg:sticky lg:top-36 lg:self-start">
         <div className="card hidden overflow-hidden lg:block">
           <div className="flex items-center gap-3 p-4">
             <Avatar name={`${user.firstName} ${user.lastName}`} src={user.avatar} size="lg" />
@@ -89,6 +89,9 @@ export function AccountShell({ children }: { children: React.ReactNode }) {
               <n.icon className="size-4" /> {n.label}
             </Link>
           ))}
+          <button onClick={logout} className="chip shrink-0">
+            <LogOut className="size-4" /> Déconnexion
+          </button>
         </nav>
       </aside>
       <div className="min-w-0">{children}</div>

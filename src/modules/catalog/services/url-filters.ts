@@ -18,7 +18,7 @@ export function parseFilters(sp: SearchParamsRecord): ProductFilters & { page: n
     inStock: sp.stock === "1",
     promo: sp.promo === "1",
     sort: (typeof sp.tri === "string" ? sp.tri : undefined) as SortKey | undefined,
-    page: Math.max(1, num(sp.page) ?? 1),
+    page: Math.max(1, Math.floor(num(sp.page) ?? 1)),
   };
 }
 

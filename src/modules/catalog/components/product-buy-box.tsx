@@ -188,7 +188,7 @@ export function ProductBuyBox({ product }: { product: Product }) {
           </p>
           <div className="flex gap-2">
             <QuantityStepper value={qty} onChange={(v) => setQty(Math.max(1, v))} max={Math.min(10, product.stock)} allowRemove={false} />
-            <Button className="flex-1" size="lg" onClick={() => add(false)}>
+            <Button className="min-w-0 flex-1 max-[374px]:px-3 max-[374px]:text-sm" size="lg" onClick={() => add(false)}>
               Ajouter au panier
             </Button>
           </div>
@@ -273,7 +273,7 @@ export function ProductBuyBox({ product }: { product: Product }) {
             <p className="truncate text-xs text-ink-500">{product.name}</p>
             <p className="font-extrabold">{formatPrice(price * qty)}</p>
           </div>
-          <Button onClick={() => add(false)}>Ajouter au panier</Button>
+          <Button className="px-4" onClick={() => add(false)}>Ajouter<span className="max-[359px]:hidden"> au panier</span></Button>
         </div>
       )}
     </div>

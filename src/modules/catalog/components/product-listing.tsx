@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { PackageSearch } from "lucide-react";
 import { Suspense } from "react";
 import type { Product } from "../types";
@@ -8,6 +7,7 @@ import { activeFilterCount, PAGE_SIZE, parseFilters, type SearchParamsRecord } f
 import { FilterSidebar, ListingToolbar } from "./filter-panel";
 import { ProductGrid } from "./product-rail";
 import { EmptyState } from "@/shared/ui/misc";
+import { Pagination } from "@/shared/ui/pagination";
 import { ButtonLink } from "@/shared/ui/button";
 
 /**
@@ -33,15 +33,20 @@ export function ProductListing({
   const facets = getFacets(base);
   const filtered = filterProducts(base, f);
   const sorted = keepOrder && !f.sort ? filtered : sortProducts(filtered, f.sort);
-  const visible = sorted.slice(0, f.page * PAGE_SIZE);
+  const page = Math.min(f.page, Math.max(1, Math.ceil(sorted.length / PAGE_SIZE)));
+  const visible = sorted.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const activeCount = activeFilterCount(f);
 
-  const nextParams = new URLSearchParams();
-  Object.entries(searchParams).forEach(([k, v]) => typeof v === "string" && nextParams.set(k, v));
-  nextParams.set("page", String(f.page + 1));
+  const hrefFor = (n: number) => {
+    const params = new URLSearchParams();
+    Object.entries(searchParams).forEach(([k, v]) => typeof v === "string" && k !== "page" && params.set(k, v));
+    if (n > 1) params.set("page", String(n));
+    const qs = params.toString();
+    return qs ? `${basePath}?${qs}` : basePath;
+  };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
       <Suspense>
         <FilterSidebar facets={facets} hideBrands={hideBrands} />
       </Suspense>
@@ -63,19 +68,7 @@ export function ProductListing({
         ) : (
           <>
             <ProductGrid products={toCards(visible)} className="lg:grid-cols-3 xl:grid-cols-4" />
-            {visible.length < sorted.length && (
-              <div className="mt-8 flex flex-col items-center gap-3">
-                <p className="text-sm text-ink-500">
-                  {visible.length} sur {sorted.length} produits
-                </p>
-                <div className="h-1 w-48 overflow-hidden rounded-full bg-ink-100">
-                  <div className="h-full bg-brand-500" style={{ width: `${(visible.length / sorted.length) * 100}%` }} />
-                </div>
-                <Link href={`${basePath}?${nextParams}`} scroll={false} className="mt-1 inline-flex h-11 items-center rounded-xl border border-ink-200 bg-white px-6 text-sm font-semibold hover:bg-ink-50">
-                  Voir plus de produits
-                </Link>
-              </div>
-            )}
+            <Pagination page={page} size={PAGE_SIZE} total={sorted.length} hrefFor={hrefFor} label="produits" className="card mt-8" />
           </>
         )}
       </div>

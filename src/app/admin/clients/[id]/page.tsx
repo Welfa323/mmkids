@@ -14,13 +14,16 @@ import { Button } from "@/shared/ui/button";
 import { toast } from "@/shared/ui/toast";
 import { formatDate, formatNumber, formatPrice, formatShortDate } from "@/shared/lib/format";
 import { cn } from "@/shared/lib/utils";
+import { Pagination } from "@/shared/ui/pagination";
+import { usePagination } from "@/shared/hooks/use-pagination";
 
 export default function CustomerFile() {
   const { id } = useParams<{ id: string }>();
   const c = CUSTOMER_BY_ID[id];
   const [note, setNote] = useState(id === "c001" ? "Client VIP fidèle depuis 2024. Préfère être contacté sur WhatsApp. 2 enfants : Kevin (8 ans, pointure 32) et Emma (3 ans)." : "");
+  const orders = c ? getCustomerOrders(c.id) : [];
+  const paged = usePagination(orders, { size: 10 });
   if (!c) return <EmptyState icon={<ShoppingBag className="size-7" />} title="Client introuvable" />;
-  const orders = getCustomerOrders(c.id);
   const tier = tierForSpent(c.totalSpent);
 
   return (
@@ -30,7 +33,7 @@ export default function CustomerFile() {
       </Link>
       <div className="card flex flex-wrap items-center gap-5 p-5">
         <Avatar name={c.name} size="xl" />
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-[1_1_16rem]">
           <p className="text-xs font-bold uppercase tracking-wider text-ink-400">Client</p>
           <h1 className="text-2xl font-extrabold tracking-tight">{c.name}</h1>
           <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-ink-500">
@@ -58,7 +61,7 @@ export default function CustomerFile() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         <KpiCard label="Commandes" value={String(c.ordersCount)} tone="ink" />
         <KpiCard label="CA généré" value={formatPrice(c.totalSpent)} />
         <KpiCard label="Panier moyen" value={formatPrice(c.avgBasket)} tone="gold" />
@@ -70,8 +73,9 @@ export default function CustomerFile() {
       <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
         <Panel title="Historique des commandes" bodyClassName="pt-2">
           {orders.length ? (
+            <>
             <ul className="divide-y divide-ink-100">
-              {orders.slice(0, 12).map((o) => (
+              {paged.pageItems.map((o) => (
                 <li key={o.id}>
                   <Link href={`/admin/commandes/${o.id}`} className="flex flex-wrap items-center gap-3 py-2.5 hover:bg-ink-50/60">
                     <span className="font-mono text-xs font-semibold">{o.number}</span>
@@ -83,6 +87,8 @@ export default function CustomerFile() {
                 </li>
               ))}
             </ul>
+            <Pagination {...paged.pager} label="commandes" className="border-t border-ink-100 px-0 pb-0" />
+            </>
           ) : (
             <p className="text-sm text-ink-500">Historique détaillé disponible pour {c.ordersCount} commandes (archives).</p>
           )}

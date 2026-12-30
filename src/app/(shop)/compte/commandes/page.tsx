@@ -8,6 +8,8 @@ import { OrderCard } from "@/modules/orders/components/order-card";
 import type { OrderStatus } from "@/modules/orders";
 import { EmptyState } from "@/shared/ui/misc";
 import { ButtonLink } from "@/shared/ui/button";
+import { Pagination } from "@/shared/ui/pagination";
+import { usePagination } from "@/shared/hooks/use-pagination";
 import { cn } from "@/shared/lib/utils";
 
 const FILTERS: { id: string; label: string; match: (s: OrderStatus) => boolean }[] = [
@@ -24,8 +26,9 @@ function OrdersList() {
   const [filter, setFilter] = useState(initial);
   const f = FILTERS.find((x) => x.id === filter) ?? FILTERS[0];
   const list = orders.filter((o) => f.match(o.status));
+  const paged = usePagination(list, { size: 5, resetKey: filter });
   return (
-    <div>
+    <div className="scroll-mt-24">
       <h1 className="text-2xl font-extrabold tracking-tight">Mes commandes</h1>
       <p className="mt-1 text-sm text-ink-500">Suivez, téléchargez vos factures, demandez un retour ou recommandez en un clic.</p>
       <div className="no-scrollbar my-5 flex gap-2 overflow-x-auto">
@@ -39,9 +42,10 @@ function OrdersList() {
         <EmptyState icon={<Package className="size-7" />} title="Aucune commande ici" action={<ButtonLink href="/">Découvrir la boutique</ButtonLink>} />
       ) : (
         <div className="space-y-4">
-          {list.map((o) => (
+          {paged.pageItems.map((o) => (
             <OrderCard key={o.id} order={o} />
           ))}
+          <Pagination {...paged.pager} sizes={[5, 10, 20]} label="commandes" className="card" />
         </div>
       )}
     </div>

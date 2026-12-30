@@ -67,7 +67,7 @@ export function TrendChart({ data, xKey = "label", series, height = 260, format 
   return (
     <div>
       <Legend series={series} />
-      <div style={{ height }}>
+      <div className="min-w-0 overflow-hidden" style={{ height }}>
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={data} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
             <defs>
@@ -99,7 +99,7 @@ export function ColumnChart({ data, xKey = "label", series, height = 240, format
   return (
     <div>
       <Legend series={series} />
-      <div style={{ height }}>
+      <div className="min-w-0 overflow-hidden" style={{ height }}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 6, right: 8, left: 0, bottom: 0 }} barGap={2} barCategoryGap="22%">
             <CartesianGrid vertical={false} stroke={GRID} />
@@ -119,7 +119,7 @@ export function ColumnChart({ data, xKey = "label", series, height = 240, format
 export function Sparkline({ data, color = SERIES_COLORS[0], height = 40 }: { data: number[]; color?: string; height?: number }) {
   const rows = data.map((v, i) => ({ i, v }));
   return (
-    <div style={{ height }}>
+    <div className="min-w-0 overflow-hidden" style={{ height }}>
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={rows} margin={{ top: 2, right: 0, left: 0, bottom: 2 }}>
           <defs>
@@ -143,7 +143,7 @@ export function BarList({ items, format = (v) => formatNumber(v), color = SERIES
       {items.map((it, idx) => (
         <li key={it.key ?? idx} className="group" title={`${typeof it.label === "string" ? it.label : ""} : ${format(it.value)}`}>
           <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">
-            <span className="min-w-0 truncate text-ink-700">{it.label}</span>
+            <span className="line-clamp-2 min-w-0 text-ink-700">{it.label}</span>
             <span className="shrink-0 font-semibold tabular-nums text-ink-900">
               {format(it.value)}
               {it.sub && <span className="ml-1.5 text-xs font-normal text-ink-400">{it.sub}</span>}

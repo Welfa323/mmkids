@@ -29,7 +29,7 @@ export default async function HelpPage(props: PageProps<"/aide/[slug]">) {
       <Breadcrumbs items={[{ label: "Accueil", href: "/" }, { label: "Aide" }, { label: page.title }]} />
       <h1 className="mt-4 text-3xl font-extrabold tracking-tight">{page.title}</h1>
       <p className="mt-2 text-ink-600">{page.intro}</p>
-      <nav className="mt-5 flex gap-2">
+      <nav className="mt-5 flex flex-wrap gap-2">
         {Object.entries(HELP_PAGES).map(([k, v]) => (
           <Link key={k} href={`/aide/${k}`} className={cn("chip", k === slug && "chip-active")}>
             {v.title}
@@ -55,8 +55,8 @@ export default async function HelpPage(props: PageProps<"/aide/[slug]">) {
             <section key={g}>
               <h2 className="mb-3 text-lg font-extrabold">{ZONE_GROUP_LABEL[g]}</h2>
               <div className="card overflow-x-auto">
-                <table className="w-full min-w-[480px] text-sm">
-                  <thead className="bg-ink-50 text-left text-xs uppercase tracking-wider text-ink-500">
+                <table className="w-full text-xs sm:text-sm [&_:is(td,th)]:px-1.5 sm:[&_:is(td,th)]:px-4">
+                  <thead className="bg-ink-50 text-left text-[11px] uppercase text-ink-500 sm:text-xs sm:tracking-wider">
                     <tr>
                       <th className="px-4 py-2.5">Zone</th>
                       <th className="px-4 py-2.5">Tarif</th>
@@ -109,8 +109,8 @@ export default async function HelpPage(props: PageProps<"/aide/[slug]">) {
           <section>
             <h2 className="mb-3 text-lg font-extrabold">Vêtements bébé et enfant</h2>
             <div className="card overflow-x-auto">
-              <table className="w-full min-w-[480px] text-sm">
-                <thead className="bg-ink-50 text-left text-xs uppercase tracking-wider text-ink-500">
+              <table className="w-full text-xs sm:text-sm [&_:is(td,th)]:px-1.5 sm:[&_:is(td,th)]:px-4">
+                <thead className="bg-ink-50 text-left text-[11px] uppercase text-ink-500 sm:text-xs sm:tracking-wider">
                   <tr>
                     <th className="px-4 py-2.5">Taille</th>
                     <th className="px-4 py-2.5">Âge</th>
@@ -134,8 +134,8 @@ export default async function HelpPage(props: PageProps<"/aide/[slug]">) {
           <section>
             <h2 className="mb-3 text-lg font-extrabold">Chaussures</h2>
             <div className="card overflow-x-auto">
-              <table className="w-full min-w-[400px] text-sm">
-                <thead className="bg-ink-50 text-left text-xs uppercase tracking-wider text-ink-500">
+              <table className="w-full text-xs sm:text-sm [&_:is(td,th)]:px-1.5 sm:[&_:is(td,th)]:px-4">
+                <thead className="bg-ink-50 text-left text-[11px] uppercase text-ink-500 sm:text-xs sm:tracking-wider">
                   <tr>
                     <th className="px-4 py-2.5">Pointure</th>
                     <th className="px-4 py-2.5">Longueur du pied</th>

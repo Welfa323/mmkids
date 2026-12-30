@@ -99,13 +99,13 @@ export default function AdminOrderDetail() {
                     <Image src={it.image} alt="" fill sizes="56px" className="object-contain p-1" />
                   </span>
                   <div className="min-w-0 flex-1 text-sm">
-                    <p className="line-clamp-1 font-medium">{it.name}</p>
+                    <p className="line-clamp-2 font-medium">{it.name}</p>
                     <p className="text-xs text-ink-500">
                       {it.variant && `${it.variant} · `}Prix unitaire {formatPrice(it.unitPrice)} · coût {formatPrice(it.unitCost)}
                     </p>
                   </div>
                   <span className="text-sm text-ink-500">× {it.qty}</span>
-                  <span className="w-28 text-right text-sm font-bold">{formatPrice(it.unitPrice * it.qty)}</span>
+                  <span className="whitespace-nowrap text-right text-sm font-bold sm:w-28">{formatPrice(it.unitPrice * it.qty)}</span>
                 </li>
               ))}
             </ul>
@@ -146,7 +146,7 @@ export default function AdminOrderDetail() {
             <p className="font-semibold">{order.customerName}</p>
             <p className="text-sm text-ink-500">{order.email}</p>
             <p className="text-sm text-ink-500">{order.phone}</p>
-            <div className="mt-3 flex gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               <a href={`tel:${order.phone}`} className="chip h-8 text-xs"><Phone className="size-3.5" /> Appeler</a>
               <a href="https://wa.me/2250700000000" className="chip h-8 text-xs"><MessageCircle className="size-3.5" /> WhatsApp</a>
               <a href={`mailto:${order.email}`} className="chip h-8 text-xs"><Mail className="size-3.5" /> Email</a>

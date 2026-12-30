@@ -10,6 +10,8 @@ import { toast } from "@/shared/ui/toast";
 import { SITE } from "@/shared/lib/site";
 import { formatNumber, formatPrice } from "@/shared/lib/format";
 import { cn } from "@/shared/lib/utils";
+import { Pagination } from "@/shared/ui/pagination";
+import { usePagination } from "@/shared/hooks/use-pagination";
 
 const REDIRECTS = [
   { from: "/produit/:slug", to: "/p/:slug", hits: 1240 },
@@ -28,7 +30,8 @@ const NOT_FOUND = [
 export default function SeoPage() {
   const [tab, setTab] = useState<"pages" | "redirections" | "technique">("pages");
   const [redirects, setRedirects] = useState(REDIRECTS);
-  const products = getAllProducts().slice(0, 14);
+  const products = getAllProducts();
+  const paged = usePagination(products, { size: 10 });
   const checks = [
     { label: "URLs propres et lisibles (/p/robe-en-wax-fille)", ok: true },
     { label: "Sitemap XML généré automatiquement", ok: true, href: "/sitemap.xml" },
@@ -59,7 +62,7 @@ export default function SeoPage() {
 
       {tab === "pages" && (
         <div className="card divide-y divide-ink-100">
-          {products.map((p) => {
+          {paged.pageItems.map((p) => {
             const title = `${p.name} — ${formatPrice(p.price)} | ${SITE.name}`;
             const ok = title.length <= 65;
             return (
@@ -86,6 +89,7 @@ export default function SeoPage() {
               </div>
             );
           })}
+          <Pagination {...paged.pager} label="pages produit" />
         </div>
       )}
 

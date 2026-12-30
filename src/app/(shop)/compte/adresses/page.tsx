@@ -54,17 +54,17 @@ export default function AddressesPage() {
               {a.details}, {ZONE_BY_ID[a.zoneId]?.name}
             </p>
             {a.landmark && <p className="text-xs text-ink-400">Repère : {a.landmark}</p>}
-            <div className="mt-4 flex gap-2 border-t border-ink-100 pt-3">
-              <button onClick={() => setEditing(a)} className="chip h-8 text-xs">
+            <div className="mt-4 flex flex-wrap gap-2 border-t border-ink-100 pt-3">
+              <button onClick={() => setEditing(a)} className="chip h-9 text-xs">
                 <Pencil className="size-3.5" /> Modifier
               </button>
               {!a.isDefault && (
-                <button onClick={() => (update({ addresses: user.addresses.map((x) => ({ ...x, isDefault: x.id === a.id })) }), toast.success("Adresse par défaut modifiée"))} className="chip h-8 text-xs">
+                <button onClick={() => (update({ addresses: user.addresses.map((x) => ({ ...x, isDefault: x.id === a.id })) }), toast.success("Adresse par défaut modifiée"))} className="chip h-9 text-xs">
                   <Star className="size-3.5" /> Par défaut
                 </button>
               )}
               {!a.isDefault && (
-                <button onClick={() => (update({ addresses: user.addresses.filter((x) => x.id !== a.id) }), toast.info("Adresse supprimée"))} className="chip ml-auto h-8 text-xs text-red-600">
+                <button onClick={() => (update({ addresses: user.addresses.filter((x) => x.id !== a.id) }), toast.info("Adresse supprimée"))} aria-label={`Supprimer l'adresse ${a.label}`} className="chip ml-auto h-9 text-xs text-red-600">
                   <Trash2 className="size-3.5" />
                 </button>
               )}

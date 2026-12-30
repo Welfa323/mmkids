@@ -8,6 +8,9 @@ import { ExportButton, KpiCard, PageHeader, Panel, PeriodPicker, usePeriod } fro
 import { STORES } from "@/modules/stores";
 import { BarList, ColumnChart } from "@/shared/ui/charts";
 import { formatCompact, formatNumber, formatPercent, formatPrice } from "@/shared/lib/format";
+import { Table } from "@/shared/ui/table";
+import { Pagination } from "@/shared/ui/pagination";
+import { usePagination } from "@/shared/hooks/use-pagination";
 
 export default function SalesPage() {
   const storeId = useAdminSession((s) => s.storeId);
@@ -17,12 +20,14 @@ export default function SalesPage() {
   const series = useMemo(() => (k.days.length <= 1 ? hourlySeries(c.revenue) : chartSeries(k.days)), [k.days, c.revenue]);
   const products = useMemo(() => productProfitability(Math.max(1, k.days.length), storeId).sort((a, b) => b.revenue - a.revenue), [k.days.length, storeId]);
 
+  const paged = usePagination(products, { size: 10, resetKey: `${period}|${storeId}` });
+
   return (
     <div className="space-y-6">
       <PageHeader
         title="Gestion commerciale"
         description="Le chiffre d'affaires, les commandes et les paiements de la période, par boutique."
-        actions={<ExportButton rows={products.slice(0, 50).map((p) => ({ produit: p.product.name, unites: p.units, ca: p.revenue, marge: p.margin }))} filename="ventes" />}
+        actions={<ExportButton rows={products.map((p) => ({ produit: p.product.name, unites: p.units, ca: p.revenue, marge: p.margin }))} filename="ventes" />}
       />
       <PeriodPicker value={period} onChange={setPeriod} custom={custom} onCustom={setCustom} />
 
@@ -54,7 +59,7 @@ export default function SalesPage() {
 
       {storeId === "all" && (
         <Panel title="Comparatif des boutiques" bodyClassName="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-sm">
+          <Table>
             <thead className="text-left text-xs uppercase tracking-wider text-ink-400">
               <tr>
                 <th className="pb-2">Boutique</th>
@@ -84,12 +89,12 @@ export default function SalesPage() {
                 );
               })}
             </tbody>
-          </table>
+          </Table>
         </Panel>
       )}
 
       <Panel title="Produits vendus sur la période" subtitle="Classés par chiffre d'affaires" bodyClassName="overflow-x-auto">
-        <table className="w-full min-w-[640px] text-sm">
+        <Table>
           <thead className="text-left text-xs uppercase tracking-wider text-ink-400">
             <tr>
               <th className="pb-2">Produit</th>
@@ -100,7 +105,7 @@ export default function SalesPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-ink-100">
-            {products.slice(0, 15).map((p) => (
+            {paged.pageItems.map((p) => (
               <tr key={p.product.id}>
                 <td className="py-2.5">
                   <span className="font-medium">{p.product.name}</span> <span className="text-xs text-ink-400">{p.product.sku}</span>
@@ -112,7 +117,8 @@ export default function SalesPage() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </Table>
+        <Pagination {...paged.pager} label="produits" className="border-t border-ink-100 px-0 pb-0" />
       </Panel>
     </div>
   );

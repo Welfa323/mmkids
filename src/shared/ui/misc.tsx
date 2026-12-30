@@ -97,7 +97,7 @@ export function Switch({ checked, onChange, label, disabled, perm }: { checked: 
       aria-label={label}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={cn("relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition disabled:opacity-50", checked ? "bg-brand-600" : "bg-ink-200")}
+      className={cn("relative inline-flex h-6 w-11 shrink-0 before:absolute before:-inset-2 before:content-[''] items-center rounded-full transition disabled:opacity-50", checked ? "bg-brand-600" : "bg-ink-200")}
     >
       <span className={cn("inline-block size-5 rounded-full bg-white shadow transition", checked ? "translate-x-5.5" : "translate-x-0.5")} />
     </button>

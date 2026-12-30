@@ -89,9 +89,9 @@ export default function LoyaltyPage() {
         </h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {PERSONAL_COUPONS.map((c) => (
-            <div key={c.code} className="flex items-center gap-3 rounded-2xl border border-dashed border-ink-300 p-4">
+            <div key={c.code} className="flex flex-wrap items-center gap-3 rounded-2xl border border-dashed border-ink-300 p-4">
               <span className={cn("grid size-12 shrink-0 place-items-center rounded-xl", c.kind === "bon" ? "bg-brand-50 text-brand-700" : "bg-accent-50 text-accent-600")}>{c.kind === "bon" ? <Gift className="size-5" /> : <Percent className="size-5" />}</span>
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-[1_1_8rem]">
                 <p className="text-sm font-semibold">{c.label}</p>
                 <p className="text-xs text-ink-400">Valable jusqu&apos;au {c.expiresAt.split("-").reverse().join("/")}</p>
               </div>
