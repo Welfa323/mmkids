@@ -1,5 +1,5 @@
 // Service worker minimal : cache des ressources statiques + page hors ligne
-const CACHE = "mmkids-v1";
+const CACHE = "milayakids-v1";
 const OFFLINE_URLS = ["/", "/icon.svg"];
 
 self.addEventListener("install", (e) => {

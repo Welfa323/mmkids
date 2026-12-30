@@ -3,6 +3,7 @@ import { PackageSearch } from "lucide-react";
 import { Suspense } from "react";
 import type { Product } from "../types";
 import { filterProducts, getFacets, sortProducts } from "../services/catalog.service";
+import { toCards } from "../services/card-data";
 import { activeFilterCount, PAGE_SIZE, parseFilters, type SearchParamsRecord } from "../services/url-filters";
 import { FilterSidebar, ListingToolbar } from "./filter-panel";
 import { ProductGrid } from "./product-rail";
@@ -61,7 +62,7 @@ export function ProductListing({
           />
         ) : (
           <>
-            <ProductGrid products={visible} className="lg:grid-cols-3 xl:grid-cols-4" />
+            <ProductGrid products={toCards(visible)} className="lg:grid-cols-3 xl:grid-cols-4" />
             {visible.length < sorted.length && (
               <div className="mt-8 flex flex-col items-center gap-3">
                 <p className="text-sm text-ink-500">

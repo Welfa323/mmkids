@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { SearchX, Sparkles } from "lucide-react";
-import { getPopular } from "@/modules/catalog";
+import { getPopular, toCards } from "@/modules/catalog";
 import { ProductListing } from "@/modules/catalog/components/product-listing";
 import { ProductRail } from "@/modules/catalog/components/product-rail";
 import { searchProducts, TRENDING_SEARCHES } from "@/modules/search";
@@ -59,7 +59,7 @@ export default async function SearchPage(props: PageProps<"/recherche">) {
           />
           <section className="mt-10">
             <SectionHeader title="Nos produits populaires" />
-            <ProductRail products={getPopular(12)} />
+            <ProductRail products={toCards(getPopular(12))} />
           </section>
         </>
       )}

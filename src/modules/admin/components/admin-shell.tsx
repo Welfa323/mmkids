@@ -33,13 +33,14 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useAdminSession } from "../store/admin-session.store";
-import { can, ROLES, ROLE_BY_ID, type ModuleId } from "@/modules/staff";
+import { ACTION_LABEL, can, ROLES, ROLE_BY_ID, type Action, type ModuleId } from "@/modules/staff";
 import { STORES } from "@/modules/stores";
 import { MERCHANT_FEED } from "@/modules/notifications";
 import { useHydrated } from "@/shared/hooks/use-hydrated";
-import { LogoMark } from "@/shared/ui/logo";
+import { LogoMark, LogoWordmark } from "@/shared/ui/logo";
 import { Sheet } from "@/shared/ui/sheet";
 import { Avatar } from "@/shared/ui/misc";
+import { toast } from "@/shared/ui/toast";
 import { DEMO_NOW } from "@/shared/lib/clock";
 import { timeAgo } from "@/shared/lib/format";
 import { cn } from "@/shared/lib/utils";
@@ -188,6 +189,20 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const currentModule = ADMIN_NAV.flatMap((g) => g.items).find((i) => (i.href === "/admin" ? pathname === "/admin" : pathname.startsWith(i.href)));
   const allowed = !currentModule || can(role, currentModule.module);
   const roleInfo = ROLE_BY_ID[role];
+  const denied = currentModule ? (Object.keys(ACTION_LABEL) as Action[]).filter((a) => !can(role, currentModule.module, a)) : [];
+
+  /**
+   * Chaque commande du back-office déclare l'action qu'elle requiert (`data-perm="modifier"`).
+   * Le clic est arrêté ici si le rôle ne l'a pas, y compris dans les fenêtres modales.
+   * C'est un garde-fou d'interface : le futur serveur devra refaire ce contrôle.
+   */
+  const guard = (e: React.MouseEvent) => {
+    const action = (e.target as Element).closest?.("[data-perm]")?.getAttribute("data-perm") as Action | undefined;
+    if (!action || !denied.includes(action)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    toast.error("Action non autorisée", { description: `Le rôle ${roleInfo.label} ne peut pas ${ACTION_LABEL[action]} dans « ${currentModule!.label} ».` });
+  };
 
   return (
     <div className="flex min-h-dvh bg-ink-50">
@@ -196,7 +211,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <LogoMark className="size-8" />
           {!sidebarCollapsed && (
             <div className="leading-tight">
-              <p className="text-sm font-extrabold text-white">MMKids</p>
+              <LogoWordmark tone="light" className="h-6" />
+              <span className="sr-only">Milaya Kids</span>
               <p className="text-[11px] text-ink-400">Back-office</p>
             </div>
           )}
@@ -310,7 +326,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="min-w-0 flex-1 p-4 sm:p-6">
+        <main className="min-w-0 flex-1 p-4 sm:p-6" data-denied={denied.join(" ")} onClickCapture={guard}>
           {allowed ? (
             children
           ) : (

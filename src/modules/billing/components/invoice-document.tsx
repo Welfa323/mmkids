@@ -8,7 +8,7 @@ import { usePlacedOrders } from "@/modules/orders/store/placed-orders.store";
 import { PAYMENT_LABEL } from "@/modules/payment";
 import { DELIVERY_MODES } from "@/modules/delivery";
 import { useHydrated } from "@/shared/hooks/use-hydrated";
-import { LogoMark } from "@/shared/ui/logo";
+import { LogoMark, LogoWordmark } from "@/shared/ui/logo";
 import { SITE } from "@/shared/lib/site";
 import { formatDate, formatPrice } from "@/shared/lib/format";
 import { cn } from "@/shared/lib/utils";
@@ -45,7 +45,8 @@ export function InvoiceDocument({ orderNumber }: { orderNumber: string }) {
           <div>
             <div className="flex items-center gap-2">
               <LogoMark />
-              <span className="text-lg font-extrabold">MMKids</span>
+              <LogoWordmark />
+              <span className="sr-only">Milaya Kids</span>
             </div>
             <p className="mt-3 text-xs leading-5 text-ink-500">
               {SITE.legal.company} · Capital {SITE.legal.capital}
@@ -78,7 +79,7 @@ export function InvoiceDocument({ orderNumber }: { orderNumber: string }) {
             {isDelivery ? (
               <>
                 <p className="mt-1 text-sm">{DELIVERY_MODES.find((m) => m.id === order.deliveryMode)?.label}</p>
-                <p className="text-sm text-ink-600">{order.carrier ?? "MMKids Express"}</p>
+                <p className="text-sm text-ink-600">{order.carrier ?? "Milaya Kids Express"}</p>
                 {order.trackingNumber && <p className="font-mono text-xs text-ink-500">{order.trackingNumber}</p>}
               </>
             ) : (
@@ -154,7 +155,7 @@ export function InvoiceDocument({ orderNumber }: { orderNumber: string }) {
         )}
 
         <footer className="mt-10 border-t border-ink-100 pt-4 text-center text-[11px] leading-5 text-ink-400">
-          {type === "avoir" ? "Avoir utilisable sur MMKids pendant 12 mois. " : ""}
+          {type === "avoir" ? "Avoir utilisable sur Milaya Kids pendant 12 mois. " : ""}
           Document généré automatiquement — prototype de démonstration, données fictives. Merci pour votre confiance !
         </footer>
       </article>

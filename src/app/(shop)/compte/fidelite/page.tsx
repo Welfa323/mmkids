@@ -1,7 +1,10 @@
 "use client";
 
 import { Check, Coins, Copy, Gift, Percent, Ticket, Wallet } from "lucide-react";
+import { DEMO_CUSTOMER } from "@/modules/customer/data/customer";
+import { useLoyaltyPoints } from "@/modules/customer/hooks/use-loyalty-points";
 import { useAuth } from "@/modules/customer/store/auth.store";
+import { countsAsUsed, usePlacedOrders } from "@/modules/orders/store/placed-orders.store";
 import { nextTier, PERSONAL_COUPONS, POINTS_HISTORY, pointsValue, tierForSpent, TIERS } from "@/modules/loyalty";
 import { ProgressBar } from "@/shared/ui/misc";
 import { toast } from "@/shared/ui/toast";
@@ -10,6 +13,10 @@ import { cn } from "@/shared/lib/utils";
 
 export default function LoyaltyPage() {
   const user = useAuth((s) => s.user)!;
+  const points = useLoyaltyPoints();
+  const placed = usePlacedOrders((s) => s.orders);
+  const spent = placed.flatMap((o) => (o.customerId === user.id && o.pointsUsed && countsAsUsed(o) ? [{ id: o.id, date: o.createdAt, label: `Points utilisés — commande ${o.number}`, points: -o.pointsUsed }] : []));
+  const history = [...spent, ...(user.id === DEMO_CUSTOMER.id ? POINTS_HISTORY : [])];
   const tier = tierForSpent(user.totalSpent);
   const next = nextTier(user.totalSpent);
   const cashback = Math.round(user.totalSpent * 0.02 * 0.12);
@@ -29,11 +36,11 @@ export default function LoyaltyPage() {
           <div className="mt-4 grid grid-cols-3 gap-3 text-sm">
             <div>
               <p className="opacity-80">Points</p>
-              <p className="text-xl font-extrabold">{formatNumber(user.points)}</p>
+              <p className="text-xl font-extrabold">{formatNumber(points)}</p>
             </div>
             <div>
               <p className="opacity-80">Valeur</p>
-              <p className="text-xl font-extrabold">{formatPrice(pointsValue(user.points))}</p>
+              <p className="text-xl font-extrabold">{formatPrice(pointsValue(points))}</p>
             </div>
             <div>
               <p className="opacity-80">Dépensé</p>
@@ -101,7 +108,8 @@ export default function LoyaltyPage() {
           <Coins className="size-5 text-gold-600" /> Historique des points
         </h2>
         <ul className="divide-y divide-ink-100">
-          {POINTS_HISTORY.map((p) => (
+          {history.length === 0 && <li className="py-3 text-sm text-ink-500">Aucun mouvement pour l&apos;instant.</li>}
+          {history.map((p) => (
             <li key={p.id} className="flex items-center justify-between gap-3 py-3 text-sm">
               <div>
                 <p className="font-medium">{p.label}</p>

@@ -1,8 +1,8 @@
 {
-  "name": "mmkids",
+  "name": "milaya-kids",
   "version": "0.1.0",
   "private": true,
-  "description": "MMKids (MelaineMarketKids) — prototype frontend e-commerce de vêtements pour enfants (monolithe modulaire Next.js)",
+  "description": "Milaya Kids — prototype frontend e-commerce de vêtements pour enfants (monolithe modulaire Next.js)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -12,7 +12,7 @@
   "dependencies": {
     "fuse.js": "^7.1.0",
     "lucide-react": "^0.544.0",
-    "next": "16.4.3",
+    "next": "16.5.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "recharts": "^3.2.1",

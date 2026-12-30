@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Clock } from "lucide-react";
 import { getPost, POSTS } from "@/modules/content";
-import { getProductBySlug, type Product } from "@/modules/catalog";
+import { getProductBySlug, toCardData, type Product } from "@/modules/catalog";
 import { ProductCard } from "@/modules/catalog/components/product-card";
 import { Breadcrumbs } from "@/shared/ui/misc";
 import { SITE } from "@/shared/lib/site";
@@ -64,7 +64,7 @@ export default async function PostPage(props: PageProps<"/blog/[slug]">) {
           <h2 className="mb-4 text-xl font-extrabold">Les produits de l&apos;article</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {products.map((p) => (
-              <ProductCard key={p.id} product={p} variant="compact" />
+              <ProductCard key={p.id} product={toCardData(p)} variant="compact" />
             ))}
           </div>
         </section>

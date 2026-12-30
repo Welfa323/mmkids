@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SearchX } from "lucide-react";
-import { getPopular } from "@/modules/catalog";
+import { getPopular, toCards } from "@/modules/catalog";
 import { ProductRail } from "@/modules/catalog/components/product-rail";
 import { Logo } from "@/shared/ui/logo";
 import { ButtonLink } from "@/shared/ui/button";
@@ -33,7 +33,7 @@ export default function NotFound() {
       </div>
       <section className="container-page pb-16">
         <h2 className="mb-4 text-xl font-extrabold">Nos produits populaires</h2>
-        <ProductRail products={getPopular(12)} />
+        <ProductRail products={toCards(getPopular(12))} />
       </section>
     </div>
   );

@@ -80,7 +80,7 @@ export default function DeliveryAdminPage() {
                 <input className="input" type="number" value={free.interieur} onChange={(e) => setFree({ ...free, interieur: Number(e.target.value) })} />
               </div>
               <div className="flex items-end">
-                <Button className="w-full" onClick={() => toast.success("Seuils enregistrés")}>
+                <Button data-perm="modifier" className="w-full" onClick={() => toast.success("Seuils enregistrés")}>
                   Enregistrer
                 </Button>
               </div>
@@ -112,7 +112,7 @@ export default function DeliveryAdminPage() {
                           {z.minDays}–{z.maxDays}
                         </td>
                         <td className="py-2">
-                          <Switch checked={z.expressAvailable} onChange={(v) => setZones(zones.map((x) => (x.id === z.id ? { ...x, expressAvailable: v } : x)))} label={`Express ${z.name}`} />
+                          <Switch perm="modifier" checked={z.expressAvailable} onChange={(v) => setZones(zones.map((x) => (x.id === z.id ? { ...x, expressAvailable: v } : x)))} label={`Express ${z.name}`} />
                         </td>
                       </tr>
                     ))}
@@ -120,7 +120,7 @@ export default function DeliveryAdminPage() {
               </table>
             </Panel>
           ))}
-          <button onClick={() => toast.info("Nouvelle zone", { description: "Ajoutez une commune, une ville ou un pays." })} className="w-full rounded-2xl border-2 border-dashed border-ink-200 py-3 text-sm font-semibold text-ink-500 hover:border-brand-400 hover:text-brand-700">
+          <button data-perm="creer" onClick={() => toast.info("Nouvelle zone", { description: "Ajoutez une commune, une ville ou un pays." })} className="w-full rounded-2xl border-2 border-dashed border-ink-200 py-3 text-sm font-semibold text-ink-500 hover:border-brand-400 hover:text-brand-700">
             + Ajouter une zone
           </button>
         </div>
@@ -138,7 +138,7 @@ export default function DeliveryAdminPage() {
                       {m.description} {m.surcharge ? `· +${formatPrice(m.surcharge)}` : ""}
                     </p>
                   </div>
-                  <Switch checked onChange={() => toast.info("Mode modifié")} label={m.label} />
+                  <Switch perm="modifier" checked onChange={() => toast.info("Mode modifié")} label={m.label} />
                 </li>
               ))}
             </ul>

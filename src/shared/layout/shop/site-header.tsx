@@ -10,6 +10,8 @@ import { SearchBox } from "@/modules/search/components/search-box";
 import { useCart } from "@/modules/cart/store/cart.store";
 import { useCartCount } from "@/modules/cart/hooks/use-cart-summary";
 import { useAuth } from "@/modules/customer/store/auth.store";
+import { useLoyaltyPoints } from "@/modules/customer/hooks/use-loyalty-points";
+import { tierForSpent } from "@/modules/loyalty";
 import { useEngagement } from "@/modules/customer/store/engagement.store";
 import { useHydrated } from "@/shared/hooks/use-hydrated";
 import { Logo } from "@/shared/ui/logo";
@@ -17,7 +19,7 @@ import { Sheet } from "@/shared/ui/sheet";
 import { Avatar } from "@/shared/ui/misc";
 import { cn } from "@/shared/lib/utils";
 import { SITE } from "@/shared/lib/site";
-import { formatNumber } from "@/shared/lib/format";
+import { formatNumber, formatPrice } from "@/shared/lib/format";
 
 const QUICK_LINKS = [
   { href: "/collection/ventes-flash", label: "Ventes flash", icon: Zap, accent: true },
@@ -109,6 +111,7 @@ export function SiteHeader() {
     return () => document.removeEventListener("mousedown", onDown);
   }, []);
 
+  const points = useLoyaltyPoints();
   const u = hydrated ? user : null;
 
   return (
@@ -118,7 +121,7 @@ export function SiteHeader() {
         <div className="container-page flex h-9 items-center justify-between gap-4 text-xs">
           <div className="no-scrollbar flex items-center gap-5 overflow-x-auto whitespace-nowrap">
             <span className="flex items-center gap-1.5">
-              <Truck className="size-3.5 text-brand-300" /> Livraison gratuite dès 50 000 FCFA à Abidjan
+              <Truck className="size-3.5 text-brand-300" /> Livraison gratuite dès {formatPrice(SITE.freeShippingThreshold)} à Abidjan
             </span>
             <span className="hidden items-center gap-1.5 sm:flex">
               <ShieldCheck className="size-3.5 text-brand-300" /> Paiement sécurisé Mobile Money & carte
@@ -176,8 +179,8 @@ export function SiteHeader() {
                     </div>
                   ) : (
                     <div className="mb-1 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 p-3 text-white">
-                      <p className="text-xs opacity-90">Niveau Or</p>
-                      <p className="text-lg font-bold">{formatNumber(u.points)} points</p>
+                      <p className="text-xs opacity-90">Niveau {tierForSpent(u.totalSpent).name}</p>
+                      <p className="text-lg font-bold">{formatNumber(points)} points</p>
                     </div>
                   )}
                   <div className="mt-1 border-t border-ink-100 pt-1">
@@ -252,7 +255,7 @@ export function SiteHeader() {
               <Avatar name={`${u.firstName} ${u.lastName}`} />
               <div>
                 <p className="font-semibold">Bonjour {u.firstName} 👋</p>
-                <p className="text-xs text-brand-700">{u.points} points · Niveau Or</p>
+                <p className="text-xs text-brand-700">{formatNumber(points)} points · Niveau {tierForSpent(u.totalSpent).name}</p>
               </div>
             </Link>
           ) : (

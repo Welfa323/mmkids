@@ -17,7 +17,7 @@ export default function BlogPage() {
   return (
     <div className="container-page py-5">
       <Breadcrumbs items={[{ label: "Accueil", href: "/" }, { label: "Le Mag" }]} />
-      <h1 className="mb-6 mt-4 text-3xl font-extrabold tracking-tight">Le Mag MMKids</h1>
+      <h1 className="mb-6 mt-4 text-3xl font-extrabold tracking-tight">Le Mag Milaya Kids</h1>
       <Link href={`/blog/${first.slug}`} className="card group grid overflow-hidden md:grid-cols-2">
         <span className="relative aspect-[16/10] bg-gradient-to-br from-brand-50 to-ink-50 md:aspect-auto">
           <Image src={first.cover} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-contain p-10 transition duration-500 group-hover:scale-105" />

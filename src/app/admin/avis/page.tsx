@@ -100,19 +100,19 @@ export default function ReviewsAdminPage() {
               </div>
               <div className="mt-3 flex flex-wrap gap-2 border-t border-ink-100 pt-3">
                 {r.status !== "publie" && (
-                  <Button size="sm" onClick={() => (update(r.id, { status: "publie" }), toast.success("Avis publié"))}>
+                  <Button data-perm="modifier" size="sm" onClick={() => (update(r.id, { status: "publie" }), toast.success("Avis publié"))}>
                     <Check className="size-3.5" /> Publier
                   </Button>
                 )}
-                <Button size="sm" variant="outline" onClick={() => (setReplyTo(r), setReply(r.reply?.message ?? ""))}>
+                <Button data-perm="modifier" size="sm" variant="outline" onClick={() => (setReplyTo(r), setReply(r.reply?.message ?? ""))}>
                   <MessageSquareReply className="size-3.5" /> Répondre
                 </Button>
                 {r.status !== "masque" && (
-                  <Button size="sm" variant="ghost" onClick={() => (update(r.id, { status: "masque" }), toast.info("Avis masqué", { description: "Motif : contenu abusif" }))}>
+                  <Button data-perm="modifier" size="sm" variant="ghost" onClick={() => (update(r.id, { status: "masque" }), toast.info("Avis masqué", { description: "Motif : contenu abusif" }))}>
                     <EyeOff className="size-3.5" /> Masquer (abusif)
                   </Button>
                 )}
-                <Button size="sm" variant="ghost" onClick={() => toast.info("Signalé à la modération")}>
+                <Button data-perm="modifier" size="sm" variant="ghost" onClick={() => toast.info("Signalé à la modération")}>
                   <Flag className="size-3.5" /> Signaler
                 </Button>
               </div>
@@ -139,7 +139,7 @@ export default function ReviewsAdminPage() {
               ))}
             </div>
             <textarea value={reply} onChange={(e) => setReply(e.target.value)} className="input h-28 py-2.5" />
-            <Button className="w-full" disabled={!reply} onClick={() => (update(replyTo.id, { reply: { author: "Service client MMKids", message: reply, at: new Date().toISOString() } }), setReplyTo(null), toast.success("Réponse publiée"))}>
+            <Button data-perm="modifier" className="w-full" disabled={!reply} onClick={() => (update(replyTo.id, { reply: { author: "Service client Milaya Kids", message: reply, at: new Date().toISOString() } }), setReplyTo(null), toast.success("Réponse publiée"))}>
               Publier la réponse
             </Button>
           </div>

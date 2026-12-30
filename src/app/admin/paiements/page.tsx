@@ -114,7 +114,7 @@ export default function PaymentsPage() {
                       </td>
                       <td className="px-4 py-2.5 text-right">
                         {(status === "confirme" || status === "partiel") && (
-                          <button onClick={() => setRefund(o.id)} className="text-xs font-semibold text-ink-500 hover:text-red-600">
+                          <button data-perm="modifier" onClick={() => setRefund(o.id)} className="text-xs font-semibold text-ink-500 hover:text-red-600">
                             Rembourser
                           </button>
                         )}
@@ -144,10 +144,10 @@ export default function PaymentsPage() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Button size="sm" variant="outline" onClick={() => toast.success("Lien de paiement renvoyé", { description: `Envoyé par WhatsApp au ${o.phone}` })}>
+                <Button data-perm="modifier" size="sm" variant="outline" onClick={() => toast.success("Lien de paiement renvoyé", { description: `Envoyé par WhatsApp au ${o.phone}` })}>
                   Renvoyer un lien de paiement
                 </Button>
-                <Button size="sm" onClick={() => toast.success("Commande basculée en paiement à la livraison")}>
+                <Button data-perm="modifier" size="sm" onClick={() => toast.success("Commande basculée en paiement à la livraison")}>
                   Passer en paiement à la livraison
                 </Button>
               </div>
@@ -170,11 +170,11 @@ export default function PaymentsPage() {
                       Frais {String(p.feePct).replace(".", ",")} % · {p.supports.map((s) => PAYMENT_LABEL[s]).join(", ")}
                     </p>
                   </div>
-                  <Switch checked={online[p.id]} onChange={(v) => (setOnline({ ...online, [p.id]: v }), toast.info(`${p.name} ${v ? "activé" : "désactivé"}`, { description: v ? undefined : "Le trafic bascule automatiquement sur l'agrégateur suivant." }))} label={p.name} />
+                  <Switch perm="modifier" checked={online[p.id]} onChange={(v) => (setOnline({ ...online, [p.id]: v }), toast.info(`${p.name} ${v ? "activé" : "désactivé"}`, { description: v ? undefined : "Le trafic bascule automatiquement sur l'agrégateur suivant." }))} label={p.name} />
                 </li>
               ))}
             </ul>
-            <button onClick={() => toast.info("Catalogue d'adaptateurs", { description: "Adaptateurs disponibles : Hub2, FedaPay, Flutterwave, Ecobank Pay…" })} className="mt-4 w-full rounded-xl border-2 border-dashed border-ink-200 py-3 text-sm font-semibold text-ink-500 hover:border-brand-400 hover:text-brand-700">
+            <button data-perm="creer" onClick={() => toast.info("Catalogue d'adaptateurs", { description: "Adaptateurs disponibles : Hub2, FedaPay, Flutterwave, Ecobank Pay…" })} className="mt-4 w-full rounded-xl border-2 border-dashed border-ink-200 py-3 text-sm font-semibold text-ink-500 hover:border-brand-400 hover:text-brand-700">
               + Ajouter un agrégateur
             </button>
           </Panel>
@@ -192,7 +192,7 @@ export default function PaymentsPage() {
                           </span>
                         ))}
                         {routing[m.id].length > 1 && (
-                          <button onClick={() => setRouting({ ...routing, [m.id]: [...routing[m.id]].reverse() } as Record<PaymentMethodId, string[]>)} className="grid size-7 place-items-center rounded-lg text-ink-400 hover:bg-ink-100" aria-label="Inverser la priorité">
+                          <button data-perm="modifier" onClick={() => setRouting({ ...routing, [m.id]: [...routing[m.id]].reverse() } as Record<PaymentMethodId, string[]>)} className="grid size-7 place-items-center rounded-lg text-ink-400 hover:bg-ink-100" aria-label="Inverser la priorité">
                             <ArrowDownUp className="size-3.5" />
                           </button>
                         )}
@@ -223,7 +223,7 @@ export default function PaymentsPage() {
                 <option>Avoir / bon d&apos;achat client</option>
               </select>
             </div>
-            <Button className="w-full" variant="danger" onClick={() => (setRefunded([...refunded, refundTx.o.id]), setRefund(null), toast.success("Remboursement initié", { description: `Via ${refundTx.provider.name}. Un avoir a été généré.` }))}>
+            <Button data-perm="modifier" className="w-full" variant="danger" onClick={() => (setRefunded([...refunded, refundTx.o.id]), setRefund(null), toast.success("Remboursement initié", { description: `Via ${refundTx.provider.name}. Un avoir a été généré.` }))}>
               Confirmer le remboursement
             </Button>
           </div>

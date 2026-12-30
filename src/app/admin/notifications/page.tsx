@@ -44,11 +44,11 @@ export default function NotificationsAdminPage() {
                   </td>
                   {CHANNELS.map((c) => (
                     <td key={c} className="px-3 py-3 text-center">
-                      <input type="checkbox" className="size-4 accent-brand-600" checked={e.channels[c]} onChange={(ev) => setEvents(events.map((x) => (x.id === e.id ? { ...x, channels: { ...x.channels, [c]: ev.target.checked } } : x)))} aria-label={`${e.label} par ${LABEL[c]}`} />
+                      <input data-perm="modifier" type="checkbox" className="size-4 accent-brand-600" checked={e.channels[c]} onChange={(ev) => setEvents(events.map((x) => (x.id === e.id ? { ...x, channels: { ...x.channels, [c]: ev.target.checked } } : x)))} aria-label={`${e.label} par ${LABEL[c]}`} />
                     </td>
                   ))}
                   <td className="px-3 py-3 text-right">
-                    <button onClick={() => setEdit(e)} className="text-xs font-semibold text-brand-700">
+                    <button data-perm="modifier" onClick={() => setEdit(e)} className="text-xs font-semibold text-brand-700">
                       Modifier
                     </button>
                   </td>
@@ -66,10 +66,10 @@ export default function NotificationsAdminPage() {
             <textarea className="input h-28 py-2.5" defaultValue={edit.template} />
             <p className="text-xs text-ink-500">Variables : {"{prénom}"}, {"{numéro}"}, {"{total}"}, {"{lien}"}, {"{transporteur}"}, {"{produit}"}…</p>
             <div className="flex gap-2">
-              <Button variant="outline" className="flex-1" onClick={() => toast.success("Message de test envoyé", { description: "sur votre WhatsApp et votre email" })}>
+              <Button data-perm="modifier" variant="outline" className="flex-1" onClick={() => toast.success("Message de test envoyé", { description: "sur votre WhatsApp et votre email" })}>
                 Envoyer un test
               </Button>
-              <Button className="flex-1" onClick={() => (setEdit(null), toast.success("Modèle enregistré"))}>
+              <Button data-perm="modifier" className="flex-1" onClick={() => (setEdit(null), toast.success("Modèle enregistré"))}>
                 Enregistrer
               </Button>
             </div>

@@ -84,7 +84,7 @@ export function InstallPrompt() {
     <div className="fixed inset-x-3 top-3 z-[70] mx-auto flex max-w-md animate-slide-up items-center gap-3 rounded-2xl bg-ink-900 p-3 text-white shadow-lift lg:hidden">
       <LogoMark className="size-11" />
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold">Installez MMKids</p>
+        <p className="text-sm font-semibold">Installez Milaya Kids</p>
         <p className="text-xs text-ink-300">Accès rapide, notifications de livraison, hors connexion.</p>
       </div>
       <button

@@ -29,6 +29,25 @@ export interface CustomerProfile {
   whatsappOptIn: boolean;
 }
 
+/** Profil vierge d'un client qui vient de s'inscrire */
+export function newCustomer(p: Pick<CustomerProfile, "firstName" | "lastName" | "email" | "phone">): CustomerProfile {
+  return {
+    ...p,
+    id: `u-${Date.now()}`,
+    birthday: "",
+    points: 0,
+    totalSpent: 0,
+    ordersCount: 0,
+    memberSince: new Date().toISOString().slice(0, 10),
+    addresses: [],
+    billing: { address: "" },
+    twoFactor: false,
+    newsletter: false,
+    smsOptIn: false,
+    whatsappOptIn: false,
+  };
+}
+
 export const DEMO_CUSTOMER: CustomerProfile = {
   id: "c001",
   firstName: "Jean",

@@ -18,7 +18,7 @@ export const useAdminOrders = create<AdminOrdersState>((set, get) => ({
   setStatus: (order, status, by, note) =>
     get().patch(order.id, {
       status,
-      history: [...order.history, { status, at: new Date("2026-10-26T14:30:00Z").toISOString(), by, note }],
+      history: [...order.history, { status, at: new Date().toISOString(), by, note }],
     }),
 }));
 

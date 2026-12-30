@@ -1,25 +1,13 @@
 import Link from "next/link";
-import { ChevronRight, Star } from "lucide-react";
-import type { ReactNode } from "react";
+import { ChevronRight } from "lucide-react";
+import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/shared/lib/utils";
 
+/** Étoiles dessinées en CSS (.stars) : un seul élément par note, au lieu de dix SVG par carte produit */
 export function RatingStars({ rating, size = "sm", className }: { rating: number; size?: "xs" | "sm" | "md"; className?: string }) {
-  const s = { xs: "size-3", sm: "size-3.5", md: "size-5" }[size];
-  return (
-    <span className={cn("inline-flex items-center gap-0.5", className)} aria-label={`Note ${rating} sur 5`}>
-      {[1, 2, 3, 4, 5].map((i) => {
-        const fill = Math.max(0, Math.min(1, rating - i + 1));
-        return (
-          <span key={i} className={cn("relative inline-block", s)}>
-            <Star className={cn("absolute inset-0 text-ink-200", s)} fill="currentColor" strokeWidth={0} />
-            <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
-              <Star className={cn("text-gold-400", s)} fill="currentColor" strokeWidth={0} />
-            </span>
-          </span>
-        );
-      })}
-    </span>
-  );
+  const px = { xs: 13, sm: 15, md: 21 }[size];
+  const pct = Math.max(0, Math.min(100, rating * 20));
+  return <span role="img" className={cn("stars", className)} style={{ "--star": `${px}px`, "--pct": `${pct}%` } as CSSProperties} aria-label={`Note ${rating} sur 5`} />;
 }
 
 export function SectionHeader({ title, subtitle, href, linkLabel = "Voir tout", action, className }: { title: ReactNode; subtitle?: ReactNode; href?: string; linkLabel?: string; action?: ReactNode; className?: string }) {
@@ -99,11 +87,12 @@ export function Avatar({ name, src, size = "md", className }: { name: string; sr
   );
 }
 
-export function Switch({ checked, onChange, label, disabled }: { checked: boolean; onChange: (v: boolean) => void; label?: string; disabled?: boolean }) {
+export function Switch({ checked, onChange, label, disabled, perm }: { checked: boolean; onChange: (v: boolean) => void; label?: string; disabled?: boolean; /** action requise dans le back-office (voir AdminShell) */ perm?: string }) {
   return (
     <button
       type="button"
       role="switch"
+      data-perm={perm}
       aria-checked={checked}
       aria-label={label}
       disabled={disabled}

@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/shared/ui/misc";
 
 export const metadata: Metadata = {
   title: "Toutes les marques",
-  description: "MMKids, Petit Baobab, Akwaba Kids, Wax Junior, P'tits Pas… les marques de mode enfant et les ateliers ivoiriens disponibles sur MMKids.",
+  description: "Milaya Kids, Petit Baobab, Akwaba Kids, Wax Junior, P'tits Pas… les marques de mode enfant et les ateliers ivoiriens disponibles sur Milaya Kids.",
   alternates: { canonical: "/marques" },
 };
 

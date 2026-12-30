@@ -29,7 +29,7 @@ export interface Review {
 const POSITIVE: [string, string][] = [
   ["Ma fille adore !", "Tissu très doux, conforme à la photo. Elle ne veut plus l'enlever 😄 Livré en moins de 24 h à Cocody."],
   ["Top qualité", "Après plusieurs lavages, les couleurs n'ont pas bougé. Très bonne qualité pour le prix."],
-  ["Livraison rapide", "Commandé le matin, reçu l'après-midi pour l'anniversaire de mon fils. Merci MMKids !"],
+  ["Livraison rapide", "Commandé le matin, reçu l'après-midi pour l'anniversaire de mon fils. Merci Milaya Kids !"],
   ["Taille parfaite", "J'ai suivi le guide des tailles, ça tombe pile. J'ai payé avec Wave, aucun souci."],
   ["Je recommande", "Troisième commande pour mes enfants, toujours aussi sérieux. Le suivi de commande est très pratique."],
   ["Excellent rapport qualité/prix", "Acheté pendant les ventes flash pour toute la fratrie, une vraie affaire."],
@@ -78,8 +78,8 @@ function build(): Review[] {
         reply:
           rating <= 3 || r.chance(0.15)
             ? {
-                author: "Service client MMKids",
-                message: rating <= 3 ? `Merci pour votre retour ${c.name.split(" ")[0]}. Nous sommes désolés pour ce désagrément, notre équipe vous contacte sur WhatsApp pour trouver une solution.` : "Merci beaucoup pour votre confiance, à très bientôt sur MMKids !",
+                author: "Service client Milaya Kids",
+                message: rating <= 3 ? `Merci pour votre retour ${c.name.split(" ")[0]}. Nous sommes désolés pour ce désagrément, notre équipe vous contacte sur WhatsApp pour trouver une solution.` : "Merci beaucoup pour votre confiance, à très bientôt sur Milaya Kids !",
                 at: new Date(at.getTime() + 86_400_000).toISOString(),
               }
             : undefined,

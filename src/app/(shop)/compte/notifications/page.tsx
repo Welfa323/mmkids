@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { Bell, CreditCard, Gift, Package, RotateCcw, Sparkles, Truck, Wallet } from "lucide-react";
 import { useState } from "react";
+import { DEMO_CUSTOMER } from "@/modules/customer/data/customer";
+import { useAuth } from "@/modules/customer/store/auth.store";
 import { CUSTOMER_NOTIFICATIONS, NOTIFICATION_PREFS } from "@/modules/customer/data/account-extras";
 import { DEMO_NOW } from "@/shared/lib/clock";
 import { timeAgo } from "@/shared/lib/format";
@@ -11,7 +13,7 @@ import { cn } from "@/shared/lib/utils";
 const ICON = { commande: Package, paiement: CreditCard, livraison: Truck, promo: Gift, produit: Sparkles, retour: RotateCcw, remboursement: Wallet };
 
 export default function NotificationsPage() {
-  const [items, setItems] = useState(CUSTOMER_NOTIFICATIONS);
+  const [items, setItems] = useState(() => (useAuth.getState().user?.id === DEMO_CUSTOMER.id ? CUSTOMER_NOTIFICATIONS : []));
   const [prefs, setPrefs] = useState(NOTIFICATION_PREFS);
   const unread = items.filter((n) => !n.read).length;
   return (
@@ -25,6 +27,7 @@ export default function NotificationsPage() {
         </button>
       </div>
       <div className="card divide-y divide-ink-100">
+        {items.length === 0 && <p className="p-5 text-sm text-ink-500">Aucune notification pour l&apos;instant.</p>}
         {items.map((n) => {
           const Icon = ICON[n.kind];
           const content = (

@@ -165,7 +165,7 @@ export interface Collection {
 export const COLLECTIONS: Collection[] = [
   { slug: "ventes-flash", title: "Ventes flash", description: "Des prix fous, pour quelques heures seulement.", products: getFlashSales },
   { slug: "promotions", title: "Promotions", description: "Toutes nos remises du moment, jusqu'à −45 %.", products: () => getPromotions(200) },
-  { slug: "nouveautes", title: "Nouveautés", description: "Les dernières pièces arrivées chez MMKids.", products: () => getNewArrivals(200) },
+  { slug: "nouveautes", title: "Nouveautés", description: "Les dernières pièces arrivées chez Milaya Kids.", products: () => getNewArrivals(200) },
   { slug: "populaires", title: "Produits populaires", description: "Ce que les parents ivoiriens regardent et achètent le plus.", products: () => getPopular(48) },
   { slug: "meilleures-ventes", title: "Meilleures ventes", description: "Le top des ventes, toutes catégories confondues.", products: () => getBestSellers(48) },
   { slug: "bientot-disponibles", title: "Bientôt disponibles", description: "Soyez prévenu dès l'arrivée en stock.", products: getComingSoon },

@@ -65,7 +65,7 @@ export default function SeoPage() {
             return (
               <div key={p.id} className="grid gap-3 p-4 lg:grid-cols-[1fr_1fr_auto]">
                 <div>
-                  <p className="text-xs text-ink-500">mmkids.ci › p › {p.slug}</p>
+                  <p className="text-xs text-ink-500">milayakids.ci › p › {p.slug}</p>
                   <p className="line-clamp-1 text-[15px] text-[#1a0dab]">{title}</p>
                   <p className="line-clamp-2 text-xs text-ink-600">{p.description.slice(0, 155)}…</p>
                 </div>
@@ -91,7 +91,7 @@ export default function SeoPage() {
 
       {tab === "redirections" && (
         <div className="grid gap-4 lg:grid-cols-2">
-          <Panel title="Redirections 301" actions={<Button size="sm" variant="outline" onClick={() => setRedirects([{ from: "/ancienne-url", to: "/nouvelle-url", hits: 0 }, ...redirects])}><Plus className="size-3.5" /> Ajouter</Button>}>
+          <Panel title="Redirections 301" actions={<Button data-perm="creer" size="sm" variant="outline" onClick={() => setRedirects([{ from: "/ancienne-url", to: "/nouvelle-url", hits: 0 }, ...redirects])}><Plus className="size-3.5" /> Ajouter</Button>}>
             <ul className="divide-y divide-ink-100">
               {redirects.map((r, i) => (
                 <li key={i} className="flex items-center gap-2 py-2.5 text-sm">
@@ -99,7 +99,7 @@ export default function SeoPage() {
                   <span className="text-ink-300">→</span>
                   <span className="flex-1 font-mono text-xs text-brand-700">{r.to}</span>
                   <span className="text-xs text-ink-400">{formatNumber(r.hits)} hits</span>
-                  <button onClick={() => setRedirects(redirects.filter((_, j) => j !== i))} className="text-ink-300 hover:text-red-600" aria-label="Supprimer">
+                  <button data-perm="supprimer" onClick={() => setRedirects(redirects.filter((_, j) => j !== i))} className="text-ink-300 hover:text-red-600" aria-label="Supprimer">
                     <Trash2 className="size-4" />
                   </button>
                 </li>
@@ -118,7 +118,7 @@ export default function SeoPage() {
                     <span className="text-xs text-ink-500">
                       Suggestion IA : <span className="font-mono">{n.suggestion}</span>
                     </span>
-                    <button onClick={() => (setRedirects([{ from: n.url, to: n.suggestion, hits: 0 }, ...redirects]), toast.success("Redirection 301 créée"))} className="text-xs font-semibold text-brand-700">
+                    <button data-perm="creer" onClick={() => (setRedirects([{ from: n.url, to: n.suggestion, hits: 0 }, ...redirects]), toast.success("Redirection 301 créée"))} className="text-xs font-semibold text-brand-700">
                       Rediriger (301)
                     </button>
                   </div>

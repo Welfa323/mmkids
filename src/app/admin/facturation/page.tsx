@@ -110,7 +110,7 @@ export default function BillingPage() {
               {["Générer la facture automatiquement au paiement", "Envoyer la facture PDF par email", "Joindre le bon de livraison au colis", "Émettre un avoir à chaque remboursement"].map((l) => (
                 <div key={l} className="flex items-center justify-between gap-3">
                   <span>{l}</span>
-                  <Switch checked onChange={() => toast.info("Paramètre enregistré")} label={l} />
+                  <Switch perm="modifier" checked onChange={() => toast.info("Paramètre enregistré")} label={l} />
                 </div>
               ))}
             </div>
@@ -137,7 +137,7 @@ export default function BillingPage() {
                   <input className="input h-10" defaultValue={value} />
                 </div>
               ))}
-              <Button className="mt-1">Enregistrer</Button>
+              <Button data-perm="modifier" className="mt-1">Enregistrer</Button>
             </form>
           </Panel>
         </div>

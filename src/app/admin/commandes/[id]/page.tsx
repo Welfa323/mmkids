@@ -81,7 +81,7 @@ export default function AdminOrderDetail() {
         <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-ink-100 pt-4">
           <span className="text-sm font-semibold text-ink-600">Passer à :</span>
           {nextStatuses(order.status).map((s) => (
-            <Button key={s} size="sm" variant={["annulee", "echec_paiement", "retour"].includes(s) ? "outline" : "primary"} onClick={() => change(s)}>
+            <Button data-perm="modifier" key={s} size="sm" variant={["annulee", "echec_paiement", "retour"].includes(s) ? "outline" : "primary"} onClick={() => change(s)}>
               {ORDER_STATUS[s].label}
             </Button>
           ))}
@@ -135,7 +135,7 @@ export default function AdminOrderDetail() {
 
           <Panel title="Commentaire interne" subtitle="Visible uniquement par l'équipe">
             <textarea value={comment} onChange={(e) => setComment(e.target.value)} className="input h-24 py-2.5" placeholder="Ex. client VIP, appeler avant livraison…" />
-            <Button size="sm" className="mt-2" onClick={() => (patch(order.id, { internalComment: comment }), toast.success("Commentaire enregistré"))}>
+            <Button data-perm="modifier" size="sm" className="mt-2" onClick={() => (patch(order.id, { internalComment: comment }), toast.success("Commentaire enregistré"))}>
               <Save className="size-4" /> Enregistrer
             </Button>
           </Panel>
@@ -171,7 +171,7 @@ export default function AdminOrderDetail() {
               </select>
               <label className="label">Numéro de suivi</label>
               <input value={tracking} onChange={(e) => setTracking(e.target.value)} className="input h-10 font-mono" placeholder="TRK…" />
-              <Button size="sm" variant="outline" onClick={() => (patch(order.id, { carrier, trackingNumber: tracking }), toast.success("Livraison mise à jour"))}>
+              <Button data-perm="modifier" size="sm" variant="outline" onClick={() => (patch(order.id, { carrier, trackingNumber: tracking }), toast.success("Livraison mise à jour"))}>
                 Enregistrer
               </Button>
             </div>

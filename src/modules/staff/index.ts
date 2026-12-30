@@ -29,6 +29,8 @@ export const ADMIN_MODULES = [
 
 export type ModuleId = (typeof ADMIN_MODULES)[number]["id"];
 
+export const ACTION_LABEL: Record<Action, string> = { voir: "consulter", creer: "créer", modifier: "modifier", supprimer: "supprimer", exporter: "exporter" };
+
 const ALL: Action[] = ["voir", "creer", "modifier", "supprimer", "exporter"];
 const RW: Action[] = ["voir", "creer", "modifier", "exporter"];
 const R: Action[] = ["voir"];
@@ -81,16 +83,16 @@ export interface Employee {
 }
 
 export const EMPLOYEES: Employee[] = [
-  { id: "e1", name: "Melaine", email: "melaine@mmkids.ci", phone: "+225 07 01 01 01 01", role: "super_admin", storeId: "all", status: "actif", twoFactor: true, lastLogin: "2026-10-26T08:02:00Z" },
-  { id: "e2", name: "Awa Touré", email: "awa.toure@mmkids.ci", phone: "+225 07 02 02 02 02", role: "manager", storeId: "cocody", status: "actif", twoFactor: true, lastLogin: "2026-10-26T07:45:00Z" },
-  { id: "e3", name: "Serge Bamba", email: "serge.bamba@mmkids.ci", phone: "+225 05 03 03 03 03", role: "manager", storeId: "marcory", status: "actif", twoFactor: false, lastLogin: "2026-10-25T18:20:00Z" },
-  { id: "e4", name: "Mariam Coulibaly", email: "mariam.c@mmkids.ci", phone: "+225 01 04 04 04 04", role: "manager", storeId: "yopougon", status: "actif", twoFactor: true, lastLogin: "2026-10-26T09:10:00Z" },
-  { id: "e5", name: "Ibrahim Ouattara", email: "ibrahim.o@mmkids.ci", phone: "+225 07 05 05 05 05", role: "magasinier", storeId: "entrepot-abidjan", status: "actif", twoFactor: false, lastLogin: "2026-10-26T06:30:00Z" },
-  { id: "e6", name: "Konan Yao", email: "konan.yao@mmkids.ci", phone: "+225 05 06 06 06 06", role: "magasinier", storeId: "entrepot-bouake", status: "actif", twoFactor: false, lastLogin: "2026-10-24T16:00:00Z" },
-  { id: "e7", name: "Fatou Diabaté", email: "fatou.d@mmkids.ci", phone: "+225 07 07 07 07 07", role: "comptable", storeId: "all", status: "actif", twoFactor: true, lastLogin: "2026-10-25T10:12:00Z" },
-  { id: "e8", name: "Christelle Gnagne", email: "christelle.g@mmkids.ci", phone: "+225 01 08 08 08 08", role: "marketing", storeId: "all", status: "actif", twoFactor: true, lastLogin: "2026-10-26T09:55:00Z" },
-  { id: "e9", name: "Yannick Ehui", email: "yannick.e@mmkids.ci", phone: "+225 05 09 09 09 09", role: "vendeur", storeId: "cocody", status: "actif", twoFactor: false, lastLogin: "2026-10-26T08:40:00Z" },
-  { id: "e10", name: "Grâce Aka", email: "grace.aka@mmkids.ci", phone: "+225 07 10 10 10 10", role: "vendeur", storeId: "yopougon", status: "actif", twoFactor: false, lastLogin: "2026-10-26T08:58:00Z" },
-  { id: "e11", name: "Didier Zadi", email: "didier.z@mmkids.ci", phone: "+225 01 11 11 11 11", role: "vendeur", storeId: "marcory", status: "invite", twoFactor: false, lastLogin: "" },
-  { id: "e12", name: "Hervé Assi", email: "herve.a@mmkids.ci", phone: "+225 05 12 12 12 12", role: "vendeur", storeId: "cocody", status: "suspendu", twoFactor: false, lastLogin: "2026-09-30T12:00:00Z" },
+  { id: "e1", name: "Melaine", email: "melaine@milayakids.ci", phone: "+225 07 01 01 01 01", role: "super_admin", storeId: "all", status: "actif", twoFactor: true, lastLogin: "2026-10-26T08:02:00Z" },
+  { id: "e2", name: "Awa Touré", email: "awa.toure@milayakids.ci", phone: "+225 07 02 02 02 02", role: "manager", storeId: "cocody", status: "actif", twoFactor: true, lastLogin: "2026-10-26T07:45:00Z" },
+  { id: "e3", name: "Serge Bamba", email: "serge.bamba@milayakids.ci", phone: "+225 05 03 03 03 03", role: "manager", storeId: "marcory", status: "actif", twoFactor: false, lastLogin: "2026-10-25T18:20:00Z" },
+  { id: "e4", name: "Mariam Coulibaly", email: "mariam.c@milayakids.ci", phone: "+225 01 04 04 04 04", role: "manager", storeId: "yopougon", status: "actif", twoFactor: true, lastLogin: "2026-10-26T09:10:00Z" },
+  { id: "e5", name: "Ibrahim Ouattara", email: "ibrahim.o@milayakids.ci", phone: "+225 07 05 05 05 05", role: "magasinier", storeId: "entrepot-abidjan", status: "actif", twoFactor: false, lastLogin: "2026-10-26T06:30:00Z" },
+  { id: "e6", name: "Konan Yao", email: "konan.yao@milayakids.ci", phone: "+225 05 06 06 06 06", role: "magasinier", storeId: "entrepot-bouake", status: "actif", twoFactor: false, lastLogin: "2026-10-24T16:00:00Z" },
+  { id: "e7", name: "Fatou Diabaté", email: "fatou.d@milayakids.ci", phone: "+225 07 07 07 07 07", role: "comptable", storeId: "all", status: "actif", twoFactor: true, lastLogin: "2026-10-25T10:12:00Z" },
+  { id: "e8", name: "Christelle Gnagne", email: "christelle.g@milayakids.ci", phone: "+225 01 08 08 08 08", role: "marketing", storeId: "all", status: "actif", twoFactor: true, lastLogin: "2026-10-26T09:55:00Z" },
+  { id: "e9", name: "Yannick Ehui", email: "yannick.e@milayakids.ci", phone: "+225 05 09 09 09 09", role: "vendeur", storeId: "cocody", status: "actif", twoFactor: false, lastLogin: "2026-10-26T08:40:00Z" },
+  { id: "e10", name: "Grâce Aka", email: "grace.aka@milayakids.ci", phone: "+225 07 10 10 10 10", role: "vendeur", storeId: "yopougon", status: "actif", twoFactor: false, lastLogin: "2026-10-26T08:58:00Z" },
+  { id: "e11", name: "Didier Zadi", email: "didier.z@milayakids.ci", phone: "+225 01 11 11 11 11", role: "vendeur", storeId: "marcory", status: "invite", twoFactor: false, lastLogin: "" },
+  { id: "e12", name: "Hervé Assi", email: "herve.a@milayakids.ci", phone: "+225 05 12 12 12 12", role: "vendeur", storeId: "cocody", status: "suspendu", twoFactor: false, lastLogin: "2026-09-30T12:00:00Z" },
 ];

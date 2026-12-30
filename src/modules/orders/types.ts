@@ -46,6 +46,9 @@ export interface Order {
   subtotal: number;
   discount: number;
   promoCode?: string;
+  voucherCode?: string;
+  /** points fidélité dépensés sur cette commande */
+  pointsUsed?: number;
   shippingFee: number;
   total: number;
   paymentMethod: PaymentMethodId;

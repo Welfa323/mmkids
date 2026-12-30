@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
       { source: "/categorie/:slug", destination: "/c/:slug", permanent: true },
       { source: "/search", destination: "/recherche", permanent: true },
       { source: "/cart", destination: "/panier", permanent: true },
+      { source: "/cgv", destination: "/legal/cgv", permanent: true },
+      { source: "/mentions-legales", destination: "/legal/mentions-legales", permanent: true },
+      { source: "/confidentialite", destination: "/legal/confidentialite", permanent: true },
       { source: "/promos", destination: "/collection/promotions", permanent: true },
     ];
   },

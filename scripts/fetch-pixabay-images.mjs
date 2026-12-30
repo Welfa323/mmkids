@@ -1,5 +1,5 @@
 /**
- * MMKids — récupère des photos libres de droits (Pixabay) pour chaque produit du catalogue.
+ * Milaya Kids — récupère des photos libres de droits (Pixabay) pour chaque produit du catalogue.
  *
  *   node scripts/fetch-pixabay-images.mjs --selection   # applique la sélection validée (recommandé)
  *   node scripts/fetch-pixabay-images.mjs            # recherche automatique, tous les produits
@@ -28,7 +28,7 @@ const IMG_DIR = path.join(ROOT, "public", "images", "products");
 const SEED_FILE = path.join(ROOT, "src", "modules", "catalog", "data", "seed.json");
 const CREDITS_FILE = path.join(ROOT, "scripts", "image-credits.json");
 const CACHE_FILE = path.join(ROOT, "scripts", ".pixabay-cache.json");
-const RAW_DIR = path.join(os.tmpdir(), "mmkids-pixabay-raw");
+const RAW_DIR = path.join(os.tmpdir(), "milayakids-pixabay-raw");
 const PER_PRODUCT = 3;
 
 const env = fs.existsSync(path.join(ROOT, ".env.local")) ? fs.readFileSync(path.join(ROOT, ".env.local"), "utf8") : "";

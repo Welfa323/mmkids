@@ -12,8 +12,8 @@ export interface ActivityLog {
 }
 
 export const ACTIVITY_LOG: ActivityLog[] = [
-  { id: "l1", at: "2026-10-26T09:55:00Z", actor: "Christelle Gnagne", action: "a créé la promotion", target: "Semaine du wax (−10 %)", ip: "41.207.12.4", level: "info" },
-  { id: "l2", at: "2026-10-26T09:40:00Z", actor: "Système", action: "a bloqué 5 tentatives de connexion", target: "admin@mmkids.ci", ip: "102.89.33.7 (Lagos)", level: "critical" },
+  { id: "l1", at: "2026-10-26T09:55:00Z", actor: "Christelle Gnagne", action: "a créé la promotion", target: "Offre wax (−10 %)", ip: "41.207.12.4", level: "info" },
+  { id: "l2", at: "2026-10-26T09:40:00Z", actor: "Système", action: "a bloqué 5 tentatives de connexion", target: "admin@milayakids.ci", ip: "102.89.33.7 (Lagos)", level: "critical" },
   { id: "l3", at: "2026-10-26T09:12:00Z", actor: "Mariam Coulibaly", action: "a modifié le statut de la commande", target: "MK-261026-4762 → Expédiée", ip: "160.154.8.21", level: "info" },
   { id: "l4", at: "2026-10-26T08:58:00Z", actor: "Fatou Diabaté", action: "a exporté", target: "Transactions octobre (CSV)", ip: "41.207.12.9", level: "warning" },
   { id: "l5", at: "2026-10-26T08:31:00Z", actor: "Awa Touré", action: "a remboursé", target: "MK-261019-4690 (18 400 FCFA)", ip: "41.207.12.4", level: "warning" },

@@ -34,7 +34,7 @@ export default function AdminProductsPage() {
         actions={
           <>
             <ExportButton rows={products.map((p) => ({ sku: p.sku, nom: p.name, marque: p.brandName, prix: p.price, cout: p.costPrice, stock: p.stock }))} filename="produits" />
-            <ButtonLink href="/admin/produits/nouveau">
+            <ButtonLink data-perm="creer" href="/admin/produits/nouveau">
               <Plus className="size-4" /> Nouveau produit
             </ButtonLink>
           </>

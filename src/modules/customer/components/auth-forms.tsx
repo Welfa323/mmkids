@@ -42,7 +42,7 @@ function Shell({ title, subtitle, children }: { title: string; subtitle: string;
     <div className="container-page grid min-h-[70vh] items-center gap-10 py-10 lg:grid-cols-2">
       <div className="hidden rounded-[2rem] bg-gradient-to-br from-brand-600 via-brand-800 to-brand-950 p-10 text-white lg:block">
         <LogoMark className="size-14" />
-        <h2 className="mt-8 text-3xl font-extrabold leading-tight">Votre espace MMKids, partout avec vous.</h2>
+        <h2 className="mt-8 text-3xl font-extrabold leading-tight">Votre espace Milaya Kids, partout avec vous.</h2>
         <ul className="mt-8 space-y-4 text-brand-50">
           {[
             { icon: Gift, t: "Gagnez des points à chaque achat et passez au niveau Or" },
@@ -90,7 +90,7 @@ export function LoginForm() {
   const [otp, setOtp] = useState<string | null>(null);
   const done = () => {
     login(mode === "email" ? id : undefined);
-    toast.success("Bienvenue Jean 👋", { description: "Vous êtes connecté." });
+    toast.success(`Bienvenue ${useAuth.getState().user?.firstName} 👋`, { description: "Vous êtes connecté." });
     router.push(back);
   };
   return (
@@ -179,18 +179,21 @@ export function LoginForm() {
 
 export function RegisterForm() {
   const router = useRouter();
-  const login = useAuth((s) => s.login);
+  const register = useAuth((s) => s.register);
+  const [form, setForm] = useState({ firstName: "", lastName: "", phone: "", email: "" });
+  const field = (k: keyof typeof form) => ({ value: form[k], onChange: (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, [k]: e.target.value }) });
   const [pwd, setPwd] = useState("");
   const [loading, setLoading] = useState(false);
   const strength = [/.{8,}/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((r) => r.test(pwd)).length;
-  const done = () => {
-    login();
+  const done = (p = form) => {
+    register({ ...p, phone: `+225 ${p.phone}` });
     toast.success("Compte créé 🎉", { description: "Votre code BIENVENUE10 vous attend : −10 % sur la 1re commande." });
     router.push("/compte");
   };
   return (
     <Shell title="Créer un compte" subtitle="−10 % sur votre première commande avec le code BIENVENUE10.">
-      <SocialButtons onDone={done} />
+      {/* Démo : Google / Apple renvoient un profil fictif */}
+      <SocialButtons onDone={() => done({ firstName: "Aya", lastName: "Koné", phone: "07 00 00 00 01", email: "aya.kone@exemple.ci" })} />
       <div className="my-5 flex items-center gap-3 text-xs text-ink-400">
         <span className="h-px flex-1 bg-ink-200" /> ou avec votre email <span className="h-px flex-1 bg-ink-200" />
       </div>
@@ -199,24 +202,24 @@ export function RegisterForm() {
         onSubmit={(e) => {
           e.preventDefault();
           setLoading(true);
-          setTimeout(done, 800);
+          setTimeout(() => done(), 800);
         }}
       >
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="label">Prénom</label>
-            <input className="input" required placeholder="Aya" />
+            <input className="input" required placeholder="Aya" {...field("firstName")} />
           </div>
           <div>
             <label className="label">Nom</label>
-            <input className="input" required placeholder="Koné" />
+            <input className="input" required placeholder="Koné" {...field("lastName")} />
           </div>
         </div>
         <div>
           <label className="label">Téléphone</label>
           <div className="flex">
             <span className="flex h-11 items-center rounded-l-xl border border-r-0 border-ink-200 bg-ink-50 px-3 text-sm font-semibold">+225</span>
-            <input className="input rounded-l-none" inputMode="tel" required placeholder="07 07 00 00 00" />
+            <input className="input rounded-l-none" inputMode="tel" required placeholder="07 07 00 00 00" {...field("phone")} />
           </div>
         </div>
         <div>
@@ -236,7 +239,16 @@ export function RegisterForm() {
           <input type="checkbox" defaultChecked className="mt-0.5 size-4 accent-brand-600" /> Je souhaite recevoir les bons plans par WhatsApp et SMS
         </label>
         <label className="flex items-start gap-2 text-sm text-ink-600">
-          <input type="checkbox" required className="mt-0.5 size-4 accent-brand-600" /> J&apos;accepte les conditions générales et la politique de confidentialité
+          <input type="checkbox" required className="mt-0.5 size-4 accent-brand-600" /> <span>
+            J&apos;accepte les{" "}
+            <Link href="/legal/cgv" target="_blank" className="link">
+              conditions générales
+            </Link>{" "}
+            et la{" "}
+            <Link href="/legal/confidentialite" target="_blank" className="link">
+              politique de confidentialité
+            </Link>
+          </span>
         </label>
         <Button size="lg" className="w-full" loading={loading}>
           Créer mon compte

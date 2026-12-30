@@ -1,6 +1,8 @@
 /**
  * Module Contenu : blog (SEO), pages d'aide et guide des tailles.
  */
+export { LEGAL_PAGES, type LegalPage } from "./legal";
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -20,7 +22,7 @@ export const POSTS: BlogPost[] = [
     title: "Comment choisir la bonne taille de vêtement pour son enfant ?",
     excerpt: "Âge, stature, morphologie : nos conseils pour commander en ligne sans se tromper (et sans racheter tous les 3 mois).",
     category: "Guides pratiques",
-    author: "Équipe MMKids",
+    author: "Équipe Milaya Kids",
     date: "2026-10-18",
     readMinutes: 5,
     cover: "/images/products/ensemble-garcon-t-shirt-et-short/1.webp",
@@ -29,7 +31,7 @@ export const POSTS: BlogPost[] = [
       { heading: "1. Fiez-vous à la stature plutôt qu'à l'âge", text: "Deux enfants de 4 ans peuvent avoir 10 cm d'écart. Mesurez votre enfant debout contre un mur, sans chaussures, et comparez avec notre guide des tailles : c'est la stature qui compte." },
       { heading: "2. En cas de doute, prenez la taille au-dessus", text: "Les enfants grandissent vite, surtout avant 3 ans. Une manche un peu longue se retrousse ; un body trop petit ne se porte plus." },
       { heading: "3. Pour les chaussures, ajoutez 1 cm", text: "Tracez le contour du pied sur une feuille, mesurez du talon au plus grand orteil, puis ajoutez 1 cm d'aisance pour que les orteils ne touchent pas le bout." },
-      { heading: "Et si ça ne va pas ?", text: "L'échange de taille est gratuit pendant 15 jours chez MMKids, en boutique ou par livreur. Gardez simplement l'étiquette." },
+      { heading: "Et si ça ne va pas ?", text: "L'échange de taille est gratuit pendant 15 jours chez Milaya Kids, en boutique ou par livreur. Gardez simplement l'étiquette." },
     ],
     productSlugs: ["ensemble-garcon-t-shirt-et-short", "robe-d-ete-fleurie", "chaussures-premiers-pas-cuir-souple", "baskets-a-scratch-enfant"],
   },
@@ -55,7 +57,7 @@ export const POSTS: BlogPost[] = [
     title: "Rentrée scolaire : la liste complète des uniformes et indispensables",
     excerpt: "Chemises kaki ou bleu ciel, shorts, jupes plissées, sac à dos : comment tout préparer sans exploser le budget.",
     category: "Rentrée",
-    author: "Équipe MMKids",
+    author: "Équipe Milaya Kids",
     date: "2026-08-21",
     readMinutes: 5,
     cover: "/images/products/pack-uniforme-chemise-et-short/1.webp",
@@ -77,8 +79,8 @@ export const POSTS: BlogPost[] = [
     readMinutes: 3,
     cover: "/images/products/sac-a-dos-imprime-wax/1.webp",
     body: [
-      { text: "Sur MMKids, le paiement Mobile Money est confirmé automatiquement : vous validez la transaction sur votre téléphone, et c'est tout." },
-      { heading: "Ne communiquez jamais votre code secret", text: "Aucun conseiller MMKids ne vous demandera votre code PIN. La validation se fait uniquement sur votre téléphone." },
+      { text: "Sur Milaya Kids, le paiement Mobile Money est confirmé automatiquement : vous validez la transaction sur votre téléphone, et c'est tout." },
+      { heading: "Ne communiquez jamais votre code secret", text: "Aucun conseiller Milaya Kids ne vous demandera votre code PIN. La validation se fait uniquement sur votre téléphone." },
       { heading: "En cas d'échec", text: "Si le paiement échoue, aucun montant n'est débité et votre panier est conservé. Vous pouvez réessayer ou payer à la livraison." },
     ],
     productSlugs: [],

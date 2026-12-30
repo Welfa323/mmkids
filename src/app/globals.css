@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   MMKids — design tokens
+   Milaya Kids — design tokens
    Vert « lagune » (marque) + corail « soleil couchant » (promos) + or (fidélité)
 ------------------------------------------------------------------- */
 @theme {
@@ -131,6 +131,16 @@ body {
 }
 
 @layer components {
+  .stars {
+    --star-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1z'/%3E%3C/svg%3E");
+    display: inline-block;
+    flex-shrink: 0;
+    height: var(--star);
+    width: calc(var(--star) * 5);
+    background: linear-gradient(to right, var(--color-gold-400) var(--pct), var(--color-ink-200) var(--pct));
+    -webkit-mask: var(--star-shape) 0 0 / var(--star) var(--star) repeat-x;
+    mask: var(--star-shape) 0 0 / var(--star) var(--star) repeat-x;
+  }
   .card {
     @apply rounded-2xl border border-ink-100 bg-white shadow-soft;
   }
@@ -149,6 +159,15 @@ body {
   .link {
     @apply font-medium text-brand-700 underline-offset-4 hover:underline;
   }
+}
+
+/* Back-office : actions non permises au rôle courant (voir AdminShell) */
+[data-denied~="creer"] [data-perm="creer"],
+[data-denied~="modifier"] [data-perm="modifier"],
+[data-denied~="supprimer"] [data-perm="supprimer"],
+[data-denied~="exporter"] [data-perm="exporter"] {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 @media print {

@@ -63,7 +63,7 @@ export function CartView() {
       ) : (
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_380px]">
           <div className="space-y-4">
-            <FreeShippingProgress subtotal={summary.subtotal - summary.promoDiscount} threshold={summary.shipping.threshold} remaining={summary.shipping.remainingForFree} />
+            <FreeShippingProgress subtotal={summary.subtotal - summary.autoDiscount - summary.promoDiscount} threshold={summary.shipping.threshold} remaining={summary.shipping.remainingForFree} />
             <div className="card divide-y divide-ink-100">
               {summary.lines.map((l) => (
                 <div key={l.key} className="flex gap-3 p-4 sm:gap-4">

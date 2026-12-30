@@ -7,6 +7,7 @@ import { Check, Coins, FileText, MessageCircle, Package } from "lucide-react";
 import { usePlacedOrders } from "@/modules/orders/store/placed-orders.store";
 import { OrderTrackingBar } from "@/modules/orders/components/order-tracking";
 import { PAYMENT_LABEL } from "@/modules/payment";
+import { pointsEarned, tierForSpent } from "@/modules/loyalty";
 import { useAuth } from "@/modules/customer/store/auth.store";
 import { useHydrated } from "@/shared/hooks/use-hydrated";
 import { ButtonLink } from "@/shared/ui/button";
@@ -76,7 +77,7 @@ export function OrderConfirmation() {
           </div>
           {user ? (
             <p className="flex items-center gap-2 rounded-2xl bg-gold-50 p-3 text-sm text-ink-800">
-              <Coins className="size-5 text-gold-600" /> Vous gagnez <b>{formatNumber(Math.floor((order.total / 1000) * 1.5))} points</b> fidélité avec cette commande.
+              <Coins className="size-5 text-gold-600" /> Vous gagnez <b>{formatNumber(pointsEarned(order.total, tierForSpent(user.totalSpent)))} points</b> fidélité, crédités à la livraison.
             </p>
           ) : (
             <div className="rounded-2xl bg-brand-50 p-4 text-sm">

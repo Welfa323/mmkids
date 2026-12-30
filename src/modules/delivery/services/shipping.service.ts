@@ -1,6 +1,6 @@
 import { SITE } from "@/shared/lib/site";
 import { DELIVERY_MODES, RELAY_POINTS, ZONE_BY_ID, type DeliveryMode, type DeliveryZone } from "../data/zones";
-import { DEMO_NOW, DAY_MS } from "@/shared/lib/clock";
+import { daysFromNow } from "@/shared/lib/clock";
 import { formatDate } from "@/shared/lib/format";
 
 export const FREE_SHIPPING_THRESHOLD: Record<DeliveryZone["group"], number | null> = {
@@ -59,7 +59,7 @@ export function quoteShipping(params: {
 
 export function estimateDelivery(zone: DeliveryZone): string {
   if (zone.maxDays <= 1 && zone.minDays === 0) return "Aujourd'hui ou demain";
-  const from = new Date(DEMO_NOW.getTime() + Math.max(1, zone.minDays) * DAY_MS);
-  const to = new Date(DEMO_NOW.getTime() + zone.maxDays * DAY_MS);
+  const from = daysFromNow(Math.max(1, zone.minDays));
+  const to = daysFromNow(zone.maxDays);
   return zone.minDays === zone.maxDays ? `Le ${formatDate(from, { weekday: true })}` : `Entre le ${formatDate(from)} et le ${formatDate(to)}`;
 }

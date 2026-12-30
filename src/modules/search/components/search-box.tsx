@@ -256,7 +256,7 @@ export function SearchBox({ className, initialQuery = "", variant }: { className
       {variant === "mobile" && (
       <button onClick={() => setMobileOpen(true)} className={cn("flex h-11 w-full items-center gap-2 rounded-2xl border border-ink-200 bg-ink-50 px-3.5 text-left text-sm text-ink-400", className)}>
         <Search className="size-[18px]" />
-        <span className="truncate">{q || "Rechercher sur MMKids"}</span>
+        <span className="truncate">{q || "Rechercher sur Milaya Kids"}</span>
       </button>
       )}
       {mobileOpen &&

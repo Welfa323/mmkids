@@ -76,14 +76,14 @@ export default function SecurityAdminPage() {
                 </p>
               </div>
               {!s.current && (
-                <Button size="sm" variant="outline" onClick={() => (setSessions(sessions.filter((x) => x.id !== s.id)), toast.success(`Session de ${s.user} fermée`))}>
+                <Button data-perm="modifier" size="sm" variant="outline" onClick={() => (setSessions(sessions.filter((x) => x.id !== s.id)), toast.success(`Session de ${s.user} fermée`))}>
                   <LogOut className="size-3.5" /> Déconnecter
                 </Button>
               )}
             </div>
           ))}
           <div className="p-4">
-            <Button variant="danger" size="sm" onClick={() => (setSessions(sessions.filter((s) => s.current)), toast.success("Tous les appareils ont été déconnectés"))}>
+            <Button data-perm="modifier" variant="danger" size="sm" onClick={() => (setSessions(sessions.filter((s) => s.current)), toast.success("Tous les appareils ont été déconnectés"))}>
               Déconnecter tous les autres appareils
             </Button>
           </div>
@@ -99,7 +99,7 @@ export default function SecurityAdminPage() {
                 <p className="text-sm font-semibold">{p.label}</p>
                 <p className="text-xs text-ink-500">{p.description}</p>
               </div>
-              <Switch checked={p.enabled} onChange={(v) => (setPolicies(policies.map((x) => (x.id === p.id ? { ...x, enabled: v } : x))), toast.info(`${p.label} : ${v ? "activé" : "désactivé"}`))} label={p.label} />
+              <Switch perm="modifier" checked={p.enabled} onChange={(v) => (setPolicies(policies.map((x) => (x.id === p.id ? { ...x, enabled: v } : x))), toast.info(`${p.label} : ${v ? "activé" : "désactivé"}`))} label={p.label} />
             </div>
           ))}
           <p className="p-4 text-xs text-ink-500">Protection des données clients conforme à la loi ivoirienne n° 2013-450 (ARTCI) : consentement, droit d&apos;accès et de suppression, registre des traitements.</p>
@@ -107,7 +107,7 @@ export default function SecurityAdminPage() {
       )}
 
       {tab === "sauvegardes" && (
-        <Panel title="Sauvegardes automatiques" subtitle="Quotidiennes à 22 h · rétention 30 jours · copie chiffrée hors site" actions={<Button size="sm" onClick={() => toast.success("Sauvegarde manuelle lancée", { description: "Durée estimée : 3 min" })}>Sauvegarder maintenant</Button>}>
+        <Panel title="Sauvegardes automatiques" subtitle="Quotidiennes à 22 h · rétention 30 jours · copie chiffrée hors site" actions={<Button data-perm="creer" size="sm" onClick={() => toast.success("Sauvegarde manuelle lancée", { description: "Durée estimée : 3 min" })}>Sauvegarder maintenant</Button>}>
           <ul className="divide-y divide-ink-100">
             {BACKUPS.map((b) => (
               <li key={b.at} className="flex items-center gap-3 py-3 text-sm">
@@ -115,7 +115,7 @@ export default function SecurityAdminPage() {
                 <span className="flex-1">{formatDateTime(b.at)}</span>
                 <span className="text-ink-500">{b.size}</span>
                 <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-700">Réussie</span>
-                <button onClick={() => toast.info("Restauration", { description: "Une confirmation 2FA est requise pour restaurer." })} className="text-xs font-semibold text-ink-500 hover:text-ink-900">
+                <button data-perm="modifier" onClick={() => toast.info("Restauration", { description: "Une confirmation 2FA est requise pour restaurer." })} className="text-xs font-semibold text-ink-500 hover:text-ink-900">
                   Restaurer
                 </button>
               </li>

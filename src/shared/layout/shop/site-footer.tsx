@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Facebook, Instagram, Mail, MapPin, MessageCircle, Phone, RotateCcw, ShieldCheck, Truck, Headphones } from "lucide-react";
 import { CATEGORIES } from "@/modules/catalog";
+import { LEGAL_PAGES } from "@/modules/content";
+import { NewsletterForm } from "./newsletter-form";
 import { Logo } from "@/shared/ui/logo";
 import { SITE } from "@/shared/lib/site";
 
@@ -12,6 +14,12 @@ const PAY = [
   { label: "Visa", cls: "bg-white text-[#1a1f71]" },
   { label: "Mastercard", cls: "bg-white text-ink-900" },
 ];
+
+const SOCIAL = [
+  { label: "Facebook", href: SITE.social.facebook, icon: Facebook },
+  { label: "Instagram", href: SITE.social.instagram, icon: Instagram },
+  { label: "WhatsApp", href: SITE.social.whatsapp, icon: MessageCircle },
+].filter((s) => s.href);
 
 export function SiteFooter() {
   return (
@@ -76,26 +84,23 @@ export function SiteFooter() {
             <li><Link href="/aide/tailles" className="hover:text-white">Guide des tailles</Link></li>
             <li><Link href="/aide/livraison" className="hover:text-white">Livraison & tarifs</Link></li>
             <li><Link href="/aide/paiement" className="hover:text-white">Moyens de paiement</Link></li>
-            <li><Link href="/blog" className="hover:text-white">Le Mag MMKids</Link></li>
+            <li><Link href="/blog" className="hover:text-white">Le Mag Milaya Kids</Link></li>
             <li><Link href="/marques" className="hover:text-white">Toutes les marques</Link></li>
           </ul>
         </div>
         <div>
           <p className="mb-4 text-sm font-semibold text-white">Restez informé</p>
           <p className="mb-3 text-sm text-ink-400">Nouvelles collections, bons plans et ventes flash en avant-première.</p>
-          <form className="flex gap-2">
-            <input type="email" placeholder="Votre email" className="h-11 min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-3 text-sm text-white outline-none placeholder:text-ink-500 focus:border-brand-400" />
-            <button type="button" className="h-11 rounded-xl bg-brand-500 px-4 text-sm font-semibold text-white hover:bg-brand-400">
-              OK
-            </button>
-          </form>
-          <div className="mt-5 flex gap-2">
-            {[Facebook, Instagram, MessageCircle].map((I, i) => (
-              <a key={i} href="#" className="grid size-10 place-items-center rounded-xl bg-white/5 hover:bg-white/10" aria-label="Réseau social">
-                <I className="size-[18px]" />
-              </a>
-            ))}
-          </div>
+          <NewsletterForm />
+          {SOCIAL.length > 0 && (
+            <div className="mt-5 flex gap-2">
+              {SOCIAL.map((s) => (
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="grid size-10 place-items-center rounded-xl bg-white/5 hover:bg-white/10" aria-label={s.label}>
+                  <s.icon className="size-[18px]" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -108,6 +113,13 @@ export function SiteFooter() {
               </span>
             ))}
           </div>
+          <nav className="flex flex-wrap gap-x-4 gap-y-1" aria-label="Informations légales">
+            {Object.entries(LEGAL_PAGES).map(([slug, p]) => (
+              <Link key={slug} href={`/legal/${slug}`} className="hover:text-white">
+                {p.title}
+              </Link>
+            ))}
+          </nav>
           <p>
             © 2026 {SITE.legal.company} · RCCM {SITE.legal.rccm} · Prototype de démonstration — données fictives
           </p>

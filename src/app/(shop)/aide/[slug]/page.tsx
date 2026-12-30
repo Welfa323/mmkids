@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HELP_PAGES } from "@/modules/content";
-import { DELIVERY_MODES, PICKUP_STORES, RELAY_POINTS, ZONES, ZONE_GROUP_LABEL, estimateDelivery, type ZoneGroup } from "@/modules/delivery";
+import { DELIVERY_MODES, PICKUP_STORES, RELAY_POINTS, ZONES, ZONE_GROUP_LABEL, type ZoneGroup } from "@/modules/delivery";
 import { PAYMENT_METHODS } from "@/modules/payment";
 import { SIZE_GUIDE, SHOE_GUIDE } from "@/modules/content";
 import { Breadcrumbs } from "@/shared/ui/misc";
@@ -98,7 +98,6 @@ export default async function HelpPage(props: PageProps<"/aide/[slug]">) {
               ))}
             </div>
           </div>
-          <p className="text-xs text-ink-400">Exemple d&apos;estimation pour Bouaké : {estimateDelivery(ZONES.find((z) => z.id === "bouake")!)}.</p>
         </div>
       )}
 

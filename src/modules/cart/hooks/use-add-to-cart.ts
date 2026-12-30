@@ -3,14 +3,14 @@
 import { useCallback } from "react";
 import { useCart } from "../store/cart.store";
 import { toast } from "@/shared/ui/toast";
-import type { Product } from "@/modules/catalog";
+import type { ProductCardData } from "@/modules/catalog";
 
 /** Sélection par défaut : première valeur disponible de chaque option */
-export function defaultSelection(product: Product): Record<string, string> {
+export function defaultSelection(product: ProductCardData): Record<string, string> {
   return Object.fromEntries(product.options.map((o) => [o.name, (o.values.find((v) => v.stock !== 0) ?? o.values[0]).label]));
 }
 
-export function needsChoice(product: Product) {
+export function needsChoice(product: ProductCardData) {
   return product.options.some((o) => o.name === "Taille" || o.name === "Pointure");
 }
 
@@ -18,7 +18,7 @@ export function useAddToCart() {
   const add = useCart((s) => s.add);
   const setDrawerOpen = useCart((s) => s.setDrawerOpen);
   return useCallback(
-    (product: Product, selection?: Record<string, string>, qty = 1, opts: { openDrawer?: boolean } = {}) => {
+    (product: ProductCardData, selection?: Record<string, string>, qty = 1, opts: { openDrawer?: boolean } = {}) => {
       const sel = selection ?? defaultSelection(product);
       add(product.id, sel, qty);
       const variant = Object.values(sel).join(" · ");

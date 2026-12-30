@@ -4,7 +4,7 @@
  */
 import { getProductById, priceForSelection, type Product } from "@/modules/catalog";
 import { quoteShipping, type DeliveryMode, type ShippingQuote } from "@/modules/delivery";
-import { evaluatePromoCode, evaluateVoucher, type PromoEvaluation } from "@/modules/promotions";
+import { evaluateAutoPromotions, evaluatePromoCode, evaluateVoucher, type AutoPromotion, type PromoContext, type PromoEvaluation } from "@/modules/promotions";
 import { pointsValue } from "@/modules/loyalty";
 import type { CartLine } from "../store/cart.store";
 
@@ -23,6 +23,9 @@ export interface CartSummary {
   subtotal: number;
   /** économies réalisées grâce aux prix barrés */
   savings: number;
+  /** promotions sans code, appliquées d'office */
+  autoPromotions: AutoPromotion[];
+  autoDiscount: number;
   promo?: PromoEvaluation;
   promoDiscount: number;
   voucher?: { ok: boolean; amount: number; message: string };
@@ -64,22 +67,30 @@ export function computeCart(
     zoneId: string;
     mode: DeliveryMode;
     relayId?: string;
+    customer?: PromoContext;
+    usedVouchers?: string[];
   },
 ): CartSummary {
   const priced = priceLines(lines).filter((l) => !l.unavailable);
   const subtotal = priced.reduce((s, l) => s + l.lineTotal, 0);
   const savings = priced.reduce((s, l) => s + (l.compareAtUnit ? (l.compareAtUnit - l.unitPrice) * l.qty : 0), 0);
 
+  const promoLines = priced.map((l) => ({ productId: l.productId, category: l.product.category, subcategory: l.product.subcategory, brand: l.product.brand, unitPrice: l.unitPrice, qty: l.qty }));
+  const auto = evaluateAutoPromotions(promoLines);
+  const autoDiscount = auto.perLine.reduce((s, d) => s + d, 0);
+
+  // Le code promo s'applique sur les prix déjà remisés par les promotions automatiques
   const promo = opts.promoCode
     ? evaluatePromoCode(
         opts.promoCode,
-        priced.map((l) => ({ productId: l.productId, category: l.product.category, subcategory: l.product.subcategory, brand: l.product.brand, unitPrice: l.unitPrice, qty: l.qty })),
+        promoLines.map((l, i) => ({ ...l, autoDiscount: auto.perLine[i] })),
+        opts.customer,
       )
     : undefined;
   const promoDiscount = promo?.ok ? promo.discount : 0;
 
-  const voucher = opts.voucherCode ? evaluateVoucher(opts.voucherCode) : undefined;
-  const afterPromo = Math.max(0, subtotal - promoDiscount);
+  const voucher = opts.voucherCode ? evaluateVoucher(opts.voucherCode, opts.usedVouchers) : undefined;
+  const afterPromo = Math.max(0, subtotal - autoDiscount - promoDiscount);
   const voucherDiscount = voucher?.ok ? Math.min(voucher.amount, afterPromo) : 0;
 
   // Les points couvrent au maximum 30 % du montant restant
@@ -104,6 +115,8 @@ export function computeCart(
     itemCount: lines.reduce((s, l) => s + l.qty, 0),
     subtotal,
     savings,
+    autoPromotions: auto.applied,
+    autoDiscount,
     promo,
     promoDiscount,
     voucher,

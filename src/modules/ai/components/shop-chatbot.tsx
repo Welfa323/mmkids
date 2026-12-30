@@ -16,7 +16,7 @@ interface Msg extends Partial<AssistantReply> {
 
 function RichText({ text }: { text: string }) {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
-  return <>{parts.map((p, i) => (p.startsWith("**") ? <b key={i}>{p.slice(2, -2)}</b> : <span key={i}>{p}</span>))}</>;
+  return <>{parts.map((p, i) => (p.startsWith("**") ? <b key={i}>{p.slice(2, -2)}</b> : <span key={i} className="whitespace-pre-line">{p}</span>))}</>;
 }
 
 export function ShopChatbot() {

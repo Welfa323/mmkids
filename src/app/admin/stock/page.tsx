@@ -46,7 +46,7 @@ export default function StockPage() {
         actions={
           <>
             <ExportButton rows={rows.map((r) => ({ sku: r.product.sku, produit: r.product.name, disponible: r.available, reserve: r.reserved, vendu30j: r.sold30, entrant: r.incoming, minimum: r.minimum }))} filename="stock" />
-            <Button onClick={() => setNewMove(true)}>
+            <Button data-perm="creer" onClick={() => setNewMove(true)}>
               <PackagePlus className="size-4" /> Mouvement de stock
             </Button>
           </>
@@ -166,7 +166,7 @@ export default function StockPage() {
                   {r.status === "rupture" ? "Rupture" : `Plus que ${r.available} unité(s)`} · minimum {r.minimum} {r.incoming ? `· ${r.incoming} en commande` : ""}
                 </p>
               </div>
-              <Button size="sm" variant="outline" onClick={() => toast.success("Bon de commande fournisseur créé", { description: `${Math.max(r.minimum * 4, 10)} × ${r.product.name}` })}>
+              <Button data-perm="creer" size="sm" variant="outline" onClick={() => toast.success("Bon de commande fournisseur créé", { description: `${Math.max(r.minimum * 4, 10)} × ${r.product.name}` })}>
                 Réapprovisionner
               </Button>
             </div>
@@ -222,7 +222,7 @@ export default function StockPage() {
           <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-brand-50 p-4 text-sm text-brand-900">
             <ClipboardCheck className="size-5" />
             <span className="flex-1">Saisissez les quantités comptées : les écarts sont calculés automatiquement puis enregistrés comme ajustements.</span>
-            <Button
+            <Button data-perm="modifier"
               size="sm"
               onClick={() => {
                 const n = Object.keys(counts).length;
@@ -350,7 +350,7 @@ export default function StockPage() {
             <label className="label">Motif</label>
             <input className="input" value={mv.reason} onChange={(e) => setMv({ ...mv, reason: e.target.value })} placeholder="Ex. réception fournisseur BL-F2026-120" />
           </div>
-          <Button className="w-full">Enregistrer</Button>
+          <Button data-perm="creer" className="w-full">Enregistrer</Button>
         </form>
       </Modal>
     </div>

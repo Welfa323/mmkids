@@ -5,7 +5,7 @@ export type SearchParamsRecord = Record<string, string | string[] | undefined>;
 const list = (v: string | string[] | undefined) => (typeof v === "string" && v ? v.split(",") : undefined);
 const num = (v: string | string[] | undefined) => (typeof v === "string" && v !== "" && !Number.isNaN(Number(v)) ? Number(v) : undefined);
 
-/** URL -> filtres (URLs propres et partageables : ?marque=mmkids,petit-baobab&prix-max=15000&tri=prix-asc) */
+/** URL -> filtres (URLs propres et partageables : ?marque=milaya-kids,petit-baobab&prix-max=15000&tri=prix-asc) */
 export function parseFilters(sp: SearchParamsRecord): ProductFilters & { page: number } {
   return {
     subcategory: typeof sp.sous === "string" ? sp.sous : undefined,

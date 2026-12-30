@@ -5,7 +5,8 @@ import { useState } from "react";
 import type { CartSummary } from "../services/cart-pricing";
 import { useCart } from "../store/cart.store";
 import { useAuth } from "@/modules/customer/store/auth.store";
-import { pointsValue } from "@/modules/loyalty";
+import { useLoyaltyPoints } from "@/modules/customer/hooks/use-loyalty-points";
+import { pointsEarned, pointsValue, tierForSpent } from "@/modules/loyalty";
 import { Switch } from "@/shared/ui/misc";
 import { formatNumber, formatPrice } from "@/shared/lib/format";
 import { cn } from "@/shared/lib/utils";
@@ -45,6 +46,7 @@ function CodeInput({ placeholder, applied, onApply, onRemove, message, ok, icon:
 export function CartSummaryPanel({ summary, cta, compact }: { summary: CartSummary; cta?: React.ReactNode; compact?: boolean }) {
   const { promoCode, voucherCode, usePoints, setPromoCode, setVoucherCode, setUsePoints } = useCart();
   const user = useAuth((s) => s.user);
+  const points = useLoyaltyPoints();
   const [showVoucher, setShowVoucher] = useState(Boolean(voucherCode));
 
   return (
@@ -67,7 +69,7 @@ export function CartSummaryPanel({ summary, cta, compact }: { summary: CartSumma
               <div className="min-w-0 flex-1 text-sm">
                 <p className="font-semibold text-ink-800">Utiliser mes points</p>
                 <p className="text-xs text-ink-500">
-                  {formatNumber(user.points)} pts = {formatPrice(pointsValue(user.points))} (max. 30 % du panier)
+                  {formatNumber(points)} pts = {formatPrice(pointsValue(points))} (max. 30 % du panier)
                 </p>
               </div>
               <Switch checked={usePoints} onChange={setUsePoints} label="Utiliser mes points fidélité" />
@@ -94,6 +96,12 @@ export function CartSummaryPanel({ summary, cta, compact }: { summary: CartSumma
             <dd className="font-semibold">inclus (−{formatPrice(summary.savings)})</dd>
           </div>
         )}
+        {summary.autoPromotions.map((p) => (
+          <div key={p.id} className="flex justify-between gap-3 text-brand-700">
+            <dt>{p.name}</dt>
+            <dd className="shrink-0 font-semibold">−{formatPrice(p.discount)}</dd>
+          </div>
+        ))}
         {summary.promoDiscount > 0 && (
           <div className="flex justify-between text-brand-700">
             <dt>Code {promoCode}</dt>
@@ -121,7 +129,7 @@ export function CartSummaryPanel({ summary, cta, compact }: { summary: CartSumma
         <span className="font-bold">Total TTC</span>
         <span className="text-2xl font-extrabold tracking-tight">{formatPrice(summary.total)}</span>
       </div>
-      {user && summary.total > 0 && <p className="-mt-2 text-right text-xs text-gold-600">+{formatNumber(Math.floor((summary.total / 1000) * 1.5))} points fidélité avec cette commande</p>}
+      {user && summary.total > 0 && <p className="-mt-2 text-right text-xs text-gold-600">+{formatNumber(pointsEarned(summary.total, tierForSpent(user.totalSpent)))} points fidélité, crédités à la livraison</p>}
       {cta}
       <p className="flex items-center justify-center gap-1.5 text-xs text-ink-400">
         <Lock className="size-3.5" /> Paiement 100 % sécurisé · Mobile Money · Carte · À la livraison

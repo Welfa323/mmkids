@@ -1,4 +1,4 @@
-# MMKids (MelaineMarketKids) — prototype e-commerce mode enfant (frontend)
+# Milaya Kids — prototype e-commerce mode enfant (frontend)
 
 Prototype fonctionnel **frontend uniquement**, avec **données fictives**, d'une boutique en ligne ivoirienne
 **spécialisée dans les vêtements pour enfants** (de la naissance à 14 ans) :
@@ -30,12 +30,12 @@ Node.js ≥ 20.9 requis.
 | `/c/fille` | Filtres avancés (prix, marque, couleur, **taille par âge**, note, stock, promo), tri, sous-catégories, URL partageables |
 | `/p/robe-en-wax-fille` | Galerie + zoom + vidéo, tailles 2–14 ans × couleurs, fiche (âge, matière, entretien), livraison par commune, avis de parents, associés/similaires |
 | `/aide/tailles` | Guide des tailles (âge ↔ stature) et des pointures (17 → 35), lié depuis chaque fiche produit |
-| `/panier` | Codes `AKWABA5000`, `BIENVENUE10`, `CHAUSSURES20`, `LIVRAISON0`, `ANNIV15`, bons `BON-10000` / `BON-25000`, points fidélité, livraison gratuite dès 30 000 FCFA |
+| `/panier` | Promotions automatiques (« 2 achetés = 1 offert » sur les pyjamas, −15 % dès 3 articles identiques, offre wax), codes `AKWABA5000`, `BIENVENUE10`, `CHAUSSURES20`, `LIVRAISON0`, `ANNIV15`, bons `BON-10000` / `BON-25000`, points fidélité, livraison gratuite dès 30 000 FCFA. `BIENVENUE10` est réservé à une première commande (refusé au compte démo Jean, accepté en invité ou après inscription) ; un bon ne sert qu'une fois |
 | `/commande` | 5 modes de livraison, 9 moyens de paiement (3× sans frais dès 30 000 FCFA). **Un numéro / une carte finissant par `00` simule un échec de paiement** |
 | `/connexion` | Compte démo pré-rempli : **Jean Kouassi**, papa de Kevin (8 ans) et Emma (3 ans) — niveau Or, 1 250 points, 17 commandes |
 | `/compte` | Suivi, facture, annulation, échange/retour, remboursement, rachat, fidélité, adresses, profil, 2FA, appareils |
 | Bulle « Besoin d'aide ? » | Assistante Awa : « une robe pour 4 ans à moins de 15 000 », « des chaussures pointure 28 », « tenue de cérémonie garçon », « guide des tailles », « MK-261026-8017 » |
-| `/admin` | Back-office (connectée en tant que **Melaine**, Super Admin). Le **sélecteur de boutique** (haut gauche) filtre toutes les stats ; le **menu utilisateur** permet de changer de rôle pour tester les permissions |
+| `/admin` | Back-office (connectée en tant que **Melaine**, Super Admin). Le **sélecteur de boutique** (haut gauche) filtre toutes les stats ; le **menu utilisateur** permet de changer de rôle pour tester les permissions : les actions interdites au rôle sont grisées et bloquées |
 
 Les commandes passées sur la boutique apparaissent dans l'espace client **et** dans le back-office (surlignées « Passée en démo »).
 Le panier en cours du navigateur apparaît en temps réel dans **Paniers abandonnés**.
@@ -102,6 +102,12 @@ Règles :
 - Police Plus Jakarta Sans, cartes arrondies, ombres douces, animations courtes
 - Mobile : barre d'onglets, recherche plein écran, filtres en bottom-sheet, barre d'achat collante, swipe sur les carrousels
 - Graphiques : palette validée daltonisme (vert / bleu / orange), légende dès 2 séries, info-bulles au survol
+
+## Avant une mise en ligne
+
+- `src/modules/content/legal.ts` : compléter les mentions « [à compléter] » et faire valider les textes (CGV, mentions légales, confidentialité) par un juriste.
+- `src/shared/lib/site.ts` : remplacer téléphone, RCCM, NCC et renseigner `social` (les icônes n'apparaissent qu'une fois l'adresse saisie).
+- `src/modules/promotions/data/promotions.ts` : les dates de validité sont comparées à la **date réelle**.
 
 ## Limites du prototype
 

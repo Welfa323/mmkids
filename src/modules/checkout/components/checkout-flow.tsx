@@ -14,17 +14,27 @@ import { DELIVERY_MODES, PICKUP_STORES, RELAY_POINTS, TIME_SLOTS, ZONE_BY_ID, ty
 import { ZoneSelect } from "@/modules/delivery/components/zone-select";
 import { PAYMENT_METHODS, processPayment, providerFor, type PaymentMethodId, type PaymentResult } from "@/modules/payment";
 import { usePlacedOrders } from "@/modules/orders/store/placed-orders.store";
-import type { Order } from "@/modules/orders";
+import { getOrder, type Order } from "@/modules/orders";
 import { useHydrated } from "@/shared/hooks/use-hydrated";
 import { Button } from "@/shared/ui/button";
 import { Modal } from "@/shared/ui/sheet";
 import { EmptyState } from "@/shared/ui/misc";
-import { DEMO_NOW, DAY_MS } from "@/shared/lib/clock";
+import { daysFromNow, todayIso } from "@/shared/lib/clock";
 import { formatDate, formatPrice } from "@/shared/lib/format";
 import { cn } from "@/shared/lib/utils";
 
 const MODE_ICONS: Record<DeliveryMode, typeof Truck> = { standard: Truck, express: Zap, programmee: CalendarDays, relais: MapPin, retrait: Store };
 const STEPS = ["Livraison", "Paiement", "Confirmation"];
+
+/** MK-AAMMJJ-XXXX, à la date du jour et jamais déjà attribué */
+function newOrderNumber(): string {
+  const day = todayIso().slice(2).replace(/-/g, "");
+  const taken = (n: string) => Boolean(getOrder(n)) || usePlacedOrders.getState().orders.some((o) => o.number === n);
+  let n: string;
+  do n = `MK-${day}-${1000 + Math.floor(Math.random() * 9000)}`;
+  while (taken(n));
+  return n;
+}
 
 function StepHeader({ step }: { step: number }) {
   return (
@@ -83,8 +93,12 @@ export function CheckoutFlow() {
   useEffect(() => {
     if (user) {
       const def = user.addresses.find((a) => a.isDefault) ?? user.addresses[0];
-      setAddressId(def.id);
-      cart.setZone(def.zoneId);
+      if (def) {
+        setAddressId(def.id);
+        cart.setZone(def.zoneId);
+      } else {
+        setGuest((g) => ({ ...g, fullName: `${user.firstName} ${user.lastName}`, phone: user.phone, email: user.email }));
+      }
       setAccount(user.phone.replace("+225 ", ""));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -107,13 +121,14 @@ export function CheckoutFlow() {
   const selectedAddress: Address | undefined = user?.addresses.find((a) => a.id === addressId);
   const zone = ZONE_BY_ID[cart.zoneId];
   const methodInfo = PAYMENT_METHODS.find((m) => m.id === method)!;
-  const guestValid = user || (guest.fullName && guest.phone.length >= 8 && guest.details);
+  const hasAddresses = Boolean(user?.addresses.length);
+  const guestValid = hasAddresses || (guest.fullName && guest.phone.length >= 8 && guest.details);
   const paymentValid = methodInfo.needsAccount === "phone" ? account.replace(/\D/g, "").length >= 8 : methodInfo.needsAccount === "card" ? card.number.replace(/\D/g, "").length >= 12 && card.exp && card.cvc.length >= 3 : true;
   const installmentsBlocked = method === "plusieurs_fois" && summary.total < 30000;
 
   const pay = async () => {
     setProcessing("pending");
-    const orderNumber = `MK-${DEMO_NOW.toISOString().slice(2, 10).replace(/-/g, "")}-${String(9000 + Math.floor(Math.random() * 999)).padStart(4, "0")}`;
+    const orderNumber = newOrderNumber();
     const res = await processPayment({
       orderNumber,
       amount: summary.total,
@@ -137,8 +152,10 @@ export function CheckoutFlow() {
       email: user?.email ?? guest.email,
       items: summary.lines.filter((l) => !l.unavailable).map((l) => ({ productId: l.productId, name: l.product.name, image: l.product.images[0], variant: Object.values(l.selection).join(" · ") || undefined, qty: l.qty, unitPrice: l.unitPrice, unitCost: l.product.costPrice, category: l.product.category })),
       subtotal: summary.subtotal,
-      discount: summary.promoDiscount + summary.voucherDiscount + summary.pointsDiscount,
-      promoCode: cart.promoCode,
+      discount: summary.autoDiscount + summary.promoDiscount + summary.voucherDiscount + summary.pointsDiscount,
+      promoCode: summary.promo?.ok ? cart.promoCode?.toUpperCase() : undefined,
+      voucherCode: summary.voucherDiscount > 0 ? cart.voucherCode?.toUpperCase() : undefined,
+      pointsUsed: summary.pointsUsed || undefined,
       shippingFee: summary.shipping.fee,
       total: summary.total,
       paymentMethod: method,
@@ -174,7 +191,7 @@ export function CheckoutFlow() {
               <h2 className="mb-4 flex items-center gap-2 text-lg font-extrabold">
                 <Home className="size-5 text-brand-600" /> Adresse de livraison
               </h2>
-              {user ? (
+              {user && hasAddresses ? (
                 <div className="grid gap-3 sm:grid-cols-2">
                   {user.addresses.map((a) => (
                     <RadioCard
@@ -203,13 +220,13 @@ export function CheckoutFlow() {
                 </div>
               ) : (
                 <div className="space-y-3">
-                  <p className="rounded-xl bg-brand-50 px-3 py-2.5 text-sm text-brand-900">
+                  {!user && <p className="rounded-xl bg-brand-50 px-3 py-2.5 text-sm text-brand-900">
                     Déjà client ?{" "}
                     <Link href="/connexion?retour=/commande" className="font-semibold underline">
                       Connectez-vous
                     </Link>{" "}
                     pour retrouver vos adresses et vos points. Sinon, commandez en invité :
-                  </p>
+                  </p>}
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
                       <label className="label">Nom complet *</label>
@@ -266,7 +283,7 @@ export function CheckoutFlow() {
                         <span className="mt-3 block space-y-2" onClick={(e) => e.stopPropagation()}>
                           <span className="no-scrollbar flex gap-2 overflow-x-auto">
                             {[1, 2, 3, 4, 5, 6].map((d) => {
-                              const date = new Date(DEMO_NOW.getTime() + d * DAY_MS);
+                              const date = daysFromNow(d);
                               return (
                                 <span key={d} role="button" onClick={() => setSlot({ ...slot, day: d })} className={cn("shrink-0 cursor-pointer rounded-xl border px-3 py-2 text-center text-xs", slot.day === d ? "border-brand-600 bg-brand-600 text-white" : "border-ink-200 bg-white")}>
                                   {formatDate(date, { weekday: true }).split(" ").slice(0, 3).join(" ")}
@@ -423,7 +440,7 @@ export function CheckoutFlow() {
                         ? (RELAY_POINTS.find((r) => r.id === cart.relayId) ?? RELAY_POINTS[0]).name
                         : `${selectedAddress?.details ?? guest.details}, ${zone.name}`}
                   </p>
-                  <p className="text-sm text-brand-700">{cart.mode === "programmee" ? `${formatDate(new Date(DEMO_NOW.getTime() + slot.day * DAY_MS), { weekday: true })} · ${slot.time}` : summary.shipping.eta}</p>
+                  <p className="text-sm text-brand-700">{cart.mode === "programmee" ? `${formatDate(daysFromNow(slot.day), { weekday: true })} · ${slot.time}` : summary.shipping.eta}</p>
                 </div>
                 <button onClick={() => setStep(0)} className="text-sm font-semibold text-brand-700">
                   Modifier
@@ -456,7 +473,15 @@ export function CheckoutFlow() {
               </ul>
             </section>
             <p className="text-xs text-ink-500">
-              En validant, vous acceptez nos conditions générales de vente. Vos données sont protégées conformément à la loi ivoirienne n° 2013-450 relative à la protection des données personnelles.
+              En validant, vous acceptez nos{" "}
+              <Link href="/legal/cgv" target="_blank" className="link">
+                conditions générales de vente
+              </Link>
+              . Vos données sont traitées selon notre{" "}
+              <Link href="/legal/confidentialite" target="_blank" className="link">
+                politique de confidentialité
+              </Link>
+              , conformément à la loi ivoirienne n° 2013-450 relative à la protection des données personnelles.
             </p>
             <div className="flex gap-3">
               <Button variant="outline" size="lg" onClick={() => setStep(1)}>

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { CATEGORIES, COLLECTIONS, getAllProducts, getBrands } from "@/modules/catalog";
-import { POSTS, HELP_PAGES } from "@/modules/content";
+import { POSTS, HELP_PAGES, LEGAL_PAGES } from "@/modules/content";
 import { SITE } from "@/shared/lib/site";
 import { DEMO_NOW } from "@/shared/lib/clock";
 
@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...getBrands().map((b) => ({ url: u(`/marque/${b.slug}`), changeFrequency: "weekly" as const, priority: 0.5 })),
     ...getAllProducts().map((p) => ({ url: u(`/p/${p.slug}`), lastModified: new Date(p.createdAt), changeFrequency: "weekly" as const, priority: 0.9, images: [u(p.images[0])] })),
     ...POSTS.map((p) => ({ url: u(`/blog/${p.slug}`), lastModified: new Date(p.date), changeFrequency: "monthly" as const, priority: 0.5 })),
+    ...Object.keys(LEGAL_PAGES).map((k) => ({ url: u(`/legal/${k}`), changeFrequency: "yearly" as const, priority: 0.2 })),
     ...Object.keys(HELP_PAGES).map((k) => ({ url: u(`/aide/${k}`), changeFrequency: "monthly" as const, priority: 0.3 })),
   ];
 }

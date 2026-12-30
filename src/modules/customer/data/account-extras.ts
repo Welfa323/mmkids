@@ -9,7 +9,7 @@ export interface CustomerNotification {
 }
 
 export const CUSTOMER_NOTIFICATIONS: CustomerNotification[] = [
-  { id: "n1", kind: "livraison", title: "Votre colis est en route 🚚", body: "Le livreur MMKids Express arrive à Cocody entre 15 h et 17 h. Commande MK-261026-8017.", at: "2026-10-26T13:05:00Z", read: false, href: "/compte/commandes/o8017" },
+  { id: "n1", kind: "livraison", title: "Votre colis est en route 🚚", body: "Le livreur Milaya Kids Express arrive à Cocody entre 15 h et 17 h. Commande MK-261026-8017.", at: "2026-10-26T13:05:00Z", read: false, href: "/compte/commandes/o8017" },
   { id: "n2", kind: "commande", title: "Commande expédiée", body: "MK-261023-8016 a été remise à Kolis CI. Suivi : TRK…", at: "2026-10-24T09:12:00Z", read: false, href: "/compte/commandes/o8016" },
   { id: "n3", kind: "promo", title: "−20 % sur les chaussures enfant 👟", body: "Votre catégorie préférée est en promo avec le code CHAUSSURES20 jusqu'au 15 novembre.", at: "2026-10-20T08:00:00Z", read: true, href: "/recherche?q=chaussures" },
   { id: "n4", kind: "paiement", title: "Paiement confirmé", body: "Nous avons bien reçu 21 400 FCFA via Orange Money.", at: "2026-10-23T10:31:00Z", read: true },

@@ -52,7 +52,7 @@ export default function AbandonedCartsPage() {
   const pending = all.filter((c) => c.status === "a_relancer");
   const recovered = all.filter((c) => c.status === "recupere");
   const totalValue = all.filter((c) => c.status !== "recupere").reduce((s, c) => s + c.total, 0);
-  const message = (c: AbandonedCart) => `Bonjour ${c.customerName.split(" ")[0]} 👋 Vous avez oublié ${c.items.length} article(s) dans votre panier (${formatPrice(c.total)}). Finalisez votre commande ici : mmkids.ci/panier — et profitez de −5 % avec le code RETOUR5 🎁`;
+  const message = (c: AbandonedCart) => `Bonjour ${c.customerName.split(" ")[0]} 👋 Vous avez oublié ${c.items.length} article(s) dans votre panier (${formatPrice(c.total)}). Finalisez votre commande ici : milayakids.ci/panier — et profitez de −5 % avec le code RETOUR5 🎁`;
 
   const send = () => {
     if (!target) return;
@@ -63,7 +63,7 @@ export default function AbandonedCartsPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Paniers abandonnés" description="Sachez qui n'a pas terminé son achat et relancez automatiquement." actions={<Button onClick={() => (setCarts(carts.map((c) => (c.status === "a_relancer" ? { ...c, status: "relance", reminders: [{ channel: "whatsapp", at: DEMO_NOW.toISOString() }] } : c))), toast.success(`${pending.length} relances WhatsApp envoyées`))}><Send className="size-4" /> Relancer tous ({pending.length})</Button>} />
+      <PageHeader title="Paniers abandonnés" description="Sachez qui n'a pas terminé son achat et relancez automatiquement." actions={<Button data-perm="modifier" onClick={() => (setCarts(carts.map((c) => (c.status === "a_relancer" ? { ...c, status: "relance", reminders: [{ channel: "whatsapp", at: DEMO_NOW.toISOString() }] } : c))), toast.success(`${pending.length} relances WhatsApp envoyées`))}><Send className="size-4" /> Relancer tous ({pending.length})</Button>} />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <KpiCard label="Valeur à récupérer" value={formatPrice(totalValue)} tone="accent" />
@@ -111,7 +111,7 @@ export default function AbandonedCartsPage() {
                   )}
                 </div>
                 {c.status !== "recupere" && c.status !== "perdu" && (
-                  <Button size="sm" variant={c.status === "a_relancer" ? "primary" : "outline"} onClick={() => setTarget(c)}>
+                  <Button data-perm="modifier" size="sm" variant={c.status === "a_relancer" ? "primary" : "outline"} onClick={() => setTarget(c)}>
                     <Send className="size-3.5" /> Relancer
                   </Button>
                 )}
@@ -133,7 +133,7 @@ export default function AbandonedCartsPage() {
                       </span>
                       Après {r.delay} · {CHANNEL_LABEL[r.channel]}
                     </span>
-                    <Switch checked={r.enabled} onChange={(v) => setRules(rules.map((x, j) => (j === i ? { ...x, enabled: v } : x)))} label="Activer" />
+                    <Switch perm="modifier" checked={r.enabled} onChange={(v) => setRules(rules.map((x, j) => (j === i ? { ...x, enabled: v } : x)))} label="Activer" />
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-ink-500">{r.message}</p>
                 </li>
@@ -163,7 +163,7 @@ export default function AbandonedCartsPage() {
               <p className="mb-1 text-xs font-semibold text-ink-500">Aperçu</p>
               <p className="whitespace-pre-wrap text-ink-800">{message(target)}</p>
             </div>
-            <Button className="w-full" onClick={send}>
+            <Button data-perm="modifier" className="w-full" onClick={send}>
               <Send className="size-4" /> Envoyer
             </Button>
           </div>

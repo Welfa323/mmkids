@@ -80,7 +80,7 @@ export default function ProductEditor() {
               <Eye className="size-4" /> Voir en ligne
             </Link>
           )}
-          <Button>Enregistrer</Button>
+          <Button data-perm={id === "nouveau" ? "creer" : "modifier"}>Enregistrer</Button>
         </div>
       </div>
 
@@ -205,7 +205,7 @@ export default function ProductEditor() {
               <div>
                 <label className="label">URL</label>
                 <div className="flex">
-                  <span className="flex h-11 items-center rounded-l-xl border border-r-0 border-ink-200 bg-ink-50 px-3 text-xs text-ink-500">mmkids.ci/p/</span>
+                  <span className="flex h-11 items-center rounded-l-xl border border-r-0 border-ink-200 bg-ink-50 px-3 text-xs text-ink-500">milayakids.ci/p/</span>
                   <input className="input rounded-l-none font-mono text-xs" value={slug} onChange={(e) => setSlug(slugify(e.target.value))} />
                 </div>
               </div>
@@ -229,7 +229,7 @@ export default function ProductEditor() {
                 <textarea className="input h-20 py-2.5" value={seoDesc} onChange={(e) => setSeoDesc(e.target.value)} />
               </div>
               <div className="rounded-xl border border-ink-100 p-4">
-                <p className="text-xs text-ink-500">mmkids.ci › p › {slug || "…"}</p>
+                <p className="text-xs text-ink-500">milayakids.ci › p › {slug || "…"}</p>
                 <p className="mt-0.5 line-clamp-1 text-lg text-[#1a0dab]">{seoTitle || "Titre de la page"}</p>
                 <p className="line-clamp-2 text-sm text-ink-600">{seoDesc || "Description affichée dans les résultats de recherche."}</p>
               </div>

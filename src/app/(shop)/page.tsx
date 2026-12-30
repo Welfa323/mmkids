@@ -11,6 +11,8 @@ import {
   getPopular,
   getProductBySlug,
   getPromotions,
+  toCardData,
+  toCards,
 } from "@/modules/catalog";
 import { CategoryIcon } from "@/modules/catalog/components/category-icon";
 import { ProductCard } from "@/modules/catalog/components/product-card";
@@ -19,6 +21,7 @@ import { HeroCarousel, type HeroSlide } from "@/modules/storefront/components/he
 import { RecentlyViewed } from "@/modules/storefront/components/recently-viewed";
 import { Countdown } from "@/shared/ui/countdown";
 import { SectionHeader } from "@/shared/ui/misc";
+import { findPromotionByCode, isActive } from "@/modules/promotions";
 import { SITE } from "@/shared/lib/site";
 import { formatDate, formatPrice } from "@/shared/lib/format";
 import { cn } from "@/shared/lib/utils";
@@ -37,7 +40,15 @@ const CATEGORY_COVERS: Record<string, string> = {
 
 const img = (slug: string, i = 0) => getProductBySlug(slug)?.images[i] ?? "";
 
-const SLIDES: HeroSlide[] = [
+/** Régénère la page chaque heure : une offre expirée disparaît sans redéploiement */
+export const revalidate = 3600;
+
+const activePromo = (code: string) => {
+  const p = findPromotionByCode(code);
+  return p && isActive(p).ok ? p : undefined;
+};
+
+const SLIDES: (HeroSlide & { promoCode?: string })[] = [
   {
     id: "collection",
     eyebrow: "Nouvelle collection",
@@ -60,9 +71,10 @@ const SLIDES: HeroSlide[] = [
   },
   {
     id: "chaussures",
+    promoCode: "CHAUSSURES20",
     eyebrow: "Code CHAUSSURES20",
     title: "−20 % sur toutes les chaussures",
-    subtitle: "Jusqu'au 15 novembre : baskets lumineuses, sandales, ballerines et premiers pas.",
+    subtitle: "Baskets lumineuses, sandales, ballerines et premiers pas.",
     cta: "Voir les chaussures",
     href: "/c/chaussures",
     bg: "from-ink-800 via-ink-900 to-ink-950",
@@ -85,6 +97,12 @@ export default function HomePage() {
   const flash = getFlashSales();
   const brands = getBrands().filter((b) => b.productCount >= 2).slice(0, 14);
   const comingSoon = getComingSoon();
+  const slides = SLIDES.flatMap(({ promoCode, ...slide }) => {
+    if (!promoCode) return [slide];
+    const promo = activePromo(promoCode);
+    return promo ? [{ ...slide, subtitle: `Jusqu'au ${formatDate(promo.endsAt, { long: true })} : ${slide.subtitle[0].toLowerCase()}${slide.subtitle.slice(1)}` }] : [];
+  });
+  const akwaba = activePromo("AKWABA5000");
 
   const jsonLd = [
     {
@@ -130,7 +148,7 @@ export default function HomePage() {
             </Link>
           ))}
         </aside>
-        <HeroCarousel slides={SLIDES} />
+        <HeroCarousel slides={slides} />
         <div className="hidden flex-col gap-4 lg:flex">
           <Link href="/collection/made-in-ci" className="group relative flex flex-1 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-gold-100 to-gold-50 p-5">
             <div>
@@ -176,7 +194,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="p-3 sm:p-4">
-            <ProductRail products={flash} variant="flash" />
+            <ProductRail products={toCards(flash)} variant="flash" />
           </div>
         </div>
       </section>
@@ -207,10 +225,10 @@ export default function HomePage() {
               <Sparkles className="size-5 text-brand-600" /> Nouveautés
             </span>
           }
-          subtitle="Fraîchement arrivés chez MMKids"
+          subtitle="Fraîchement arrivés chez Milaya Kids"
           href="/collection/nouveautes"
         />
-        <ProductRail products={getNewArrivals(14)} />
+        <ProductRail products={toCards(getNewArrivals(14))} />
       </section>
 
       {/* Bannières */}
@@ -230,10 +248,12 @@ export default function HomePage() {
             <p className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-brand-700">
               <BadgePercent className="size-4" /> Bons plans
             </p>
-            <p className="mt-1 text-xl font-extrabold text-ink-900 sm:text-2xl">−5 000 FCFA dès 30 000 FCFA</p>
-            <p className="mt-1 text-sm text-ink-600">
-              avec le code <b className="rounded bg-white px-1.5 py-0.5 font-mono text-brand-800">AKWABA5000</b>
-            </p>
+            <p className="mt-1 text-xl font-extrabold text-ink-900 sm:text-2xl">{akwaba ? akwaba.description.replace(" d'achat", "") : "Notre sélection à prix doux"}</p>
+            {akwaba && (
+              <p className="mt-1 text-sm text-ink-600">
+                avec le code <b className="rounded bg-white px-1.5 py-0.5 font-mono text-brand-800">{akwaba.code}</b>
+              </p>
+            )}
           </div>
           <Image src={img("robe-tutu-a-paillettes")} alt="" width={180} height={180} className="absolute -right-2 bottom-0 object-contain transition duration-500 group-hover:scale-105" />
         </Link>
@@ -244,7 +264,7 @@ export default function HomePage() {
         <SectionHeader title="Produits populaires" subtitle="Ce que les parents regardent en ce moment" href="/collection/populaires" />
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
           {getPopular(10).map((p) => (
-            <ProductCard key={p.id} product={p} />
+            <ProductCard key={p.id} product={toCardData(p)} />
           ))}
         </div>
       </section>
@@ -252,13 +272,13 @@ export default function HomePage() {
       {/* Meilleures ventes */}
       <section className="container-page mt-10">
         <SectionHeader title="Meilleures ventes" subtitle="Le top des ventes cette semaine" href="/collection/meilleures-ventes" />
-        <ProductRail products={getBestSellers(14)} />
+        <ProductRail products={toCards(getBestSellers(14))} />
       </section>
 
       {/* Promotions */}
       <section className="container-page mt-10">
         <SectionHeader title="Les plus fortes remises" subtitle="Jusqu'à −45 % sur une sélection" href="/collection/promotions" />
-        <ProductRail products={getPromotions(14)} />
+        <ProductRail products={toCards(getPromotions(14))} />
       </section>
 
       {/* Bientôt disponibles */}

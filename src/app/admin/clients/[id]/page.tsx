@@ -52,7 +52,7 @@ export default function CustomerFile() {
           <a href={`mailto:${c.email}`} className="chip">
             <Mail className="size-4" /> Email
           </a>
-          <Button size="sm" onClick={() => toast.success("Coupon personnel envoyé", { description: `−10 % envoyé à ${c.name} par WhatsApp` })}>
+          <Button data-perm="modifier" size="sm" onClick={() => toast.success("Coupon personnel envoyé", { description: `−10 % envoyé à ${c.name} par WhatsApp` })}>
             <Gift className="size-4" /> Offrir un coupon
           </Button>
         </div>
@@ -111,7 +111,7 @@ export default function CustomerFile() {
           </Panel>
           <Panel title={<span className="flex items-center gap-2"><StickyNote className="size-4" /> Notes internes</span>}>
             <textarea value={note} onChange={(e) => setNote(e.target.value)} className="input h-24 py-2.5" placeholder="Préférences, remarques…" />
-            <Button size="sm" className="mt-2" onClick={() => toast.success("Note enregistrée")}>
+            <Button data-perm="modifier" size="sm" className="mt-2" onClick={() => toast.success("Note enregistrée")}>
               Enregistrer
             </Button>
           </Panel>

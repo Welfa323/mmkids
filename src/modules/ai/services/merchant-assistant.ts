@@ -169,15 +169,15 @@ export function generateDescription(p: Product, tone: "pro" | "chaleureux" | "co
 export function generateSeoTitle(p: Product) {
   const sub = subcategoryName(p.category, p.subcategory);
   return [
-    `${p.name} pas cher à Abidjan | ${formatPrice(p.price)} | MMKids`,
+    `${p.name} pas cher à Abidjan | ${formatPrice(p.price)} | Milaya Kids`,
     `${p.name} – ${sub} enfant ${p.brandName} – Livraison 24 h en Côte d'Ivoire`,
-    `${p.name} : prix, tailles et avis de parents | MMKids`,
+    `${p.name} : prix, tailles et avis de parents | Milaya Kids`,
   ];
 }
 
 export function generateSocialPost(p: Product, network: "facebook" | "instagram" | "whatsapp") {
   const promo = p.discountPct ? `🔥 −${p.discountPct} % : ${formatPrice(p.price)} au lieu de ${formatPrice(p.compareAtPrice!)}` : `💚 Seulement ${formatPrice(p.price)}`;
-  if (network === "whatsapp") return `*${p.name}* ✨\n${promo}\n✅ ${p.highlights[0]}\n🚚 Livré en 24 h à Abidjan\n👉 Commandez ici : mmkids.ci/p/${p.slug}`;
-  if (network === "instagram") return `${p.name} 😍\n\n${promo}\n\n${p.highlights.map((h) => `✔️ ${h}`).join("\n")}\n\nLien en bio 🛍️\n\n#Abidjan #CoteDIvoire #${p.brandName.replace(/\W/g, "")} #MMKids #ModeEnfant #BebeCI #BonPlan225`;
-  return `Nouveau chez MMKids 🎉\n\n${p.name} by ${p.brandName}\n${promo}\n\n${p.description.slice(0, 140)}…\n\n💳 Orange Money, Wave, MTN, carte ou à la livraison\n🛒 mmkids.ci/p/${p.slug}`;
+  if (network === "whatsapp") return `*${p.name}* ✨\n${promo}\n✅ ${p.highlights[0]}\n🚚 Livré en 24 h à Abidjan\n👉 Commandez ici : milayakids.ci/p/${p.slug}`;
+  if (network === "instagram") return `${p.name} 😍\n\n${promo}\n\n${p.highlights.map((h) => `✔️ ${h}`).join("\n")}\n\nLien en bio 🛍️\n\n#Abidjan #CoteDIvoire #${p.brandName.replace(/\W/g, "")} #MilayaKids #ModeEnfant #BebeCI #BonPlan225`;
+  return `Nouveau chez Milaya Kids 🎉\n\n${p.name} by ${p.brandName}\n${promo}\n\n${p.description.slice(0, 140)}…\n\n💳 Orange Money, Wave, MTN, carte ou à la livraison\n🛒 milayakids.ci/p/${p.slug}`;
 }

@@ -47,7 +47,7 @@ export default function StaffPage() {
         title="Employés & rôles"
         description="Super Admin, Manager, Vendeur, Magasinier, Comptable, Marketing — avec des permissions très précises"
         actions={
-          <Button onClick={() => setInvite(true)}>
+          <Button data-perm="creer" onClick={() => setInvite(true)}>
             <Plus className="size-4" /> Inviter un employé
           </Button>
         }
@@ -126,7 +126,7 @@ export default function StaffPage() {
                         const on = perms.includes(a.id);
                         return (
                           <td key={a.id} className="px-3 py-2 text-center">
-                            <button onClick={() => toggle(m.id, a.id)} className={cn("mx-auto grid size-7 place-items-center rounded-lg transition", on ? "bg-brand-600 text-white" : "bg-ink-100 text-ink-300 hover:bg-ink-200")} aria-label={`${a.label} ${m.label}`} aria-pressed={on}>
+                            <button data-perm="modifier" onClick={() => toggle(m.id, a.id)} className={cn("mx-auto grid size-7 place-items-center rounded-lg transition", on ? "bg-brand-600 text-white" : "bg-ink-100 text-ink-300 hover:bg-ink-200")} aria-label={`${a.label} ${m.label}`} aria-pressed={on}>
                               {on ? <Check className="size-4" /> : <Minus className="size-3.5" />}
                             </button>
                           </td>
@@ -180,7 +180,7 @@ export default function StaffPage() {
               </select>
             </div>
           </div>
-          <Button className="w-full">Envoyer l&apos;invitation</Button>
+          <Button data-perm="creer" className="w-full">Envoyer l&apos;invitation</Button>
         </form>
       </Modal>
     </div>

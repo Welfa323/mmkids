@@ -5,6 +5,8 @@ import { ArrowRight, Coins, Gift, Heart, Package, Truck, Wallet } from "lucide-r
 import { useMemo } from "react";
 import { useAuth } from "@/modules/customer/store/auth.store";
 import { useEngagement } from "@/modules/customer/store/engagement.store";
+import { useLoyaltyPoints } from "@/modules/customer/hooks/use-loyalty-points";
+import { DEMO_CUSTOMER } from "@/modules/customer/data/customer";
 import { useMyOrders } from "@/modules/customer/hooks/use-my-orders";
 import { getAllProducts, sortProducts } from "@/modules/catalog";
 import { ProductRail } from "@/modules/catalog/components/product-rail";
@@ -17,6 +19,7 @@ import { cn } from "@/shared/lib/utils";
 export default function AccountHome() {
   const user = useAuth((s) => s.user)!;
   const orders = useMyOrders();
+  const points = useLoyaltyPoints();
   const wishCount = useEngagement((s) => s.wishlist.length);
   const tier = tierForSpent(user.totalSpent);
   const next = nextTier(user.totalSpent);
@@ -40,9 +43,9 @@ export default function AccountHome() {
           <p className="text-sm opacity-90">Bonjour {user.firstName} 👋</p>
           <p className="mt-1 text-2xl font-extrabold">Niveau {tier.name}</p>
           <p className="mt-4 text-4xl font-extrabold tracking-tight">
-            {formatNumber(user.points)} <span className="text-lg font-semibold">points</span>
+            {formatNumber(points)} <span className="text-lg font-semibold">points</span>
           </p>
-          <p className="text-sm opacity-90">soit {formatPrice(pointsValue(user.points))} à utiliser dans votre panier</p>
+          <p className="text-sm opacity-90">soit {formatPrice(pointsValue(points))} à utiliser dans votre panier</p>
           {next && (
             <div className="mt-5">
               <ProgressBar value={(user.totalSpent / next.tier.minSpent) * 100} className="bg-white/25" barClassName="bg-white" />
@@ -114,7 +117,7 @@ export default function AccountHome() {
       </div>
 
       <section>
-        <SectionHeader title="Recommandé pour vous" subtitle="Selon vos achats : Kevin (8 ans), Emma (3 ans), chaussures et école" />
+        <SectionHeader title="Recommandé pour vous" subtitle={user.id === DEMO_CUSTOMER.id ? "Selon vos achats : Kevin (8 ans), Emma (3 ans), chaussures et école" : "Les articles préférés des parents"} />
         <ProductRail products={recos} />
       </section>
     </div>

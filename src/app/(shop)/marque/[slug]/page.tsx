@@ -14,7 +14,7 @@ export async function generateMetadata(props: PageProps<"/marque/[slug]">): Prom
   if (!b) return {};
   return {
     title: `${b.name} : tous les produits ${b.name} en Côte d'Ivoire`,
-    description: `Achetez les produits ${b.name} au meilleur prix sur MMKids. ${b.productCount} produits, vêtements et chaussures pour enfants, livraison rapide à Abidjan.`,
+    description: `Achetez les produits ${b.name} au meilleur prix sur Milaya Kids. ${b.productCount} produits, vêtements et chaussures pour enfants, livraison rapide à Abidjan.`,
     alternates: { canonical: `/marque/${slug}` },
   };
 }

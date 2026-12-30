@@ -2,12 +2,12 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef } from "react";
-import type { Product } from "../types";
+import type { ProductCardData } from "../types";
 import { ProductCard } from "./product-card";
 import { cn } from "@/shared/lib/utils";
 
 /** Carrousel horizontal de produits : swipe sur mobile, flèches sur desktop */
-export function ProductRail({ products, variant, className }: { products: Product[]; variant?: "default" | "flash" | "compact"; className?: string }) {
+export function ProductRail({ products, variant, className }: { products: ProductCardData[]; variant?: "default" | "flash" | "compact"; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const scroll = (dir: number) => ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.85, behavior: "smooth" });
   if (!products.length) return null;
@@ -30,7 +30,7 @@ export function ProductRail({ products, variant, className }: { products: Produc
   );
 }
 
-export function ProductGrid({ products, className }: { products: Product[]; className?: string }) {
+export function ProductGrid({ products, className }: { products: ProductCardData[]; className?: string }) {
   return (
     <div className={cn("grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 xl:grid-cols-5", className)}>
       {products.map((p, i) => (

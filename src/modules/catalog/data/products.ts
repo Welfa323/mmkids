@@ -128,7 +128,7 @@ const SUB_HIGHLIGHTS: Record<string, string[]> = {
   uniformes: ["Couleurs réglementaires", "Tissu résistant", "Prix spécial dès 3 pièces"],
 };
 
-const LOCAL_BRANDS = ["Petit Baobab", "Akwaba Kids", "Wax Junior", "Lagune Kids", "École Plus", "MMKids"];
+const LOCAL_BRANDS = ["Petit Baobab", "Akwaba Kids", "Wax Junior", "Lagune Kids", "École Plus", "Milaya Kids"];
 
 const CARE: Record<string, string> = {
   chaussures: "Nettoyer avec un chiffon humide",
@@ -265,8 +265,8 @@ function enrich(p: SeedItem, index: number): Product {
     options,
     colors: colorOpt?.values.map((v) => v.label) ?? [],
     sizes: sizeOpt?.values.map((v) => v.label) ?? [],
-    description: (DESCRIPTIONS[p.subcategory] ?? ((x: SeedItem) => `${x.name}, sélectionné avec soin par l'équipe MMKids.`))(p),
-    highlights: SUB_HIGHLIGHTS[p.subcategory] ?? HIGHLIGHTS[p.category] ?? ["Sélectionné par MMKids", "Livraison rapide", "Échange gratuit 15 jours"],
+    description: (DESCRIPTIONS[p.subcategory] ?? ((x: SeedItem) => `${x.name}, sélectionné avec soin par l'équipe Milaya Kids.`))(p),
+    highlights: SUB_HIGHLIGHTS[p.subcategory] ?? HIGHLIGHTS[p.category] ?? ["Sélectionné par Milaya Kids", "Livraison rapide", "Échange gratuit 15 jours"],
     specs,
     tags: [p.subcategory, p.category, p.gender, p.brand.toLowerCase(), p.material.toLowerCase(), ...(isLocal ? ["made in ci", "local"] : [])],
     warrantyMonths: 0,

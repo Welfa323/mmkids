@@ -176,7 +176,7 @@ function jeanOrders(): Order[] {
       status: p.status,
       items: p.items,
       paymentMethod: p.pay,
-      ...(p.days === 0 ? { deliveryMode: "standard", carrier: "MMKids Express (interne)", trackingNumber: "TRK478100217CI", zoneId: "cocody", city: "Abidjan · Cocody" } : {}),
+      ...(p.days === 0 ? { deliveryMode: "standard", carrier: "Milaya Kids Express (interne)", trackingNumber: "TRK478100217CI", zoneId: "cocody", city: "Abidjan · Cocody" } : {}),
     });
   });
 }

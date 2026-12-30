@@ -18,7 +18,7 @@ export default function MarketingPage() {
   const [tab, setTab] = useState<"campagnes" | "segments">("campagnes");
   const [campaigns, setCampaigns] = useState<Campaign[]>(CAMPAIGNS);
   const [open, setOpen] = useState(false);
-  const [draft, setDraft] = useState({ name: "Week-end robes −25 %", channel: "whatsapp" as Channel, segment: SEGMENTS[2].id, message: "Bonjour {prénom} 👋 Ce week-end, −25 % sur toutes les robes fille avec le code ROBES25 ! 👗✨\n👉 mmkids.ci/c/fille", coupon: "ROBES25", when: "maintenant" });
+  const [draft, setDraft] = useState({ name: "Week-end robes −25 %", channel: "whatsapp" as Channel, segment: SEGMENTS[2].id, message: "Bonjour {prénom} 👋 Ce week-end, −25 % sur toutes les robes fille avec le code ROBES25 ! 👗✨\n👉 milayakids.ci/c/fille", coupon: "ROBES25", when: "maintenant" });
   const seg = SEGMENTS.find((s) => s.id === draft.segment)!;
   const sent = campaigns.filter((c) => c.sent > 0);
   const revenue = sent.reduce((s, c) => s + c.revenue, 0);
@@ -31,7 +31,7 @@ export default function MarketingPage() {
         title="Marketing"
         description="Segmentez vos clients et lancez des campagnes Email, SMS, WhatsApp et notifications push depuis le back-office"
         actions={
-          <Button onClick={() => setOpen(true)}>
+          <Button data-perm="creer" onClick={() => setOpen(true)}>
             <Plus className="size-4" /> Nouvelle campagne
           </Button>
         }
@@ -96,7 +96,7 @@ export default function MarketingPage() {
               <p className="text-3xl font-extrabold">{formatNumber(s.count)}</p>
               <p className="text-xs text-ink-500">clients</p>
               <p className="mt-3 rounded-lg bg-ink-50 px-2.5 py-1.5 font-mono text-[11px] text-ink-600">{s.rule}</p>
-              <Button size="sm" variant="outline" className="mt-3 w-full" onClick={() => (setDraft({ ...draft, segment: s.id }), setOpen(true))}>
+              <Button data-perm="creer" size="sm" variant="outline" className="mt-3 w-full" onClick={() => (setDraft({ ...draft, segment: s.id }), setOpen(true))}>
                 <Send className="size-3.5" /> Cibler ce segment
               </Button>
             </Panel>
@@ -109,7 +109,7 @@ export default function MarketingPage() {
         onClose={() => setOpen(false)}
         title="Nouvelle campagne"
         footer={
-          <Button
+          <Button data-perm="creer"
             className="w-full"
             size="lg"
             onClick={() => {
@@ -173,7 +173,7 @@ export default function MarketingPage() {
           <div>
             <p className="label">Aperçu</p>
             <div className={cn("rounded-2xl p-4", draft.channel === "whatsapp" ? "bg-[#e7f8ee]" : draft.channel === "push" ? "bg-ink-900 text-white" : "bg-ink-50")}>
-              <p className={cn("mb-1 text-[11px] font-bold uppercase", draft.channel === "push" ? "text-ink-400" : "text-ink-500")}>{draft.channel === "push" ? "MMKids · maintenant" : CHANNEL_LABEL[draft.channel]}</p>
+              <p className={cn("mb-1 text-[11px] font-bold uppercase", draft.channel === "push" ? "text-ink-400" : "text-ink-500")}>{draft.channel === "push" ? "Milaya Kids · maintenant" : CHANNEL_LABEL[draft.channel]}</p>
               <p className="whitespace-pre-wrap text-sm">{draft.message.replace("{prénom}", "Aya")}</p>
             </div>
           </div>

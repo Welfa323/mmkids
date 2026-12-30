@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Bell, GitCompareArrows, Heart, Plus, Zap } from "lucide-react";
-import type { Product } from "../types";
+import type { ProductCardData } from "../types";
 import { Price } from "./price";
 import { RatingStars } from "@/shared/ui/misc";
 import { cn } from "@/shared/lib/utils";
@@ -13,7 +13,7 @@ import { needsChoice, useAddToCart } from "@/modules/cart/hooks/use-add-to-cart"
 import { toast } from "@/shared/ui/toast";
 import { useHydrated } from "@/shared/hooks/use-hydrated";
 
-export function ProductCard({ product, className, priority, variant = "default" }: { product: Product; className?: string; priority?: boolean; variant?: "default" | "flash" | "compact" }) {
+export function ProductCard({ product, className, priority, variant = "default" }: { product: ProductCardData; className?: string; priority?: boolean; variant?: "default" | "flash" | "compact" }) {
   const hydrated = useHydrated();
   const wished = useEngagement((s) => s.wishlist.includes(product.id));
   const compared = useEngagement((s) => s.compare.includes(product.id));

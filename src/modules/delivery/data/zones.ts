@@ -82,4 +82,4 @@ export const RELAY_POINTS = [
 
 export const TIME_SLOTS = ["8h – 10h", "10h – 12h", "12h – 14h", "14h – 16h", "16h – 18h", "18h – 20h"];
 
-export const CARRIERS = ["MMKids Express (interne)", "Kolis CI", "Yobante Logistics", "DHL Express", "La Poste CI"];
+export const CARRIERS = ["Milaya Kids Express (interne)", "Kolis CI", "Yobante Logistics", "DHL Express", "La Poste CI"];

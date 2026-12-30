@@ -72,6 +72,13 @@ export interface Product {
   sellerStore: string;
 }
 
+/** Ce qu'une carte produit affiche : évite d'envoyer descriptions et caractéristiques au navigateur */
+export type ProductCardData = Pick<
+  Product,
+  | "id" | "slug" | "name" | "brandName" | "price" | "compareAtPrice" | "discountPct" | "images" | "rating" | "reviewCount"
+  | "stock" | "availability" | "availableAt" | "isNew" | "isFlashSale" | "flashSoldPct" | "options"
+>;
+
 export type SortKey = "pertinence" | "popularite" | "nouveautes" | "prix-asc" | "prix-desc" | "meilleures-ventes" | "note" | "remise";
 
 export interface ProductFilters {

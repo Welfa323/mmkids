@@ -65,8 +65,8 @@ export interface PersonalCoupon {
 }
 
 export const PERSONAL_COUPONS: PersonalCoupon[] = [
-  { code: "ANNIV15", label: "Coupon anniversaire −15 %", expiresAt: "2026-11-30", kind: "coupon", amount: "−15 %" },
-  { code: "AKWABA5000", label: "−5 000 FCFA dès 30 000 FCFA", expiresAt: "2026-11-30", kind: "coupon", amount: "−5 000" },
-  { code: "LIVRAISON0", label: "Livraison offerte", expiresAt: "2026-10-31", kind: "coupon", amount: "0 FCFA" },
-  { code: "BON-10000", label: "Bon d'achat (remboursement retour)", expiresAt: "2027-03-31", kind: "bon", amount: "10 000" },
+  { code: "ANNIV15", label: "Coupon anniversaire −15 %", expiresAt: "2027-12-31", kind: "coupon", amount: "−15 %" },
+  { code: "AKWABA5000", label: "−5 000 FCFA dès 30 000 FCFA", expiresAt: "2027-12-31", kind: "coupon", amount: "−5 000" },
+  { code: "LIVRAISON0", label: "Livraison offerte", expiresAt: "2027-06-30", kind: "coupon", amount: "0 FCFA" },
+  { code: "BON-10000", label: "Bon d'achat (remboursement retour)", expiresAt: "2027-12-31", kind: "bon", amount: "10 000" },
 ];

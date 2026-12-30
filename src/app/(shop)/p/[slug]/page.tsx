@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
-import { getAllProducts, getCategory, getProductBySlug, getRelatedProducts, getSimilarProducts, subcategoryName } from "@/modules/catalog";
+import { getAllProducts, getCategory, getProductBySlug, getRelatedProducts, getSimilarProducts, subcategoryName, toCards } from "@/modules/catalog";
 import { ProductGallery } from "@/modules/catalog/components/product-gallery";
 import { ProductBuyBox } from "@/modules/catalog/components/product-buy-box";
 import { ProductRail } from "@/modules/catalog/components/product-rail";
@@ -100,7 +100,7 @@ export default async function ProductPage(props: PageProps<"/p/[slug]">) {
       {related.length > 0 && (
         <section className="container-page mt-12">
           <SectionHeader title="Souvent achetés ensemble" subtitle="Les clients ayant acheté ce produit ont aussi choisi" />
-          <ProductRail products={related} />
+          <ProductRail products={toCards(related)} />
         </section>
       )}
 
@@ -133,14 +133,14 @@ export default async function ProductPage(props: PageProps<"/p/[slug]">) {
       </section>
 
       <section id="avis" className="container-page mt-12 scroll-mt-36">
-        <SectionHeader title="Avis clients" subtitle="Uniquement des parents ayant acheté sur MMKids" />
+        <SectionHeader title="Avis clients" subtitle="Uniquement des parents ayant acheté sur Milaya Kids" />
         <ProductReviews reviews={reviews} rating={product.rating} reviewCount={product.reviewCount} distribution={ratingDistribution(product)} productName={product.name} />
       </section>
 
       {similar.length > 0 && (
         <section className="container-page mt-12">
           <SectionHeader title="Produits similaires" href={`/c/${cat.slug}?sous=${product.subcategory}`} />
-          <ProductRail products={similar} />
+          <ProductRail products={toCards(similar)} />
         </section>
       )}
 

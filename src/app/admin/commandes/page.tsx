@@ -100,11 +100,11 @@ export default function AdminOrdersPage() {
           <span className="font-semibold">{selected.length} sélectionnée(s)</span>
           <span className="text-ink-400">→</span>
           {(["en_preparation", "prete", "expediee", "livree"] as OrderStatus[]).map((s) => (
-            <button key={s} onClick={() => bulk(s)} className="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold hover:bg-white/20">
+            <button data-perm="modifier" key={s} onClick={() => bulk(s)} className="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold hover:bg-white/20">
               {ORDER_STATUS[s].label}
             </button>
           ))}
-          <button onClick={() => toast.success("Bons de livraison générés", { description: `${selected.length} documents PDF prêts à imprimer` })} className="ml-auto flex items-center gap-1.5 rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-semibold">
+          <button data-perm="modifier" onClick={() => toast.success("Bons de livraison générés", { description: `${selected.length} documents PDF prêts à imprimer` })} className="ml-auto flex items-center gap-1.5 rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-semibold">
             <Printer className="size-3.5" /> Imprimer les BL
           </button>
         </div>

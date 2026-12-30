@@ -90,6 +90,7 @@ export function PeriodPicker({ value, onChange, custom, onCustom }: { value: Per
 export function ExportButton({ label = "Exporter", rows, filename = "export" }: { label?: string; rows?: Record<string, unknown>[]; filename?: string }) {
   return (
     <button
+      data-perm="exporter"
       onClick={() => {
         if (rows?.length) {
           const headers = Object.keys(rows[0]);

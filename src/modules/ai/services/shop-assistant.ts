@@ -5,6 +5,7 @@
 import { getAllProducts, getPopular, sortProducts, type Product } from "@/modules/catalog";
 import { searchProducts } from "@/modules/search";
 import { ZONES } from "@/modules/delivery";
+import { isActive, PROMOTIONS } from "@/modules/promotions";
 import { getOrder } from "@/modules/orders";
 import { ORDER_STATUS } from "@/modules/orders/status";
 import { formatPrice } from "@/shared/lib/format";
@@ -52,7 +53,7 @@ export function answerCustomer(message: string): AssistantReply {
 
   if (/^(bonjour|bonsoir|salut|hello|coucou|akwaba|bjr)/.test(t))
     return {
-      text: "Akwaba 👋 Je suis Awa, l'assistante MMKids. Je peux vous aider à trouver une tenue pour votre enfant, choisir la bonne taille, suivre une commande ou répondre à vos questions sur la livraison et le paiement.",
+      text: "Akwaba 👋 Je suis Awa, l'assistante Milaya Kids. Je peux vous aider à trouver une tenue pour votre enfant, choisir la bonne taille, suivre une commande ou répondre à vos questions sur la livraison et le paiement.",
       quickReplies: ["Une robe pour 4 ans à moins de 15 000", "Guide des tailles", "Où est ma commande ?", "Frais de livraison"],
     };
 
@@ -106,7 +107,9 @@ export function answerCustomer(message: string): AssistantReply {
 
   if (/code|promo|reduction|coupon|bon plan/.test(t))
     return {
-      text: "Codes du moment : BIENVENUE10 (−10 % première commande), AKWABA5000 (−5 000 FCFA dès 30 000), CHAUSSURES20 (−20 % sur les chaussures enfant jusqu'au 15 novembre), LIVRAISON0 (livraison offerte jusqu'au 31 octobre), ANNIV15 (−15 % le mois de l'anniversaire de votre enfant).",
+      text: `Offres du moment :\n${PROMOTIONS.filter((p) => isActive(p).ok && p.type !== "clients_cibles")
+        .map((p) => `• ${p.code ? `${p.code} : ` : ""}${p.description}`)
+        .join("\n")}`,
       links: [{ label: "Voir les promotions", href: "/collection/promotions" }],
     };
 

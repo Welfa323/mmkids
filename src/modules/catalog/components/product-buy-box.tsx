@@ -240,7 +240,7 @@ export function ProductBuyBox({ product }: { product: Product }) {
           <ZoneSelect value={zoneId} onChange={setZone} />
           <div className="mt-2.5 text-sm">
             <p className="text-ink-700">
-              {quote.free ? <b className="text-brand-700">Gratuite</b> : <b>{formatPrice(quote.fee)}</b>} · {quote.eta}
+              {quote.free ? <b className="text-brand-700">Gratuite</b> : <b>{formatPrice(quote.fee)}</b>}{hydrated && ` · ${quote.eta}`}
             </p>
             {zone?.expressAvailable && <p className="mt-0.5 text-xs text-ink-500">Express en 3 h disponible (+2 000 FCFA) pour une commande avant 16 h</p>}
             {quote.remainingForFree != null && quote.remainingForFree > 0 && <p className="mt-0.5 text-xs text-ink-500">Gratuite dès {formatPrice(quote.threshold!)} d&apos;achat</p>}

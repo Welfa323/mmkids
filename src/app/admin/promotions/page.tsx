@@ -29,7 +29,7 @@ export default function PromotionsPage() {
         title="Promotions"
         description="Moteur promotionnel : codes, pourcentages, montants fixes, produits offerts, lots, catégories, marques, ciblage…"
         actions={
-          <Button onClick={() => setOpen(true)}>
+          <Button data-perm="creer" onClick={() => setOpen(true)}>
             <Plus className="size-4" /> Nouvelle promotion
           </Button>
         }
@@ -90,7 +90,7 @@ export default function PromotionsPage() {
         onClose={() => setOpen(false)}
         title="Nouvelle promotion"
         footer={
-          <Button
+          <Button data-perm="creer"
             className="w-full"
             size="lg"
             onClick={() => {
