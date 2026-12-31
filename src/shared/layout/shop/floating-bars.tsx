@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Download, GitCompareArrows, X } from "lucide-react";
+import { Download, GitCompareArrows, X, Store } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getProductsByIds } from "@/modules/catalog";
 import { useEngagement } from "@/modules/customer/store/engagement.store";
@@ -42,6 +42,15 @@ export function CompareBar() {
         </Link>
       </div>
     </div>
+  );
+}
+
+/** Accès au back-office pour les tests d'interface (démo) : au-dessus du bouton d'aide */
+export function MerchantShortcut() {
+  return (
+    <Link href="/admin" className="fixed bottom-[9.25rem] right-4 z-[43] flex items-center gap-2 rounded-full bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lift transition hover:scale-105 hover:bg-brand-700 lg:bottom-[5.25rem] lg:right-6 lg:py-3">
+      <Store className="size-5" /> Espace commerçant
+    </Link>
   );
 }
 

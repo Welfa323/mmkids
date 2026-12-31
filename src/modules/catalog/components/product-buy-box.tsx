@@ -273,7 +273,7 @@ export function ProductBuyBox({ product }: { product: Product }) {
             <p className="truncate text-xs text-ink-500">{product.name}</p>
             <p className="font-extrabold">{formatPrice(price * qty)}</p>
           </div>
-          <Button className="px-4" onClick={() => add(false)}>Ajouter<span className="max-[359px]:hidden"> au panier</span></Button>
+          <Button className="gap-1! px-4" onClick={() => add(false)}>Ajouter<span className="max-[359px]:hidden"> au panier</span></Button>
         </div>
       )}
     </div>

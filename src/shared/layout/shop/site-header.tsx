@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, ChevronRight, Heart, LayoutGrid, LogOut, Menu, Package, Phone, ShoppingCart, Truck, User, Zap, Gift, Store, ShieldCheck } from "lucide-react";
+import { ChevronDown, ChevronRight, Heart, LayoutGrid, LogOut, Menu, Package, ShoppingCart, User, Zap, Gift, Store } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { CATEGORIES } from "@/modules/catalog";
 import { CategoryIcon } from "@/modules/catalog/components/category-icon";
@@ -18,8 +18,7 @@ import { Logo } from "@/shared/ui/logo";
 import { Sheet } from "@/shared/ui/sheet";
 import { Avatar } from "@/shared/ui/misc";
 import { cn } from "@/shared/lib/utils";
-import { SITE } from "@/shared/lib/site";
-import { formatNumber, formatPrice } from "@/shared/lib/format";
+import { formatNumber } from "@/shared/lib/format";
 
 const QUICK_LINKS = [
   { href: "/collection/ventes-flash", label: "Ventes flash", icon: Zap, accent: true },
@@ -116,34 +115,6 @@ export function SiteHeader() {
 
   return (
     <>
-      {/* Bandeau d'annonces */}
-      <div className="bg-brand-900 text-brand-50">
-        <div className="container-page flex h-9 items-center justify-between gap-4 text-xs">
-          <div className="no-scrollbar flex items-center gap-5 overflow-x-auto whitespace-nowrap">
-            <span className="flex items-center gap-1.5">
-              <Truck className="size-3.5 text-brand-300" /> Livraison gratuite dès {formatPrice(SITE.freeShippingThreshold)} à Abidjan
-            </span>
-            <span className="hidden items-center gap-1.5 sm:flex">
-              <ShieldCheck className="size-3.5 text-brand-300" /> Paiement sécurisé Mobile Money & carte
-            </span>
-            <span className="hidden items-center gap-1.5 md:flex">
-              <Gift className="size-3.5 text-brand-300" /> −10 % sur votre 1re commande : <b className="font-bold text-white">BIENVENUE10</b>
-            </span>
-          </div>
-          <div className="hidden shrink-0 items-center gap-4 lg:flex">
-            <a href={`tel:${SITE.phone}`} className="flex items-center gap-1.5 hover:text-white">
-              <Phone className="size-3.5" /> {SITE.phone}
-            </a>
-            <Link href="/suivi" className="hover:text-white">
-              Suivre ma commande
-            </Link>
-            <Link href="/admin" className="flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 font-semibold hover:bg-white/20">
-              <Store className="size-3.5" /> Espace commerçant
-            </Link>
-          </div>
-        </div>
-      </div>
-
       <header className={cn("sticky top-0 z-40 border-b bg-white/90 backdrop-blur-xl transition-shadow", scrolled ? "border-ink-100 shadow-soft" : "border-transparent")}>
         <div className="container-page flex h-16 items-center gap-3 lg:h-20 lg:gap-6">
           <button onClick={() => setMenu(true)} className="-ml-2 grid size-10 place-items-center rounded-xl text-ink-700 hover:bg-ink-100 lg:hidden" aria-label="Menu">

@@ -1,7 +1,7 @@
 import { SiteHeader } from "@/shared/layout/shop/site-header";
 import { SiteFooter } from "@/shared/layout/shop/site-footer";
 import { MobileTabBar } from "@/shared/layout/shop/mobile-tab-bar";
-import { CompareBar, InstallPrompt } from "@/shared/layout/shop/floating-bars";
+import { CompareBar, InstallPrompt, MerchantShortcut } from "@/shared/layout/shop/floating-bars";
 import { CartDrawer } from "@/modules/cart/components/cart-drawer";
 import { ShopChatbot } from "@/modules/ai/components/shop-chatbot";
 
@@ -14,6 +14,7 @@ export default function ShopLayout({ children }: { children: React.ReactNode }) 
       <MobileTabBar />
       <CartDrawer />
       <CompareBar />
+      <MerchantShortcut />
       <ShopChatbot />
       <InstallPrompt />
     </>
